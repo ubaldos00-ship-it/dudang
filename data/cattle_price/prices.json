@@ -2,8 +2,8 @@
  "_안내": "소 산지가격 통합 파일(다봄 실측). 갱신: data 아래에 '날짜':{prices:{...}} 를 추가하고 latestDate·updatedAt만 바꾸세요. 단위 천원/마리. 값 없으면 null.",
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
- "latestDate": "2026-11-30",
- "updatedAt": "2026-12-01T06:51:29+09:00",
+ "latestDate": "2026-12-01",
+ "updatedAt": "2026-12-02T15:25:40+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -7002,6 +7002,46 @@
     "beefCattleAverage600kg": {
      "price": 3724,
      "previousPrice": 4300
+    }
+   }
+  },
+  "2026-12-01": {
+   "prices": {
+    "largeCow600kg": {
+     "price": null,
+     "previousPrice": 6865
+    },
+    "femaleCalf4to5": {
+     "price": null,
+     "previousPrice": 3690
+    },
+    "maleCalf4to5": {
+     "price": null,
+     "previousPrice": 4020
+    },
+    "femaleCalf6to7": {
+     "price": null,
+     "previousPrice": 3463
+    },
+    "maleCalf6to7": {
+     "price": null,
+     "previousPrice": 4936
+    },
+    "hanwooAverage600kg": {
+     "price": 8347,
+     "previousPrice": 6527
+    },
+    "hanwooSteer600kg": {
+     "price": 8721,
+     "previousPrice": 7169
+    },
+    "hanwooBull600kg": {
+     "price": 5053,
+     "previousPrice": 5795
+    },
+    "beefCattleAverage600kg": {
+     "price": 4363,
+     "previousPrice": 3724
     }
    }
   }
