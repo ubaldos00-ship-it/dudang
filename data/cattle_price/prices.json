@@ -2,8 +2,8 @@
  "_안내": "소 산지가격 통합 파일(다봄 실측). 갱신: data 아래에 '날짜':{prices:{...}} 를 추가하고 latestDate·updatedAt만 바꾸세요. 단위 천원/마리. 값 없으면 null.",
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
- "latestDate": "2026-12-01",
- "updatedAt": "2026-12-02T15:25:40+09:00",
+ "latestDate": "2026-12-02",
+ "updatedAt": "2026-12-03T19:53:48+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -6968,7 +6968,7 @@
   "2026-11-30": {
    "prices": {
     "largeCow600kg": {
-     "price": null,
+     "price": 6921,
      "previousPrice": 6865
     },
     "femaleCalf4to5": {
@@ -6976,15 +6976,15 @@
      "previousPrice": 3690
     },
     "maleCalf4to5": {
-     "price": null,
+     "price": 3984,
      "previousPrice": 4020
     },
     "femaleCalf6to7": {
-     "price": null,
+     "price": 3453,
      "previousPrice": 3463
     },
     "maleCalf6to7": {
-     "price": null,
+     "price": 4934,
      "previousPrice": 4936
     },
     "hanwooAverage600kg": {
@@ -7009,7 +7009,7 @@
    "prices": {
     "largeCow600kg": {
      "price": null,
-     "previousPrice": 6865
+     "previousPrice": 6921
     },
     "femaleCalf4to5": {
      "price": null,
@@ -7017,15 +7017,15 @@
     },
     "maleCalf4to5": {
      "price": null,
-     "previousPrice": 4020
+     "previousPrice": 3984
     },
     "femaleCalf6to7": {
      "price": null,
-     "previousPrice": 3463
+     "previousPrice": 3453
     },
     "maleCalf6to7": {
      "price": null,
-     "previousPrice": 4936
+     "previousPrice": 4934
     },
     "hanwooAverage600kg": {
      "price": 8347,
@@ -7042,6 +7042,46 @@
     "beefCattleAverage600kg": {
      "price": 4363,
      "previousPrice": 3724
+    }
+   }
+  },
+  "2026-12-02": {
+   "prices": {
+    "largeCow600kg": {
+     "price": null,
+     "previousPrice": 6921
+    },
+    "femaleCalf4to5": {
+     "price": null,
+     "previousPrice": 3690
+    },
+    "maleCalf4to5": {
+     "price": null,
+     "previousPrice": 3984
+    },
+    "femaleCalf6to7": {
+     "price": null,
+     "previousPrice": 3453
+    },
+    "maleCalf6to7": {
+     "price": null,
+     "previousPrice": 4934
+    },
+    "hanwooAverage600kg": {
+     "price": 8458,
+     "previousPrice": 8347
+    },
+    "hanwooSteer600kg": {
+     "price": 8893,
+     "previousPrice": 8721
+    },
+    "hanwooBull600kg": {
+     "price": 5413,
+     "previousPrice": 5053
+    },
+    "beefCattleAverage600kg": {
+     "price": 4404,
+     "previousPrice": 4363
     }
    }
   }
