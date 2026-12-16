@@ -3,7 +3,7 @@
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
  "latestDate": "2026-12-15",
- "updatedAt": "2026-12-16T13:01:24+09:00",
+ "updatedAt": "2026-12-17T04:14:14+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -7408,23 +7408,23 @@
   "2026-12-14": {
    "prices": {
     "largeCow600kg": {
-     "price": null,
+     "price": 6957,
      "previousPrice": 6936
     },
     "femaleCalf4to5": {
-     "price": null,
+     "price": 3810,
      "previousPrice": 2860
     },
     "maleCalf4to5": {
-     "price": null,
+     "price": 4110,
      "previousPrice": 4195
     },
     "femaleCalf6to7": {
-     "price": null,
+     "price": 3490,
      "previousPrice": 3574
     },
     "maleCalf6to7": {
-     "price": null,
+     "price": 5071,
      "previousPrice": 4932
     },
     "hanwooAverage600kg": {
@@ -7448,24 +7448,24 @@
   "2026-12-15": {
    "prices": {
     "largeCow600kg": {
-     "price": null,
-     "previousPrice": 6936
+     "price": 6966,
+     "previousPrice": 6957
     },
     "femaleCalf4to5": {
-     "price": null,
-     "previousPrice": 2860
+     "price": 3810,
+     "previousPrice": 3810
     },
     "maleCalf4to5": {
-     "price": null,
-     "previousPrice": 4195
+     "price": 4093,
+     "previousPrice": 4110
     },
     "femaleCalf6to7": {
-     "price": null,
-     "previousPrice": 3574
+     "price": 3477,
+     "previousPrice": 3490
     },
     "maleCalf6to7": {
-     "price": null,
-     "previousPrice": 4932
+     "price": 5056,
+     "previousPrice": 5071
     },
     "hanwooAverage600kg": {
      "price": 8345,
