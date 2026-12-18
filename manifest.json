@@ -7,6 +7,9 @@
   "start_url": "/dudang/index.html",
   "scope": "/dudang/",
   "display": "standalone",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "orientation": "portrait-primary",
   "background_color": "#f4f6f9",
   "theme_color": "#1a365d",
