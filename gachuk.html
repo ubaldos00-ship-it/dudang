@@ -1,4 +1,4 @@
-<!-- gachuk.html · 가축동향조사표(돼지·닭·오리) · 저장: 2026-12-19 06:20 KST · [v124] 돼지 관계내검 4건 추가(🟠 확인): ①이번 분기 분만모돈(farrow)>전분기 모돈수(prev sow) — 분만모돈이 전분기 모돈 재고보다 많기 어려움. ②생산(prod)>0인데 분만모돈 없음(0/빈칸) — 분만 없이 생산 불가. ③분만모돈(farrow)>0인데 생산 없음(0/빈칸) — 분만했으면 생산 있음. ④생산 또는 분만이 있는데 폐사(dead) 없음(0/빈칸) — 생산/분만이면 폐사 동반. 기존 '분만모돈 확인' 인라인을 통합 블록으로 대체(중복 방지), 두당생산·폐사율·임신↔분만·회전율·증감 등 기존 내검·계산 무변경. +돼지 전용 🧮 자동계산 추가: 전분기 자료 있을 때, 이번분기 합계·종돈·모돈 입력 후 계수 4개(분만율%·임신율%·산자수·폐사율%, 사용자 매분기 입력·localStorage 기억)로 분만모돈(sow×분만율%)·임신모돈(sow×임신율%, preg1/2/3 균등)·생산(분만모돈×산자수)·폐사(합계×폐사율%) 자동, 월령재고(u2·g24·b46·m68·f68)는 전분기 비율로 소계(합계−종돈−모돈)에 비례배분. 결과 전부 수정 가능(시작값). 닭·오리는 자동계산 숨김. · [v123] 손가락 핀치 확대 허용(viewport maximum-scale=5·user-scalable=yes) — 이전 확대잠금 해제. ※iPhone은 글씨 작은 입력칸 포커스 시 자동확대 다시 생길 수 있음 · [v122] ①홈🏠·뒤로← 누르면 "두당홈으로 가시겠습니까?(작성 중 자료 자동저장)" 확인창(취소/확인), 확인 시 자동저장 후 index.html 이동(축비와 동일) ②아래로 당겨 새로고침(pull-to-refresh) 방지(overscroll-behavior:none) · [v121] 일괄등록이 텐아르 '조사구 백업(JSON)'도 받음: tenar-area-backup(types.livestock)·tenar-area-plots(areaType=livestock)에서 가축 plot→농가 기본정보 복원(farmName/경영주명·phone·manager·managerPhone·kind축종·주소·비고/메모). 암호화 백업이면 암호 입력 후 PBKDF2(210,000)+AES-256-GCM 복호(텐아르와 동일 규격, 암호는 브라우저 안에서만). 사육마릿수는 조사구에 없어 빈 양식. · [v120] 농가 기본정보 엑셀 일괄등록(텐아르 '가축조사구' 양식): 📥 버튼→.xlsx 선택→행마다 농가 1건 저장(축종열로 돼지/닭/오리 자동분류, 사육마릿수는 빈 양식, 올해 분기연도 record의 base에 저장, 기존농가면 갱신). 주소=초입주소 or 리+본번(-부번) 조합. · [v119] UI 재구성: 조사연도·농장명 상단 입력란 제거(숨김상태로 유지)·조사월을 연도콤보 옆으로, 농가=저장콤보에서 선택(➕추가/✏수정[활성농가일때만] 버튼), 불러오기 누르면 기본=올해 분기 기준달 표시(연도 선택시 그 연도·전년12월 이월 유지), 인쇄/Excel/CSV를 '📎 내보내기' 토글(기본 닫힘)로 묶음 · [v118] ①입력 포커스 시 화면확대 방지(viewport maximum-scale·user-scalable=no) ②불러오기 UI를 농가 콤보 + 연도 콤보 2단으로 분리(농가 고르면 그 농가 저장연도만 연도콤보에 표시) · [v117] 저장/불러오기 개선: 농가명으로 연도별 저장(store[year], 이미 분리됨-확인), 연도/농장명 바꾸면 그 자료 자동 로드(직전자료 자동저장)·빈 연도면 전년 12월(m12)→올해 '전년 12월'(prev12) 자동 이월(+기본정보 이어줌), 불러오기 전에도 현재자료 자동저장. · [v116] 6건: ①합계를 '자동합계'→'합계'로 라벨변경+조사시기 바로 다음으로 이동+직접입력 가능(비우면 자동복귀, 돼지·닭·오리 공통) ②돼지 6개월이상~8개월미만 그룹헤더(수컷·암컷·그중 모돈용(후보돈)) ③오른쪽 슬라이드 바로가기 저장패널(축비와 동일) ④첫 진입 시 현재월로 분기 자동선택(11·12·1→12월/2·3·4→3월/5·6·7→6월/8·9·10→9월) ⑤조사연도·조사월·농장명 입력란 높이 통일(min-height 40px) · v84: 닭·오리 조사표 추가(설정기반 SPCFG 3축종), 농가 기본정보 접기/열기(기본 닫힘). v83[신규]: 돼지 가축동향조사표 — 사육마릿수(자동합계·후보돈 제외)·생산/폐사·분만/임신, 조사시기(전년12·3·6·9·12월) 시계열(현재월 입력·과거 조회), 돼지 관계내검(두당생산11~14·폐사·임신↔분만·회전율·증감), localStorage 암호화(XOR+b64), 인쇄/PDF·Excel·CSV. 축비(survey.html) 무변경 별도모듈 -->
+<!-- gachuk.html · 가축동향조사표(돼지·닭·오리) · 저장: 2026-12-19 19:59 KST · [v125] 돼지 자동계산 번식모델을 회전율 기반으로 전환(분만율%·임신율% 2칸 → 모돈 회전율 1칸). 분만모돈=round(모돈×회전율÷4), 임신모돈=round(모돈×114×회전율÷365)(preg1·2·3 균등), 생산=round(분만모돈×산자수), 폐사=round(합계×폐사율%). 회전율 기본 2.3(사용자 수정, 보통 2.1~2.4), 생리상수 임신기간114일·연365일·분기1/4. 회전율 하나로 분만·임신 연동→기존 내검(회전율 30~90%·litter 11~14·임신↔분만 70~130%) 정상범위에 자동 안착. localStorage 키 {turn,lit,dd}. 월령배분·관계내검·닭·오리 무변경. · [v124] 돼지 관계내검 4건 추가(🟠 확인): ①이번 분기 분만모돈(farrow)>전분기 모돈수(prev sow) — 분만모돈이 전분기 모돈 재고보다 많기 어려움. ②생산(prod)>0인데 분만모돈 없음(0/빈칸) — 분만 없이 생산 불가. ③분만모돈(farrow)>0인데 생산 없음(0/빈칸) — 분만했으면 생산 있음. ④생산 또는 분만이 있는데 폐사(dead) 없음(0/빈칸) — 생산/분만이면 폐사 동반. 기존 '분만모돈 확인' 인라인을 통합 블록으로 대체(중복 방지), 두당생산·폐사율·임신↔분만·회전율·증감 등 기존 내검·계산 무변경. +돼지 전용 🧮 자동계산 추가: 전분기 자료 있을 때, 이번분기 합계·종돈·모돈 입력 후 계수 4개(분만율%·임신율%·산자수·폐사율%, 사용자 매분기 입력·localStorage 기억)로 분만모돈(sow×분만율%)·임신모돈(sow×임신율%, preg1/2/3 균등)·생산(분만모돈×산자수)·폐사(합계×폐사율%) 자동, 월령재고(u2·g24·b46·m68·f68)는 전분기 비율로 소계(합계−종돈−모돈)에 비례배분. 결과 전부 수정 가능(시작값). 닭·오리는 자동계산 숨김. · [v123] 손가락 핀치 확대 허용(viewport maximum-scale=5·user-scalable=yes) — 이전 확대잠금 해제. ※iPhone은 글씨 작은 입력칸 포커스 시 자동확대 다시 생길 수 있음 · [v122] ①홈🏠·뒤로← 누르면 "두당홈으로 가시겠습니까?(작성 중 자료 자동저장)" 확인창(취소/확인), 확인 시 자동저장 후 index.html 이동(축비와 동일) ②아래로 당겨 새로고침(pull-to-refresh) 방지(overscroll-behavior:none) · [v121] 일괄등록이 텐아르 '조사구 백업(JSON)'도 받음: tenar-area-backup(types.livestock)·tenar-area-plots(areaType=livestock)에서 가축 plot→농가 기본정보 복원(farmName/경영주명·phone·manager·managerPhone·kind축종·주소·비고/메모). 암호화 백업이면 암호 입력 후 PBKDF2(210,000)+AES-256-GCM 복호(텐아르와 동일 규격, 암호는 브라우저 안에서만). 사육마릿수는 조사구에 없어 빈 양식. · [v120] 농가 기본정보 엑셀 일괄등록(텐아르 '가축조사구' 양식): 📥 버튼→.xlsx 선택→행마다 농가 1건 저장(축종열로 돼지/닭/오리 자동분류, 사육마릿수는 빈 양식, 올해 분기연도 record의 base에 저장, 기존농가면 갱신). 주소=초입주소 or 리+본번(-부번) 조합. · [v119] UI 재구성: 조사연도·농장명 상단 입력란 제거(숨김상태로 유지)·조사월을 연도콤보 옆으로, 농가=저장콤보에서 선택(➕추가/✏수정[활성농가일때만] 버튼), 불러오기 누르면 기본=올해 분기 기준달 표시(연도 선택시 그 연도·전년12월 이월 유지), 인쇄/Excel/CSV를 '📎 내보내기' 토글(기본 닫힘)로 묶음 · [v118] ①입력 포커스 시 화면확대 방지(viewport maximum-scale·user-scalable=no) ②불러오기 UI를 농가 콤보 + 연도 콤보 2단으로 분리(농가 고르면 그 농가 저장연도만 연도콤보에 표시) · [v117] 저장/불러오기 개선: 농가명으로 연도별 저장(store[year], 이미 분리됨-확인), 연도/농장명 바꾸면 그 자료 자동 로드(직전자료 자동저장)·빈 연도면 전년 12월(m12)→올해 '전년 12월'(prev12) 자동 이월(+기본정보 이어줌), 불러오기 전에도 현재자료 자동저장. · [v116] 6건: ①합계를 '자동합계'→'합계'로 라벨변경+조사시기 바로 다음으로 이동+직접입력 가능(비우면 자동복귀, 돼지·닭·오리 공통) ②돼지 6개월이상~8개월미만 그룹헤더(수컷·암컷·그중 모돈용(후보돈)) ③오른쪽 슬라이드 바로가기 저장패널(축비와 동일) ④첫 진입 시 현재월로 분기 자동선택(11·12·1→12월/2·3·4→3월/5·6·7→6월/8·9·10→9월) ⑤조사연도·조사월·농장명 입력란 높이 통일(min-height 40px) · v84: 닭·오리 조사표 추가(설정기반 SPCFG 3축종), 농가 기본정보 접기/열기(기본 닫힘). v83[신규]: 돼지 가축동향조사표 — 사육마릿수(자동합계·후보돈 제외)·생산/폐사·분만/임신, 조사시기(전년12·3·6·9·12월) 시계열(현재월 입력·과거 조회), 돼지 관계내검(두당생산11~14·폐사·임신↔분만·회전율·증감), localStorage 암호화(XOR+b64), 인쇄/PDF·Excel·CSV. 축비(survey.html) 무변경 별도모듈 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -135,10 +135,9 @@
   <!-- [v124] 자동계산(돼지 전용) -->
   <div class="card noprint" id="autoCalcCard" style="display:none">
     <div class="lb">🧮 자동계산 <span class="sub">돼지 전용 · 전분기 자료가 있을 때 사용. 결과는 모두 수정 가능(시작값).</span></div>
-    <div class="note" style="margin-bottom:8px">이번 분기 <b>합계·종돈·모돈</b>을 먼저 입력하고, 아래 계수를 넣은 뒤 「🧮 자동계산」을 누르세요. 월령 재고는 전분기 비율로 소계(=합계−종돈−모돈)에 맞춰 배분합니다.</div>
+    <div class="note" style="margin-bottom:8px">이번 분기 <b>합계·종돈·모돈</b>을 먼저 입력하고, 아래 계수를 넣은 뒤 「🧮 자동계산」을 누르세요. <b>모돈 회전율</b> 하나로 분만모돈·임신모돈이 함께 계산됩니다(임신기간 114일·분기=1/4년 기준). 월령 재고는 전분기 비율로 소계(=합계−종돈−모돈)에 맞춰 배분합니다.</div>
     <div class="grid">
-      <div class="fld"><label>분만율 %<span class="sub"> 모돈×%=분만모돈</span></label><input type="number" inputmode="decimal" min="0" step="0.1" id="acFarrow" placeholder="예: 20"></div>
-      <div class="fld"><label>임신율 %<span class="sub"> 모돈×%=임신모돈(1·2·3개월전 균등)</span></label><input type="number" inputmode="decimal" min="0" step="0.1" id="acPreg" placeholder="예: 60"></div>
+      <div class="fld"><label>모돈 회전율(회/년)<span class="sub"> 보통 2.3 (좋음 2.4·나쁨 2.1~2.2). 분만모돈=모돈×회전율÷4, 임신모돈=모돈×114×회전율÷365</span></label><input type="number" inputmode="decimal" min="0" step="0.1" id="acTurn" value="2.3"></div>
       <div class="fld"><label>산자수(두)<span class="sub"> 분만모돈×산자수=생산</span></label><input type="number" inputmode="decimal" min="0" step="0.1" id="acLitter" value="12"></div>
       <div class="fld"><label>폐사율 %<span class="sub"> 합계×%=폐사</span></label><input type="number" inputmode="decimal" min="0" step="0.1" id="acDead" placeholder="예: 3"></div>
     </div>
@@ -490,16 +489,18 @@ function setSpecies(sp){ if(!SPCFG[sp])return; SP=sp; CFG=SPCFG[sp]; M=blankMode
 
 /* ===== [v124] 자동계산(돼지) ===== */
 const AC_KEY="dudang_gachuk_autocoef_pig";
-function acLoad(){ try{ const o=JSON.parse(localStorage.getItem(AC_KEY)||"{}"); if(o.fr!=null&&o.fr!=="")$("acFarrow").value=o.fr; if(o.pg!=null&&o.pg!=="")$("acPreg").value=o.pg; if(o.lit!=null&&o.lit!=="")$("acLitter").value=o.lit; if(o.dd!=null&&o.dd!=="")$("acDead").value=o.dd; }catch(e){} }
-function acSave(){ try{ localStorage.setItem(AC_KEY,JSON.stringify({fr:$("acFarrow").value,pg:$("acPreg").value,lit:$("acLitter").value,dd:$("acDead").value})); }catch(e){} }
+const GEST_DAYS=114, YEAR_DAYS=365;   // [v125] 돼지 임신기간·연 일수(생리상수)
+function acLoad(){ try{ const o=JSON.parse(localStorage.getItem(AC_KEY)||"{}"); if(o.turn!=null&&o.turn!=="")$("acTurn").value=o.turn; if(o.lit!=null&&o.lit!=="")$("acLitter").value=o.lit; if(o.dd!=null&&o.dd!=="")$("acDead").value=o.dd; }catch(e){} }
+function acSave(){ try{ localStorage.setItem(AC_KEY,JSON.stringify({turn:$("acTurn").value,lit:$("acLitter").value,dd:$("acDead").value})); }catch(e){} }
 function pigAutoFill(){ if(SP!=="pig") return;
   const c=cur(), r=M.data[c], pr=prevOf[c]?M.data[prevOf[c]]:null;
   if(!pr){ alert("전분기 자료가 없어 자동계산할 수 없습니다. 먼저 전분기(직전 분기) 자료를 불러오거나 입력하세요."); return; }
   const total=dispTotal(r), boar=gv(r,"boar")||0, sow=gv(r,"sow")||0;
   if(total==null){ alert("이번 분기 '합계'를 먼저 입력하세요(합계·종돈·모돈 입력 후 자동계산)."); return; }
-  const fr=parseFloat($("acFarrow").value), pg=parseFloat($("acPreg").value), lit=parseFloat($("acLitter").value), dd=parseFloat($("acDead").value);
-  if(!isNaN(fr)) r.farrow=Math.round(sow*fr/100);
-  if(!isNaN(pg)){ const preg=Math.round(sow*pg/100), a=Math.round(preg/3), b=Math.round(preg/3); r.preg1=a; r.preg2=b; r.preg3=preg-a-b; }
+  const R=parseFloat($("acTurn").value), lit=parseFloat($("acLitter").value), dd=parseFloat($("acDead").value);
+  // [v125] 모돈 회전율 R(회/년)로 분만·임신 연동: 분만모돈=모돈×R÷4(분기), 임신모돈=모돈×임신기간114일×R÷365
+  if(!isNaN(R)){ r.farrow=Math.round(sow*R/4);
+    const preg=Math.round(sow*GEST_DAYS*R/YEAR_DAYS), a=Math.round(preg/3), b=Math.round(preg/3); r.preg1=a; r.preg2=b; r.preg3=preg-a-b; }
   if(!isNaN(lit)&&r.farrow!=null) r.prod=Math.round(r.farrow*lit);
   if(!isNaN(dd)) r.dead=Math.round(total*dd/100);
   const ak=["u2","g24","b46","m68","f68"], pv=ak.map(k=>gv(pr,k)||0), ps=pv.reduce((x,y)=>x+y,0), sub=total-boar-sow;
@@ -555,7 +556,7 @@ $("period").onchange=()=>{ buildTables(); recalc(); inspect(); hsub(); };
 document.querySelectorAll("#chips .chip").forEach(ch=>ch.onclick=()=>setSpecies(ch.dataset.sp));
 /* [v124] 자동계산 배선 */
 if($("btnAutoCalc")) $("btnAutoCalc").onclick=pigAutoFill;
-["acFarrow","acPreg","acLitter","acDead"].forEach(id=>{ const el=$(id); if(el) el.addEventListener("input",acSave); });
+["acTurn","acLitter","acDead"].forEach(id=>{ const el=$(id); if(el) el.addEventListener("input",acSave); });
 acLoad();
 
 /* ===== 사이드 바로가기(저장) 패널 ===== */
