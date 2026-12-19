@@ -1,4 +1,4 @@
-<!-- index.html · 저장: 2026-09-17 KST · GA(G-PYTDP9E5YL)+방문자카운터(실시간/오늘/누적/조회수·최초빌드 2026.9.17 by Mr.Hyun), 축종 빠른학습 삭제(축종배우기로 통합), 카운터 GAS_URL 연결, 새로고침 위치유지+카운터 부분표시·재시도, 가축마리수(17시도 색칩·청단축·초기화), 축비 조사표 통합(survey.html·7축종 버튼→임베드), 전 페이지 구글+네이버 애널리틱스 · v27(2026-09-22): 홈 메뉴 '홈'=맨위로 스크롤, PC에서만 헤더+메뉴 고정+스크롤 시 자동 숨김/표시(모바일 미적용), 전 페이지 헤더 표준화(왼쪽 뒤로가기·오른쪽 홈: 조사도우미·현장도우미·조사용어·생산비분석·질병현장), 생산비분석 헤더 페이지폭 정렬, 가축질병 페이지 PC폭 확대(홈과 동일)·제목 '가축질병 및 마리수 현장정보'로 변경 · v65(2026-10-04): PWA 홈화면앱 + 모바일 레이아웃 + 산지가격 갱신 [아이폰 홈화면 앱 동작 확인 완료]. (1)전 페이지에 홈화면앱 메타(apple-mobile-web-app-capable·mobile-web-app-capable·status-bar black-translucent·title 두당·apple-touch-icon·manifest 링크) → 홈화면 추가 시 주소창 없이 앱으로 실행. (2)모바일 '주요 업무 바로가기' 한 줄 3개+설명 숨겨 세로 축소(.cards.main). (3)소 이력조회·인공수정이력·오프라인 조사표를 현장도우미 아래 '개별 조사도구'(기본 닫힘 details)로 이동(소 개체 통합조회와 중복 정리). (4)지도/게임센터/PDF센터 링크 target="_blank" 제거 + manifest scope "/"·start_url 절대경로 → 같은 오리진 /home/(텐아르) 페이지도 앱 안에서 열림(주소창 없음). (5)SW HTML 네트워크 우선(최신 페이지 항상 반영). ※설정/링크 변경 반영은 '설정>Safari>웹사이트 데이터 삭제 후 홈화면 재추가' 필요. 산지가격 prices.json 2026-10-02까지 갱신(다봄 공식자료) · v74(2026-10-06 06:15 KST): '개별 조사도구'에 두당·텐아르 QR 공유 추가 — '📱 두당·텐아르 QR코드 공유' 버튼→팝업(모달)에 두당(파랑 테두리·원주소 github.io/dudang·단축 m.site.naver.com/2hXNA)·텐아르(노랑 테두리·원주소 github.io/home·단축 m.site.naver.com/26ZBJ) QR 2개(오프라인 동작 위해 PNG data URI 내장, segno 생성)+각 '주소 공유·복사'(navigator.share→클립보드→prompt 폴백), ✕·배경클릭·Esc 닫기. 두당 설명 '가축동향조사, 축산물생산비조사 현장지원' · v83(2026-10-30 06:49 KST): 주요 업무에 '가축동향조사표'(gachuk.html) 카드 추가(돼지 1차) · v124(2026-12-18 04:56 KST): 홈 '최근 가축질병 발생현황 및 지역별 마리수' 질병지도(iframe #diseaseFrame) 스크롤 보호 — 투명 덮개(#mapGuard)가 평소 터치를 받아 페이지 스크롤되게 하고(지도 오작동 방지), 지도를 한 번 탭하면 덮개가 사라져 지도 조작 가능, 페이지 스크롤 또는 지도 바깥 터치 시 덮개 재잠금. 하단 안내문구 '👆 지도를 한 번 탭하면 조작할 수 있어요' 표시 -->
+<!-- index.html · 저장: 2026-09-17 KST · GA(G-PYTDP9E5YL)+방문자카운터(실시간/오늘/누적/조회수·최초빌드 2026.9.17 by Mr.Hyun), 축종 빠른학습 삭제(축종배우기로 통합), 카운터 GAS_URL 연결, 새로고침 위치유지+카운터 부분표시·재시도, 가축마리수(17시도 색칩·청단축·초기화), 축비 조사표 통합(survey.html·7축종 버튼→임베드), 전 페이지 구글+네이버 애널리틱스 · v27(2026-09-22): 홈 메뉴 '홈'=맨위로 스크롤, PC에서만 헤더+메뉴 고정+스크롤 시 자동 숨김/표시(모바일 미적용), 전 페이지 헤더 표준화(왼쪽 뒤로가기·오른쪽 홈: 조사도우미·현장도우미·조사용어·생산비분석·질병현장), 생산비분석 헤더 페이지폭 정렬, 가축질병 페이지 PC폭 확대(홈과 동일)·제목 '가축질병 및 마리수 현장정보'로 변경 · v65(2026-10-04): PWA 홈화면앱 + 모바일 레이아웃 + 산지가격 갱신 [아이폰 홈화면 앱 동작 확인 완료]. (1)전 페이지에 홈화면앱 메타(apple-mobile-web-app-capable·mobile-web-app-capable·status-bar black-translucent·title 두당·apple-touch-icon·manifest 링크) → 홈화면 추가 시 주소창 없이 앱으로 실행. (2)모바일 '주요 업무 바로가기' 한 줄 3개+설명 숨겨 세로 축소(.cards.main). (3)소 이력조회·인공수정이력·오프라인 조사표를 현장도우미 아래 '개별 조사도구'(기본 닫힘 details)로 이동(소 개체 통합조회와 중복 정리). (4)지도/게임센터/PDF센터 링크 target="_blank" 제거 + manifest scope "/"·start_url 절대경로 → 같은 오리진 /home/(텐아르) 페이지도 앱 안에서 열림(주소창 없음). (5)SW HTML 네트워크 우선(최신 페이지 항상 반영). ※설정/링크 변경 반영은 '설정>Safari>웹사이트 데이터 삭제 후 홈화면 재추가' 필요. 산지가격 prices.json 2026-10-02까지 갱신(다봄 공식자료) · v74(2026-10-06 06:15 KST): '개별 조사도구'에 두당·텐아르 QR 공유 추가 — '📱 두당·텐아르 QR코드 공유' 버튼→팝업(모달)에 두당(파랑 테두리·원주소 github.io/dudang·단축 m.site.naver.com/2hXNA)·텐아르(노랑 테두리·원주소 github.io/home·단축 m.site.naver.com/26ZBJ) QR 2개(오프라인 동작 위해 PNG data URI 내장, segno 생성)+각 '주소 공유·복사'(navigator.share→클립보드→prompt 폴백), ✕·배경클릭·Esc 닫기. 두당 설명 '가축동향조사, 축산물생산비조사 현장지원' · v83(2026-10-30 06:49 KST): 주요 업무에 '가축동향조사표'(gachuk.html) 카드 추가(돼지 1차) · v124(2026-12-18 04:56 KST): 홈 '최근 가축질병 발생현황 및 지역별 마리수' 질병지도(iframe #diseaseFrame) 스크롤 보호 — 투명 덮개(#mapGuard)가 평소 터치를 받아 페이지 스크롤되게 하고(지도 오작동 방지), 지도를 한 번 탭하면 덮개가 사라져 지도 조작 가능, 페이지 스크롤 또는 지도 바깥 터치 시 덮개 재잠금. 하단 안내문구 '👆 지도를 한 번 탭하면 조작할 수 있어요' 표시 · v125(2026-12-20 KST): 홈 환경안내 2종 추가. (1)아이폰 사파리(홈화면앱 아님·카카오 아님) 접속 시 7일 데이터 삭제 경고 팝업(#iosModal) — 홈 화면 추가+조사표 저장/공유 백업 안내, '닫기/확인(7일간 숨김)' 시 localStorage dudang_envNotice에 시각 저장해 7일간 재노출 안 함, Esc·배경클릭 닫기. (2)카카오톡 인앱(userAgent KAKAOTALK)에서 열면 상단 고정 바(#kakaoBar)+'Chrome으로 열기' 버튼 표시 — 안드로이드 intent://(package com.android.chrome), iOS googlechromes://, 미설치 시 메뉴로 외부 브라우저 열기 안내문구(iOS=Safari로 열기). 감지: navigator.standalone/display-mode standalone 제외 -->
 <!-- 두당(頭當) 통합대시보드 · 1단계 뼈대 · 기존 기능(cattle/disease/생산비) 허브 -->
 <!doctype html>
 <html lang="ko">
@@ -120,6 +120,21 @@
   .qr-modal-h b{font-size:17px;color:#1a365d;}
   .qr-modal-h .qrx{border:none;background:#eef3f9;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#4a5568;}
   .qr-modal-note{font-size:12.5px;color:#718096;text-align:center;margin-top:10px;}
+  /* 환경 안내: 카카오톡 인앱 바 + iOS 데이터 경고 */
+  #kakaoBar{position:sticky;top:0;z-index:10000;background:#4b2e2e;color:#fff;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:13px;line-height:1.45;}
+  #kakaoBar[hidden]{display:none;}
+  #kakaoBar b{color:#ffd56b;}
+  #kakaoBar button{border:none;background:#ffd56b;color:#3a2a00;font-weight:700;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;}
+  #kakaoBar .kb-hint{flex-basis:100%;text-align:center;font-size:11.5px;color:#e6d2d2;}
+  .ios-note{font-size:14px;color:#2d3748;line-height:1.65;}
+  .ios-note p{margin:6px 0;}
+  .ios-note ol{margin:8px 0 0;padding-left:20px;}
+  .ios-note li{margin:7px 0;}
+  .ios-note .em{color:#c53030;font-weight:700;}
+  .ios-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;}
+  .ios-acts button{border:none;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;}
+  .ios-acts .primary{background:#1a365d;color:#fff;}
+  .ios-acts .ghost{background:#eef3f9;color:#4a5568;}
   .qrsh{display:inline-block;margin-top:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#fff;background:#2b6cb0;border:none;border-radius:8px;cursor:pointer;}
   .qrsh.tenar{background:#e0a000;}
   @media(max-width:760px){
@@ -143,6 +158,11 @@
 <style>html,body{touch-action:manipulation}</style>
 </head>
 <body>
+<div id="kakaoBar" hidden>
+  <span><b>⚠️ 카카오톡 안</b>에서 열렸습니다. 데이터 저장·백업이 불안정해요.</span>
+  <button type="button" onclick="openInChrome()">Chrome으로 열기</button>
+  <span class="kb-hint" id="kbHint"></span>
+</div>
 <div id="topbar">
 <header>
   <div class="head-row">
@@ -279,6 +299,25 @@
       <div class="qr-modal-note">QR을 스캔하거나 ‘주소 공유·복사’로 전달하세요.</div>
     </div>
   </div>
+
+  <!-- iOS 데이터 보관 경고 팝업 -->
+  <div id="iosModal" class="qr-modal" hidden onclick="if(event.target===this)closeIosModal()">
+    <div class="qr-modal-bd" role="dialog" aria-modal="true" aria-label="데이터 보관 안내" style="max-width:460px;">
+      <div class="qr-modal-h"><b>⚠️ 데이터 보관 안내</b><button type="button" class="qrx" onclick="closeIosModal()" aria-label="닫기">✕</button></div>
+      <div class="ios-note">
+        <p>아이폰 사파리는 <span class="em">7일 이상 접속하지 않으면</span> 저장한 조사자료가 삭제될 수 있습니다.</p>
+        <p>자료를 지키려면:</p>
+        <ol>
+          <li><b>홈 화면에 추가</b>해 앱으로 사용하세요. 하단(또는 상단) <b>공유 버튼</b>(⬆️ 네모+화살표) → <b>‘홈 화면에 추가’</b>. 앱으로 쓰면 데이터가 잘 유지됩니다.</li>
+          <li>중요한 조사자료는 각 조사표의 <b>‘저장 · 공유’</b>로 따로 백업하세요.</li>
+        </ol>
+      </div>
+      <div class="ios-acts">
+        <button type="button" class="ghost" onclick="closeIosModal()">닫기</button>
+        <button type="button" class="primary" onclick="closeIosModal()">확인 (7일간 숨김)</button>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -394,6 +433,44 @@
 if(!wcs_add) var wcs_add = {};
 wcs_add["wa"] = "1b150b27ece7010";
 if(window.wcs) { wcs_do(); }
+</script>
+<script>
+/* 환경 안내: iOS 7일 데이터 삭제 경고 + 카카오톡 인앱 → Chrome 열기 */
+(function(){
+  var ua=navigator.userAgent||'';
+  var isKakao=/KAKAOTALK/i.test(ua);
+  var isIOS=(/iPad|iPhone|iPod/.test(ua)) && !window.MSStream;
+  var isAndroid=/Android/i.test(ua);
+  var standalone=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+
+  // 외부 브라우저(크롬)로 현재 주소 열기
+  window.openInChrome=function(){
+    var url=location.host+location.pathname+location.search+location.hash;
+    if(isAndroid){ location.href='intent://'+url+'#Intent;scheme=https;package=com.android.chrome;end'; }
+    else { location.href='googlechromes://'+url; }   // iOS: 크롬 설치 시 https 열기
+  };
+
+  function closeIosModal(){ var m=document.getElementById('iosModal'); if(m){ m.hidden=true; document.body.style.overflow=''; } try{ localStorage.setItem('dudang_envNotice', Date.now()); }catch(e){} }
+  window.closeIosModal=closeIosModal;
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var m=document.getElementById('iosModal'); if(m&&!m.hidden) closeIosModal(); } });
+
+  // 카카오톡 인앱 바
+  if(isKakao){
+    var bar=document.getElementById('kakaoBar'); if(bar) bar.hidden=false;
+    var hint=document.getElementById('kbHint');
+    if(hint) hint.textContent = isIOS
+      ? '크롬이 없으면 오른쪽 위 메뉴(⋯) → ‘Safari로 열기’'
+      : '열기 버튼이 안 되면 오른쪽 위 메뉴(⋯) → ‘다른 브라우저로 열기’';
+  }
+
+  // iOS 사파리(홈화면앱 아님, 카카오 아님) → 7일마다 데이터 경고
+  var WEEK=7*24*60*60*1000, last=0;
+  try{ last=+(localStorage.getItem('dudang_envNotice')||0); }catch(e){}
+  if(isIOS && !standalone && !isKakao && (Date.now()-last)>WEEK){
+    var m=document.getElementById('iosModal');
+    if(m){ setTimeout(function(){ m.hidden=false; document.body.style.overflow='hidden'; }, 600); }
+  }
+})();
 </script>
 <script src="js/ai_widget.js"></script>
 </body>

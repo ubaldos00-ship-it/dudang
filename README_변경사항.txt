@@ -2,6 +2,23 @@
 
 [변경 파일]
 - gachuk.html (가축동향조사표 v124 → v125)
+- index.html (홈 v124 → v125 · 환경안내 2종 추가)
+
+════════════════════════════════════════
+index.html · 홈 환경안내 2종 (iOS 데이터 경고 + 카카오톡 Chrome 열기)
+════════════════════════════════════════
+(1) 아이폰 사파리 7일 데이터 삭제 경고 팝업(#iosModal)
+  - 조건: iOS(iPhone/iPad/iPod) · 홈화면앱 아님(navigator.standalone/display-mode standalone 제외) · 카카오 아님.
+  - 내용: 7일 이상 미접속 시 저장 조사자료 삭제 가능 → ①홈 화면에 추가해 앱으로 사용 ②조사표 '저장·공유'로 백업.
+  - 닫기/확인(7일간 숨김) 시 localStorage 'dudang_envNotice'에 시각 저장 → 7일간 재노출 안 함. Esc·배경클릭 닫기.
+(2) 카카오톡 인앱 → Chrome 열기 상단 고정 바(#kakaoBar)
+  - 조건: userAgent에 KAKAOTALK 포함 시 표시.
+  - 'Chrome으로 열기' 버튼: 안드로이드 intent://HOST/PATH#Intent;scheme=https;package=com.android.chrome;end ·
+    iOS googlechromes://HOST/PATH(크롬 설치 시).
+  - 미설치 안내문구: iOS='오른쪽 위 메뉴(⋯)→Safari로 열기', 안드로이드='다른 브라우저로 열기'.
+  - 검증: node --check OK, UA 5종 감지 정상(iOS Safari/iOS Kakao/Android Kakao/Android Chrome/Desktop),
+    URL 생성 정상, 모달 열기·닫기·7일 타이머 저장 확인, 모바일 렌더 확인.
+  - 기존 홈 기능(카운터·질병지도·QR공유·스크롤복원) 무변경.
 
 ════════════════════════════════════════
 돼지 자동계산 번식모델을 '모돈 회전율' 기반으로 전환
