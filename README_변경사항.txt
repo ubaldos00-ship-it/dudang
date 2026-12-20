@@ -2,7 +2,20 @@
 
 [변경 파일]
 - gachuk.html (가축동향조사표 v124 → v125)
-- index.html (홈 v124 → v125 · 환경안내 2종 추가)
+- index.html (홈 v124 → v126 · 환경안내 2종 + 공유 미리보기)
+- og_preview.png (신규 · 카카오톡 공유 카드 이미지 1200×630)
+
+════════════════════════════════════════
+index.html v126 · 카카오톡·SNS 공유 미리보기(Open Graph)
+════════════════════════════════════════
+- 카톡으로 링크 보낼 때 텐아르처럼 QR+제목+주소 카드가 뜨도록 og 메타 추가.
+- og:title '가축동향·축산물생산비조사 현장지원 · 두당', og:description, og:url(/dudang/),
+  og:image(og_preview.png?v=127, 1200×630), twitter summary_large_image, meta description.
+- og_preview.png: 파랑 테마(네이비 QR+제목, 파랑 액센트 '· 두당'·URL) — 텐아르(초록)와 다른 색.
+  QR = https://ubaldos00-ship-it.github.io/dudang/
+- ※ 카톡 미리보기는 서버 캐시됨. 안 바뀌면 '카카오 디벨로퍼스 캐시 초기화' 또는
+  주소 뒤 ?v=2 등을 붙여 공유하면 새 카드가 뜬다.
+- og_preview.png를 반드시 /dudang/ 루트에 함께 올릴 것.
 
 ════════════════════════════════════════
 index.html · 홈 환경안내 2종 (iOS 데이터 경고 + 카카오톡 Chrome 열기)
