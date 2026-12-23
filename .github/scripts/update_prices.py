@@ -311,8 +311,11 @@ def acpa_login():
         data = urllib.parse.urlencode({'mb_id': mid, 'mb_password': pw}).encode()
         op.open(urllib.request.Request('https://www.poultry.or.kr/bbs/login_check.php', data=data, headers=hdr), timeout=25).read()
         t = acpa_fetch(ACPA_DAILY + '?limit=5', op)
-        return op if ('로그아웃' in t or '서울' in t) else None
-    except Exception:
+        ok = ('로그아웃' in t) or ('logout.php' in t)
+        print('[acpa] login verify:', 'OK' if ok else 'FAIL', '(resp %d bytes)' % len(t))
+        return op if ok else None
+    except Exception as e:
+        print('[acpa] login error:', type(e).__name__, str(e)[:120])
         return None
 
 def acpa_member_daily(op, limit):
@@ -356,6 +359,7 @@ def collect_acpa(doc):
                 pr.setdefault('se_' + g, {}).update({'price': pr[g].get('price')})
                 del pr[g]
     # 회원 로그인 시 전국 수집(백필 포함)
+    print('[acpa] creds present:', bool(os.environ.get('POULTRY_ID')), bool(os.environ.get('POULTRY_PW')))
     op = acpa_login()
     n = 0
     if op:
@@ -368,6 +372,7 @@ def collect_acpa(doc):
             for code, v in codes.items():
                 rec[code] = {"price": v, "previousPrice": None}
             n += 1
+        print('[acpa] member fetched days:', n, '(limit %d)' % limit)
     # 홈 공개표의 '오늘' 서울값(회원표는 1~2일 지연이라 최신 보정). 전일/전월/전년은 표 값 그대로.
     home = first_table(acpa_fetch(), "육계시세")
     hrows = {lbl: [em(tds[0]), em(tds[1]), em(tds[2]), em(tds[3])]
