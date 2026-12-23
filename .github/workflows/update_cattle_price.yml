@@ -1,4 +1,4 @@
-name: 소 산지가격 자동수집(다봄)
+name: 축산물 산지가격 자동수집(다봄)
 
 # 매 평일 18:00 KST(=09:00 UTC) 실행 + 수동 실행 버튼
 on:
@@ -25,10 +25,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 산지가격 수집
+      - name: 산지가격 수집(소·돼지·계란·육계·병아리)
         env:
           PRICE_FILE: data/cattle_price/prices.json
-        run: python .github/scripts/update_price.py
+        run: python .github/scripts/update_prices.py
 
       - name: 변경 시 커밋·푸시
         run: |
@@ -38,6 +38,6 @@ jobs:
             git config user.name  "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add data/cattle_price/prices.json
-            git commit -m "소 산지가격 자동수집(다봄) $(TZ=Asia/Seoul date '+%Y-%m-%d')"
+            git commit -m "축산물 산지가격 자동수집(다봄) $(TZ=Asia/Seoul date '+%Y-%m-%d')"
             git push
           fi
