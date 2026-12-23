@@ -3,7 +3,7 @@
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
  "latestDate": "2026-12-22",
- "updatedAt": "2026-12-23T22:14:27+09:00",
+ "updatedAt": "2026-12-23T22:25:13+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -8645,7 +8645,7 @@
     }
    },
    "latestDate": "2026-12-22",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "egg": {
    "label": "계란(산란계)",
@@ -9036,7 +9036,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "chicken": {
    "label": "육계",
@@ -9427,7 +9427,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "chick": {
    "label": "병아리(산란계 초생추)",
@@ -9466,7 +9466,7 @@
     }
    },
    "latestDate": "2026-11",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "kpc_live": {
    "label": "육계 생계(운반비포함)",
@@ -19218,7 +19218,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "kpc_chick": {
    "label": "병아리(육계·일별)",
@@ -24098,7 +24098,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "kpc_factory": {
    "label": "닭고기 공장도(냉장·벌크)",
@@ -41130,7 +41130,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "kpc_samgye": {
    "label": "삼계",
@@ -55730,7 +55730,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "acpa_live": {
    "label": "육계 생계(대한양계협회)",
@@ -61502,6 +61502,10 @@
       "jj_s": {
        "price": 1900,
        "previousPrice": 1900
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1700
       }
      }
     },
@@ -94050,6 +94054,10 @@
       "jj_s": {
        "price": 1700,
        "previousPrice": 1600
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
       }
      }
     },
@@ -94098,6 +94106,10 @@
       "jj_s": {
        "price": 1700,
        "previousPrice": 1700
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
       }
      }
     },
@@ -94146,6 +94158,10 @@
       "jj_s": {
        "price": 1700,
        "previousPrice": 1700
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
       }
      }
     },
@@ -94194,6 +94210,10 @@
       "jj_s": {
        "price": 1600,
        "previousPrice": 1700
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
       }
      }
     },
@@ -94248,6 +94268,10 @@
       "jj_s": {
        "price": null,
        "previousPrice": 1600
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
       }
      }
     }
@@ -94264,6 +94288,10 @@
     [
      "se_s",
      "서울 소"
+    ],
+    [
+     "cc_l",
+     "충청 대"
     ],
     [
      "bs_l",
@@ -94300,7 +94328,7 @@
    ],
    "note": "대한양계협회 기준시세",
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "acpa_chick": {
    "label": "병아리(대한양계협회)",
@@ -94326,7 +94354,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   },
   "acpa_egg": {
    "label": "계란(대한양계협회)",
@@ -189041,6 +189069,30 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1570
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189141,6 +189193,30 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189241,6 +189317,30 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189341,6 +189441,30 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189445,6 +189569,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189549,6 +189693,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189653,6 +189817,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189757,6 +189941,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189861,6 +190065,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -189965,6 +190189,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190069,6 +190313,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190173,6 +190437,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190277,6 +190561,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190381,6 +190685,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190485,6 +190809,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190589,6 +190933,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190693,6 +191057,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190797,6 +191181,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -190901,6 +191305,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191005,6 +191429,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191109,6 +191553,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191213,6 +191677,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191317,6 +191801,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191421,6 +191925,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191525,6 +192049,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191629,6 +192173,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191733,6 +192297,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191837,6 +192421,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -191941,6 +192545,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192045,6 +192669,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192149,6 +192793,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192253,6 +192917,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192357,6 +193041,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192461,6 +193165,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192565,6 +193289,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192669,6 +193413,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192773,6 +193537,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192877,6 +193661,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -192981,6 +193785,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193085,6 +193909,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193189,6 +194033,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193293,6 +194157,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193397,6 +194281,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193501,6 +194405,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193605,6 +194529,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193709,6 +194653,26 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193809,6 +194773,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -193909,6 +194897,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194009,6 +195021,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194109,6 +195145,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194209,6 +195269,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194309,6 +195393,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194409,6 +195517,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194509,6 +195641,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194609,6 +195765,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194709,6 +195889,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194809,6 +196013,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -194909,6 +196137,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195009,6 +196261,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195109,6 +196385,30 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1410
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195221,6 +196521,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195333,6 +196645,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195445,6 +196769,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195557,6 +196893,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195669,6 +197017,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195781,6 +197141,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -195893,6 +197265,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196005,6 +197389,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196117,6 +197513,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196229,6 +197637,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196341,6 +197761,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196453,6 +197885,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196565,6 +198009,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196677,6 +198133,18 @@
       "jj_jung": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196781,6 +198249,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1530
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196885,6 +198373,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -196989,6 +198497,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197093,6 +198621,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197197,6 +198745,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197301,6 +198869,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197405,6 +198993,26 @@
       "jj_jung": {
        "price": 1540,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197513,6 +199121,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1540
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197621,6 +199245,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197729,6 +199369,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197837,6 +199493,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -197945,6 +199617,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198053,6 +199741,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198161,6 +199865,22 @@
       "jj_jung": {
        "price": 1580,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_wang": {
+       "price": null,
+       "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198273,6 +199993,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1580
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198385,6 +200117,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198497,6 +200241,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198609,6 +200365,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198721,6 +200489,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198833,6 +200613,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -198945,6 +200737,18 @@
       "jj_jung": {
        "price": 1660,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199053,6 +200857,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1660
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199161,6 +200981,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199269,6 +201105,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199377,6 +201229,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199485,6 +201353,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199593,6 +201477,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199701,6 +201601,22 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199801,6 +201717,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -199901,6 +201841,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200001,6 +201965,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200101,6 +202089,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200201,6 +202213,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200301,6 +202337,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200401,6 +202461,30 @@
       "jj_jung": {
        "price": 1630,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200497,6 +202581,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1630
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200593,6 +202705,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200689,6 +202829,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200785,6 +202953,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200881,6 +203077,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -200977,6 +203201,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201073,6 +203325,34 @@
       "jj_jung": {
        "price": 1730,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201169,6 +203449,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1730
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201265,6 +203573,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201361,6 +203697,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201457,6 +203821,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201553,6 +203945,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201649,6 +204069,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201745,6 +204193,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201841,6 +204317,34 @@
       "jj_jung": {
        "price": 1760,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -201937,6 +204441,34 @@
       "jj_jung": {
        "price": 1830,
        "previousPrice": 1760
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202033,6 +204565,34 @@
       "jj_jung": {
        "price": 1830,
        "previousPrice": 1830
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202129,6 +204689,34 @@
       "jj_jung": {
        "price": 1830,
        "previousPrice": 1830
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202225,6 +204813,34 @@
       "jj_jung": {
        "price": 1830,
        "previousPrice": 1830
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202321,6 +204937,34 @@
       "jj_jung": {
        "price": 1830,
        "previousPrice": 1830
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202417,6 +205061,34 @@
       "jj_jung": {
        "price": 1830,
        "previousPrice": 1830
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202513,6 +205185,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1830
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202609,6 +205309,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202705,6 +205433,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202801,6 +205557,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202897,6 +205681,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -202993,6 +205805,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203089,6 +205929,34 @@
       "jj_jung": {
        "price": 1930,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203197,6 +206065,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203305,6 +206189,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 2030
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203413,6 +206313,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 2030
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203521,6 +206437,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 2030
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203629,6 +206561,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 2030
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203737,6 +206685,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 2030
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203845,6 +206809,22 @@
       "jj_jung": {
        "price": 2030,
        "previousPrice": 2030
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -203945,6 +206925,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 2030
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204045,6 +207049,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204145,6 +207173,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204245,6 +207297,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204345,6 +207421,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204445,6 +207545,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204545,6 +207669,30 @@
       "jj_jung": {
        "price": 1970,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204637,6 +207785,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2100
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204729,6 +207909,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2050
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204821,6 +208033,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2050
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -204913,6 +208157,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2050
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205005,6 +208281,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2050
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205097,6 +208405,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2050
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205189,6 +208529,38 @@
       "jj_dae": {
        "price": 2050,
        "previousPrice": 2050
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "jj_wang": {
+       "price": null,
+       "previousPrice": 2220
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1970
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205277,6 +208649,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 1970
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205365,6 +208773,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205453,6 +208897,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205541,6 +209021,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205629,6 +209145,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205717,6 +209269,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205805,6 +209393,42 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 2130
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205901,6 +209525,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -205997,6 +209649,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206093,6 +209773,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206189,6 +209897,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206285,6 +210021,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206381,6 +210145,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206477,6 +210269,34 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1720
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1630
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206585,6 +210405,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206693,6 +210529,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206801,6 +210653,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -206909,6 +210777,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207017,6 +210901,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207125,6 +211025,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207233,6 +211149,22 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207333,6 +211265,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2230
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207433,6 +211389,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2110
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207533,6 +211513,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2110
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207633,6 +211637,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2110
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207733,6 +211761,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2110
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207833,6 +211885,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2110
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -207933,6 +212009,30 @@
       "jj_dae": {
        "price": 2110,
        "previousPrice": 2110
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2310
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1930
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 2170
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208045,6 +212145,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2170
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208157,6 +212269,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2130
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208269,6 +212393,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2130
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208381,6 +212517,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2130
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208493,6 +212641,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2130
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208605,6 +212765,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2130
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208717,6 +212889,18 @@
       "jj_jung": {
        "price": 2130,
        "previousPrice": 2130
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208821,6 +213005,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2130
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -208925,6 +213129,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209029,6 +213253,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209133,6 +213377,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209237,6 +213501,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209341,6 +213625,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209445,6 +213749,26 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1900
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209557,6 +213881,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209669,6 +214005,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209781,6 +214129,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -209893,6 +214253,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210005,6 +214377,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210117,6 +214501,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210229,6 +214625,18 @@
       "jj_jung": {
        "price": 2210,
        "previousPrice": 2210
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2010
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210333,6 +214741,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2210
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210437,6 +214865,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210541,6 +214989,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210645,6 +215113,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210749,6 +215237,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210853,6 +215361,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -210957,6 +215485,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_wang": {
+       "price": null,
+       "previousPrice": 2190
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211061,6 +215609,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211165,6 +215733,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211269,6 +215857,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211373,6 +215981,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211477,6 +216105,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211581,6 +216229,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211685,6 +216353,26 @@
       "jj_jung": {
        "price": 2170,
        "previousPrice": 2170
+      },
+      "cc_dae": {
+       "price": null,
+       "previousPrice": 2320
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 2230
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211793,6 +216481,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2170
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -211901,6 +216605,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2090
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212009,6 +216729,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2090
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212117,6 +216853,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2090
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212225,6 +216977,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2090
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212333,6 +217101,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2090
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212441,6 +217225,22 @@
       "jj_jung": {
        "price": 2090,
        "previousPrice": 2090
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212545,6 +217345,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2090
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212649,6 +217469,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2060
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212753,6 +217593,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2060
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212857,6 +217717,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2060
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -212961,6 +217841,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2060
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213065,6 +217965,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2060
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213169,6 +218089,26 @@
       "jj_jung": {
        "price": 2060,
        "previousPrice": 2060
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1710
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213277,6 +218217,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2060
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213385,6 +218341,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213493,6 +218465,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213601,6 +218589,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213709,6 +218713,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213817,6 +218837,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -213925,6 +218961,22 @@
       "jj_jung": {
        "price": 2000,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214033,6 +219085,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 2000
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214141,6 +219209,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214249,6 +219333,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214357,6 +219457,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214465,6 +219581,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214573,6 +219705,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214681,6 +219829,22 @@
       "jj_jung": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214789,6 +219953,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -214897,6 +220077,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215005,6 +220201,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215113,6 +220325,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215221,6 +220449,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215329,6 +220573,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215437,6 +220697,22 @@
       "jj_jung": {
        "price": 1820,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215545,6 +220821,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1820
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215653,6 +220945,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215761,6 +221069,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215869,6 +221193,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -215977,6 +221317,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216085,6 +221441,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216193,6 +221565,22 @@
       "jj_jung": {
        "price": 1740,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216285,6 +221673,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1930
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216377,6 +221797,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1950
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216469,6 +221921,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1950
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216561,6 +222045,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1950
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216653,6 +222169,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1950
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216745,6 +222293,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1950
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216837,6 +222417,38 @@
       "jj_dae": {
        "price": 1950,
        "previousPrice": 1950
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1940
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1860
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1740
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -216941,6 +222553,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1740
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217045,6 +222677,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1770
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217149,6 +222801,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1770
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217253,6 +222925,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1770
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217357,6 +223049,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1770
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217461,6 +223173,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1770
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217565,6 +223297,26 @@
       "jj_jung": {
        "price": 1770,
        "previousPrice": 1770
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217661,6 +223413,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1900
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217757,6 +223537,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217853,6 +223661,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -217949,6 +223785,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218045,6 +223909,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218141,6 +224033,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218237,6 +224157,34 @@
       "jj_dae": {
        "price": 1810,
        "previousPrice": 1810
+      },
+      "cc_jung": {
+       "price": null,
+       "previousPrice": 1700
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1590
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1730
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218345,6 +224293,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1810
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218453,6 +224417,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1750
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218561,6 +224541,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1750
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218669,6 +224665,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1750
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218777,6 +224789,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1750
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218885,6 +224913,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1750
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -218993,6 +225037,22 @@
       "jj_dae": {
        "price": 1750,
        "previousPrice": 1750
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1350
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219105,6 +225165,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1750
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219217,6 +225289,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1690
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219329,6 +225413,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1690
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219441,6 +225537,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1690
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219553,6 +225661,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1690
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219665,6 +225785,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1690
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219777,6 +225909,18 @@
       "jj_dae": {
        "price": 1690,
        "previousPrice": 1690
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219885,6 +226029,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1690
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -219993,6 +226153,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1590
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220101,6 +226277,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1590
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220209,6 +226401,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1590
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220317,6 +226525,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1590
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220425,6 +226649,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1590
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220533,6 +226773,22 @@
       "jj_dae": {
        "price": 1590,
        "previousPrice": 1590
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220629,6 +226885,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1590
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220725,6 +227009,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1560
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220821,6 +227133,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1560
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -220917,6 +227257,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1560
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221013,6 +227381,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1560
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221109,6 +227505,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1560
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221205,6 +227629,34 @@
       "jj_dae": {
        "price": 1560,
        "previousPrice": 1560
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1770
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221301,6 +227753,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1770
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221397,6 +227877,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221493,6 +228001,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221589,6 +228125,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221685,6 +228249,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221781,6 +228373,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221877,6 +228497,34 @@
       "jj_jung": {
        "price": 1330,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_jung": {
+       "price": null,
+       "previousPrice": 1610
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -221977,6 +228625,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1330
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222077,6 +228749,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222177,6 +228873,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222277,6 +228997,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222377,6 +229121,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222477,6 +229245,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222577,6 +229369,30 @@
       "jj_jung": {
        "price": 1350,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222677,6 +229493,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1350
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222777,6 +229617,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1360
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222877,6 +229741,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1360
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -222977,6 +229865,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1360
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -223077,6 +229989,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1360
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -223177,6 +230113,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1360
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -223277,6 +230237,30 @@
       "jj_jung": {
        "price": 1360,
        "previousPrice": 1360
+      },
+      "se_so": {
+       "price": null,
+       "previousPrice": 1190
+      },
+      "cc_so": {
+       "price": null,
+       "previousPrice": 1250
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "gj_so": {
+       "price": null,
+       "previousPrice": 2210
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     },
@@ -223385,12 +230369,28 @@
       "jj_dae": {
        "price": 1530,
        "previousPrice": 1530
+      },
+      "bs_so": {
+       "price": null,
+       "previousPrice": 1210
+      },
+      "dg_so": {
+       "price": null,
+       "previousPrice": 1530
+      },
+      "jj_jung": {
+       "price": null,
+       "previousPrice": 1360
+      },
+      "jj_so": {
+       "price": null,
+       "previousPrice": 1370
       }
      }
     }
    },
    "latestDate": "2026-11-30",
-   "updatedAt": "2026-12-23T22:14:27+09:00"
+   "updatedAt": "2026-12-23T22:25:13+09:00"
   }
  }
 }
