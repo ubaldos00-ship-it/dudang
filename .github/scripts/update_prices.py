@@ -270,6 +270,7 @@ def collect_kpc(doc, sdate=None, edate=None):
 ACPA_HOME = "https://www.poultry.or.kr/"
 ACPA_DAILY = "https://www.poultry.or.kr/bbs/daily_price_info_table.php"
 ACPA_MONTH = "https://www.poultry.or.kr/bbs/month_price_info_table.php"
+ACPA_INFO  = "https://www.poultry.or.kr/bbs/price_info_table.php"  # 병아리/성계육/중추/토종닭(월별)
 ACPA_REGIONS = [("se", "서울"), ("cc", "충청"), ("bs", "부산"), ("dg", "대구"), ("gj", "광주"), ("jj", "전주")]
 ACPA_GRADES = [("l", "대"), ("m", "중"), ("s", "소")]
 ACPA_EGG_GRADES = [("wang", "왕란"), ("teuk", "특란"), ("dae", "대란"), ("jung", "중란"), ("so", "소란")]
@@ -390,6 +391,27 @@ def acpa_month(op, months):
                         live.setdefault(date, {})["%s_%s" % (rc, gc)] = v
     return live, egg
 
+def acpa_info_chick(op, months):
+    """병아리/성계육/중추/토종닭 월별표 → 병아리(육용실용계) {date: price}.
+    조사일 행: [조사일(YYYY-MM-DD), 육용종계, 육용실용계, ...]. 병아리=육용실용계=cells[2]."""
+    out = {}
+    for (y, m) in months:
+        try:
+            t = acpa_fetch("%s?year=%d&month=%d" % (ACPA_INFO, y, m), op)
+        except Exception:
+            continue
+        p = _RowParser(); p.feed(t)
+        for cells in p.rows:
+            if len(cells) < 3:
+                continue
+            dm = re.match(r'^(\d{4}-\d{2}-\d{2})', cells[0])
+            if not dm:
+                continue
+            v = _num(cells[2])
+            if v is not None:
+                out[dm.group(1)] = v
+    return out
+
 def collect_acpa(doc):
     today = KST.strftime('%Y-%m-%d')
     r = {}
@@ -465,19 +487,40 @@ def collect_acpa(doc):
     if data:
         sp['latestDate'] = sorted(data)[-1]
     r['acpa_live'] = n if op else 0
-    # --- 병아리(홈 공개표) ---
+    # --- 병아리(acpa_chick): 월별표(육용실용계) 과거이력 + 홈표 '오늘' 보정 ---
     hb = first_table(acpa_fetch(), "육계시세")
     brows = {lbl: [em(tds[0]), em(tds[1]), em(tds[2]), em(tds[3])]
              for lbl, tds in data_rows(hb) if lbl == "병아리" and len(tds) >= 4}
     spc = _species(doc, "acpa_chick", "병아리(대한양계협회)", "원/수", "daily",
                    [["chick", "병아리"]], note="대한양계협회 기준시세")
+    cdata = spc['data']
+    # 월별표 병아리(육용실용계) 이력: 미보유면 2년 백필, 있으면 현재+직전월
+    if op:
+        has_hist = sum(1 for d in cdata if 'chick' in cdata[d].get('prices', {})) > 3
+        if has_hist:
+            y, m = KST.year, KST.month
+            pm = (y, m - 1) if m > 1 else (y - 1, 12)
+            cmonths = [pm, (y, m)]
+        else:
+            cmonths = [(yy, mm) for yy in range(2023, KST.year + 1)
+                       for mm in range(1, 13)
+                       if not (yy == 2023 and mm < 12) and not (yy == KST.year and mm > KST.month)]
+        hist = acpa_info_chick(op, cmonths)
+        for d, v in hist.items():
+            cdata.setdefault(d, {"prices": {}})["prices"]["chick"] = {"price": v, "previousPrice": None}
+        print('[acpa] 병아리 이력 fetched:', len(hist), '일 (months %d)' % len(cmonths))
+    # 홈표 '오늘'(회원표보다 최신). 전일/전월/전년은 홈 값 보존
+    chick_today = None
     if "병아리" in brows:
         v = brows["병아리"]
-        spc['data'][today] = {"prices": {"chick": {"price": v[0], "previousPrice": v[1],
-                                                   "prevMonth": v[2], "prevYear": v[3]}}}
-    if spc['data']:
-        spc['latestDate'] = sorted(spc['data'])[-1]
-    r['acpa_chick'] = 1 if "병아리" in brows else 0
+        chick_today = {"price": v[0], "previousPrice": v[1], "prevMonth": v[2], "prevYear": v[3]}
+        cdata.setdefault(today, {"prices": {}})["prices"]["chick"] = dict(chick_today)
+    _recompute(cdata, ["chick"])
+    if chick_today and today in cdata:
+        cdata[today]["prices"]["chick"] = dict(chick_today)
+    if cdata:
+        spc['latestDate'] = sorted(cdata)[-1]
+    r['acpa_chick'] = len(cdata)
     # --- 계란(acpa_egg) 6지역 전등급(월별표) ---
     spe = _species(doc, "acpa_egg", "계란(대한양계협회)", "원/10개", "daily", [],
                    note="대한양계협회 기준시세")
