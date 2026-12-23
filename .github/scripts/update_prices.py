@@ -14,7 +14,8 @@
 다봄은 1~2일 지연 발행. 당일 값이 '-' 이면 건너뛴다(값 있는 날만 저장, idempotent).
 distrPrice/chick 페이지는 최근 구간을 한 번에 보여주므로, 보이는 날짜·월을 모두 upsert 한다.
 """
-import re, json, os, sys, urllib.request, html as H
+import re, json, os, sys, urllib.request, urllib.parse, http.cookiejar, html as H
+from html.parser import HTMLParser
 from datetime import datetime, timezone, timedelta
 
 PRICE_FILE = os.environ.get("PRICE_FILE", "data/cattle_price/prices.json")
@@ -259,6 +260,157 @@ def collect_kpc(doc, sdate=None, edate=None):
         {"h35": 6, "h40": 7, "h4555": 8, "h60": 9, "h65": 10}, fac)
     return r
 
+# ---------------- 대한양계협회(poultry.or.kr) ----------------
+#  별도 섹션(acpa_*). 한국육계협회(kpc_*)와 병행 — 추이 비교용.
+#  육계생계(acpa_live): 지역(서울·부산·대구·광주·전주)×등급(대/중/소).
+#    - 회원 로그인(POULTRY_ID/POULTRY_PW Secret) 시: 일일 육계시세(daily_price_info_table.php) 전국 수집.
+#      데이터 적으면(<700일) 2년치 백필(limit=730), 이후 최근분만(limit=30).
+#    - 로그인 없거나 실패 시: 홈 공개표(서울 대표)만 수집.
+#  병아리(acpa_chick): 홈 공개표(회원표엔 병아리 없음).
+ACPA_HOME = "https://www.poultry.or.kr/"
+ACPA_DAILY = "https://www.poultry.or.kr/bbs/daily_price_info_table.php"
+ACPA_REGIONS = [("se", "서울"), ("bs", "부산"), ("dg", "대구"), ("gj", "광주"), ("jj", "전주")]
+ACPA_GRADES = [("l", "대"), ("m", "중"), ("s", "소")]
+_REGION_BY_NAME = {n: c for c, n in ACPA_REGIONS}
+
+def acpa_fetch(url=ACPA_HOME, opener=None):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': ACPA_HOME})
+    r = (opener.open(req, timeout=30) if opener else urllib.request.urlopen(req, timeout=30))
+    return r.read().decode('utf-8', 'ignore')
+
+class _RowParser(HTMLParser):
+    """중첩 테이블에 안전하게 tr→[셀텍스트...] 추출."""
+    def __init__(self):
+        super().__init__(); self.rows = []; self.cur = None; self.cell = None; self.buf = []
+    def handle_starttag(self, tag, attrs):
+        if tag == 'tr': self.cur = []
+        elif tag in ('td', 'th') and self.cur is not None: self.cell = []
+    def handle_endtag(self, tag):
+        if tag in ('td', 'th') and self.cell is not None and self.cur is not None:
+            self.cur.append(' '.join(''.join(self.cell).split())); self.cell = None
+        elif tag == 'tr' and self.cur is not None:
+            self.rows.append(self.cur); self.cur = None
+    def handle_data(self, d):
+        if self.cell is not None: self.cell.append(d)
+
+def _num(s):
+    if not s or s == '-': return None
+    m = re.search(r'[0-9][0-9,]*', s)
+    return int(m.group(0).replace(',', '')) if m else None
+
+def acpa_login():
+    """POULTRY_ID/POULTRY_PW 있으면 로그인 opener 반환, 아니면 None. 자격증명은 로그에 안 찍음."""
+    mid = os.environ.get('POULTRY_ID'); pw = os.environ.get('POULTRY_PW')
+    if not (mid and pw):
+        return None
+    cj = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    hdr = {'User-Agent': 'Mozilla/5.0', 'Referer': 'https://www.poultry.or.kr/bbs/login.php'}
+    try:
+        op.open(urllib.request.Request('https://www.poultry.or.kr/bbs/login.php', headers=hdr), timeout=25).read()
+        data = urllib.parse.urlencode({'mb_id': mid, 'mb_password': pw}).encode()
+        op.open(urllib.request.Request('https://www.poultry.or.kr/bbs/login_check.php', data=data, headers=hdr), timeout=25).read()
+        t = acpa_fetch(ACPA_DAILY + '?limit=5', op)
+        return op if ('로그아웃' in t or '서울' in t) else None
+    except Exception:
+        return None
+
+def acpa_member_daily(op, limit):
+    """회원 일일 육계시세 전국 파싱 → {date: {code: price}} (code=지역_등급)."""
+    t = acpa_fetch("%s?date=%s&limit=%d" % (ACPA_DAILY, KST.strftime('%Y-%m-%d'), limit), op)
+    p = _RowParser(); p.feed(t)
+    out = {}; cur = None
+    for cells in p.rows:
+        if not cells:
+            continue
+        dm = re.match(r'^(\d{4}-\d{2}-\d{2})', cells[0])
+        if dm:
+            cur = dm.group(1)
+            region = cells[1] if len(cells) > 1 else None
+            base = 2
+        elif cells[0] in _REGION_BY_NAME:
+            region = cells[0]; base = 1
+        else:
+            continue
+        if cur is None or region not in _REGION_BY_NAME:
+            continue
+        rc = _REGION_BY_NAME[region]
+        rec = out.setdefault(cur, {})
+        for gi, (gc, _) in enumerate(ACPA_GRADES):
+            ix = base + gi * 2
+            rec["%s_%s" % (rc, gc)] = _num(cells[ix]) if ix < len(cells) else None
+    return out
+
+def collect_acpa(doc):
+    today = KST.strftime('%Y-%m-%d')
+    r = {}
+    # --- 육계생계(지역×등급) ---
+    sp = _species(doc, "acpa_live", "육계 생계(대한양계협회)", "원/kg", "daily", [],
+                  note="대한양계협회 기준시세")
+    data = sp['data']
+    # 레거시 단일코드(l/m/s) 정리 → 서울(se_*)로 승계
+    for d, day in data.items():
+        pr = day.get('prices', {})
+        for g in ('l', 'm', 's'):
+            if g in pr:
+                pr.setdefault('se_' + g, {}).update({'price': pr[g].get('price')})
+                del pr[g]
+    # 회원 로그인 시 전국 수집(백필 포함)
+    op = acpa_login()
+    n = 0
+    if op:
+        # 전국(부산 등)이 아직 없으면 2년치 백필, 있으면 최근분만
+        has_region = any('bs_l' in day.get('prices', {}) for day in data.values())
+        limit = 30 if has_region else 730
+        member = acpa_member_daily(op, limit)
+        for d, codes in member.items():
+            rec = data.setdefault(d, {"prices": {}})["prices"]
+            for code, v in codes.items():
+                rec[code] = {"price": v, "previousPrice": None}
+            n += 1
+    # 홈 공개표의 '오늘' 서울값(회원표는 1~2일 지연이라 최신 보정). 전일/전월/전년은 표 값 그대로.
+    home = first_table(acpa_fetch(), "육계시세")
+    hrows = {lbl: [em(tds[0]), em(tds[1]), em(tds[2]), em(tds[3])]
+             for lbl, tds in data_rows(home) if lbl in ("대", "중", "소") and len(tds) >= 4}
+    today_home = {}
+    if any(v[0] is not None for v in hrows.values()):
+        rec = data.setdefault(today, {"prices": {}})["prices"]
+        for gc, gn in ACPA_GRADES:
+            if hrows.get(gn) and hrows[gn][0] is not None:
+                v = hrows[gn]
+                today_home["se_" + gc] = {"price": v[0], "previousPrice": v[1],
+                                          "prevMonth": v[2], "prevYear": v[3]}
+                rec["se_" + gc] = dict(today_home["se_" + gc])
+    # 데이터 있는 지역×등급만 items(서울·대구·전주=대중소, 부산·광주=대만 등 자동)
+    present = set()
+    for day in data.values():
+        present.update(k for k, vv in day.get('prices', {}).items() if vv.get('price') is not None)
+    sp['items'] = [["%s_%s" % (rc, gc), "%s %s" % (rn, gn)]
+                   for rc, rn in ACPA_REGIONS for gc, gn in ACPA_GRADES
+                   if ("%s_%s" % (rc, gc)) in present]
+    codes_all = [it[0] for it in sp['items']]
+    _recompute(data, codes_all)
+    # 오늘 서울은 홈 표의 실제 전일/전월/전년 보존(_recompute 덮어쓰기 복원)
+    if today_home and today in data:
+        data[today]["prices"].update({k: dict(v) for k, v in today_home.items()})
+    if data:
+        sp['latestDate'] = sorted(data)[-1]
+    r['acpa_live'] = n if op else 0
+    # --- 병아리(홈 공개표) ---
+    hb = first_table(acpa_fetch(), "육계시세")
+    brows = {lbl: [em(tds[0]), em(tds[1]), em(tds[2]), em(tds[3])]
+             for lbl, tds in data_rows(hb) if lbl == "병아리" and len(tds) >= 4}
+    spc = _species(doc, "acpa_chick", "병아리(대한양계협회)", "원/수", "daily",
+                   [["chick", "병아리"]], note="대한양계협회 기준시세")
+    if "병아리" in brows:
+        v = brows["병아리"]
+        spc['data'][today] = {"prices": {"chick": {"price": v[0], "previousPrice": v[1],
+                                                   "prevMonth": v[2], "prevYear": v[3]}}}
+    if spc['data']:
+        spc['latestDate'] = sorted(spc['data'])[-1]
+    r['acpa_chick'] = 1 if "병아리" in brows else 0
+    return r
+
 # ---------------- 공통 ----------------
 def _species(doc, key, label, unit, freq, items, note=""):
     sp = doc.setdefault('species', {}).setdefault(key, {})
@@ -301,6 +453,7 @@ def main():
                                   ("retail", "소매")], idx=[0, 2, 4])
     r['chick'] = collect_chick(doc)
     r.update(collect_kpc(doc))   # 한국육계협회: kpc_live·kpc_chick·kpc_factory·kpc_samgye
+    r.update(collect_acpa(doc))  # 대한양계협회: acpa_live·acpa_chick
 
     # 섹션별 날짜 정렬 적용
     doc['data'] = _sort_section(doc.get('data', {}))
@@ -311,7 +464,7 @@ def main():
 
     json.dump(doc, open(PRICE_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print("[ok] 반영:", r)
-    for k in ['pig', 'egg', 'chicken', 'chick', 'kpc_live', 'kpc_chick', 'kpc_factory', 'kpc_samgye']:
+    for k in ['pig', 'egg', 'chicken', 'chick', 'kpc_live', 'kpc_chick', 'kpc_factory', 'kpc_samgye', 'acpa_live', 'acpa_chick']:
         sp = doc['species'].get(k, {})
         print(f"  {k}: {len(sp.get('data', {}))}건, 최신 {sp.get('latestDate')}")
     print(f"  cow: {len(doc['data'])}일, 최신 {doc.get('latestDate')}")

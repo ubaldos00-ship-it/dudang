@@ -28,6 +28,8 @@ jobs:
       - name: 산지가격 수집(소·돼지·계란·육계·병아리)
         env:
           PRICE_FILE: data/cattle_price/prices.json
+          POULTRY_ID: ${{ secrets.POULTRY_ID }}   # 대한양계협회 전국(회원) 로그인용. 없으면 서울만 수집
+          POULTRY_PW: ${{ secrets.POULTRY_PW }}
         run: python .github/scripts/update_prices.py
 
       - name: 변경 시 커밋·푸시
