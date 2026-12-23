@@ -41,5 +41,11 @@ jobs:
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add data/cattle_price/prices.json
             git commit -m "축산물 산지가격 자동수집(다봄) $(TZ=Asia/Seoul date '+%Y-%m-%d')"
-            git push
+            # 다른 실행이 먼저 push했을 때(non-fast-forward) 리베이스 후 재시도
+            for i in 1 2 3 4 5; do
+              git push && break
+              echo "push 거부 — rebase 후 재시도 ($i)"
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || exit 1
+              sleep 3
+            done
           fi
