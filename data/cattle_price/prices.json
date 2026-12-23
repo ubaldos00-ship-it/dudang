@@ -1,9 +1,9 @@
 {
- "_안내": "소 산지가격 통합 파일(다봄 실측). 갱신: data 아래에 '날짜':{prices:{...}} 를 추가하고 latestDate·updatedAt만 바꾸세요. 단위 천원/마리. 값 없으면 null.",
+ "_안내": "축산물 산지가격 통합 파일(다봄 실측). 소는 top-level data, 그 외 축종은 species.<축종>.data 에 저장. 단위는 축종마다 다름.",
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
- "latestDate": "2026-12-21",
- "updatedAt": "2026-12-23T01:24:32+09:00",
+ "latestDate": "2026-12-22",
+ "updatedAt": "2026-12-23T18:39:48+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -7724,6 +7724,1749 @@
      "previousPrice": 4185
     }
    }
+  },
+  "2026-12-22": {
+   "prices": {
+    "largeCow600kg": {
+     "price": null,
+     "previousPrice": 7028
+    },
+    "femaleCalf4to5": {
+     "price": null,
+     "previousPrice": 3810
+    },
+    "maleCalf4to5": {
+     "price": null,
+     "previousPrice": 4074
+    },
+    "femaleCalf6to7": {
+     "price": null,
+     "previousPrice": 3444
+    },
+    "maleCalf6to7": {
+     "price": null,
+     "previousPrice": 4940
+    },
+    "hanwooAverage600kg": {
+     "price": 8332,
+     "previousPrice": 6594
+    },
+    "hanwooSteer600kg": {
+     "price": 8787,
+     "previousPrice": 7742
+    },
+    "hanwooBull600kg": {
+     "price": 5841,
+     "previousPrice": 5321
+    },
+    "beefCattleAverage600kg": {
+     "price": 4455,
+     "previousPrice": 3765
+    }
+   }
+  }
+ },
+ "species": {
+  "pig": {
+   "label": "돼지",
+   "unit": "원/kg",
+   "freq": "daily",
+   "items": [
+    [
+     "avg",
+     "농가수취 평균"
+    ]
+   ],
+   "note": "탕박 전국평균",
+   "data": {
+    "2024-12-16": {
+     "prices": {
+      "avg": {
+       "price": 6038,
+       "previousPrice": null
+      }
+     }
+    },
+    "2024-12-23": {
+     "prices": {
+      "avg": {
+       "price": 5589,
+       "previousPrice": 6038
+      }
+     }
+    },
+    "2024-12-30": {
+     "prices": {
+      "avg": {
+       "price": 5404,
+       "previousPrice": 5589
+      }
+     }
+    },
+    "2025-01-06": {
+     "prices": {
+      "avg": {
+       "price": 5454,
+       "previousPrice": 5404
+      }
+     }
+    },
+    "2025-01-13": {
+     "prices": {
+      "avg": {
+       "price": 5484,
+       "previousPrice": 5454
+      }
+     }
+    },
+    "2025-01-20": {
+     "prices": {
+      "avg": {
+       "price": 5515,
+       "previousPrice": 5484
+      }
+     }
+    },
+    "2025-01-27": {
+     "prices": {
+      "avg": {
+       "price": 5269,
+       "previousPrice": 5515
+      }
+     }
+    },
+    "2025-02-03": {
+     "prices": {
+      "avg": {
+       "price": 5001,
+       "previousPrice": 5269
+      }
+     }
+    },
+    "2025-02-10": {
+     "prices": {
+      "avg": {
+       "price": 5002,
+       "previousPrice": 5001
+      }
+     }
+    },
+    "2025-02-17": {
+     "prices": {
+      "avg": {
+       "price": 4954,
+       "previousPrice": 5002
+      }
+     }
+    },
+    "2025-02-24": {
+     "prices": {
+      "avg": {
+       "price": 5161,
+       "previousPrice": 4954
+      }
+     }
+    },
+    "2025-03-03": {
+     "prices": {
+      "avg": {
+       "price": 4999,
+       "previousPrice": 5161
+      }
+     }
+    },
+    "2025-03-10": {
+     "prices": {
+      "avg": {
+       "price": 5216,
+       "previousPrice": 4999
+      }
+     }
+    },
+    "2025-03-17": {
+     "prices": {
+      "avg": {
+       "price": 5463,
+       "previousPrice": 5216
+      }
+     }
+    },
+    "2025-03-24": {
+     "prices": {
+      "avg": {
+       "price": 5405,
+       "previousPrice": 5463
+      }
+     }
+    },
+    "2025-03-31": {
+     "prices": {
+      "avg": {
+       "price": 5396,
+       "previousPrice": 5405
+      }
+     }
+    },
+    "2025-04-07": {
+     "prices": {
+      "avg": {
+       "price": 5721,
+       "previousPrice": 5396
+      }
+     }
+    },
+    "2025-04-14": {
+     "prices": {
+      "avg": {
+       "price": 5767,
+       "previousPrice": 5721
+      }
+     }
+    },
+    "2025-04-21": {
+     "prices": {
+      "avg": {
+       "price": 5970,
+       "previousPrice": 5767
+      }
+     }
+    },
+    "2025-04-28": {
+     "prices": {
+      "avg": {
+       "price": 5940,
+       "previousPrice": 5970
+      }
+     }
+    },
+    "2025-05-05": {
+     "prices": {
+      "avg": {
+       "price": 5701,
+       "previousPrice": 5940
+      }
+     }
+    },
+    "2025-05-12": {
+     "prices": {
+      "avg": {
+       "price": 5975,
+       "previousPrice": 5701
+      }
+     }
+    },
+    "2025-05-19": {
+     "prices": {
+      "avg": {
+       "price": 5973,
+       "previousPrice": 5975
+      }
+     }
+    },
+    "2025-05-26": {
+     "prices": {
+      "avg": {
+       "price": 5962,
+       "previousPrice": 5973
+      }
+     }
+    },
+    "2025-06-02": {
+     "prices": {
+      "avg": {
+       "price": 6231,
+       "previousPrice": 5962
+      }
+     }
+    },
+    "2025-06-09": {
+     "prices": {
+      "avg": {
+       "price": 6134,
+       "previousPrice": 6231
+      }
+     }
+    },
+    "2025-06-16": {
+     "prices": {
+      "avg": {
+       "price": 6754,
+       "previousPrice": 6134
+      }
+     }
+    },
+    "2025-06-23": {
+     "prices": {
+      "avg": {
+       "price": 6692,
+       "previousPrice": 6754
+      }
+     }
+    },
+    "2025-06-30": {
+     "prices": {
+      "avg": {
+       "price": 6517,
+       "previousPrice": 6692
+      }
+     }
+    },
+    "2025-07-07": {
+     "prices": {
+      "avg": {
+       "price": 6702,
+       "previousPrice": 6517
+      }
+     }
+    },
+    "2025-07-14": {
+     "prices": {
+      "avg": {
+       "price": 6839,
+       "previousPrice": 6702
+      }
+     }
+    },
+    "2025-07-21": {
+     "prices": {
+      "avg": {
+       "price": 6901,
+       "previousPrice": 6839
+      }
+     }
+    },
+    "2025-07-28": {
+     "prices": {
+      "avg": {
+       "price": 6808,
+       "previousPrice": 6901
+      }
+     }
+    },
+    "2025-08-04": {
+     "prices": {
+      "avg": {
+       "price": 7300,
+       "previousPrice": 6808
+      }
+     }
+    },
+    "2025-08-11": {
+     "prices": {
+      "avg": {
+       "price": 7216,
+       "previousPrice": 7300
+      }
+     }
+    },
+    "2025-08-18": {
+     "prices": {
+      "avg": {
+       "price": 6683,
+       "previousPrice": 7216
+      }
+     }
+    },
+    "2025-08-25": {
+     "prices": {
+      "avg": {
+       "price": 7093,
+       "previousPrice": 6683
+      }
+     }
+    },
+    "2025-09-01": {
+     "prices": {
+      "avg": {
+       "price": 7046,
+       "previousPrice": 7093
+      }
+     }
+    },
+    "2025-09-08": {
+     "prices": {
+      "avg": {
+       "price": 7326,
+       "previousPrice": 7046
+      }
+     }
+    },
+    "2025-09-15": {
+     "prices": {
+      "avg": {
+       "price": 7384,
+       "previousPrice": 7326
+      }
+     }
+    },
+    "2025-09-22": {
+     "prices": {
+      "avg": {
+       "price": 7365,
+       "previousPrice": 7384
+      }
+     }
+    },
+    "2025-09-29": {
+     "prices": {
+      "avg": {
+       "price": 7351,
+       "previousPrice": 7365
+      }
+     }
+    },
+    "2025-10-06": {
+     "prices": {
+      "avg": {
+       "price": 2399,
+       "previousPrice": 7351
+      }
+     }
+    },
+    "2025-10-13": {
+     "prices": {
+      "avg": {
+       "price": 7198,
+       "previousPrice": 2399
+      }
+     }
+    },
+    "2025-10-20": {
+     "prices": {
+      "avg": {
+       "price": 6695,
+       "previousPrice": 7198
+      }
+     }
+    },
+    "2025-10-27": {
+     "prices": {
+      "avg": {
+       "price": 5982,
+       "previousPrice": 6695
+      }
+     }
+    },
+    "2025-11-03": {
+     "prices": {
+      "avg": {
+       "price": 5938,
+       "previousPrice": 5982
+      }
+     }
+    },
+    "2025-11-10": {
+     "prices": {
+      "avg": {
+       "price": 5942,
+       "previousPrice": 5938
+      }
+     }
+    },
+    "2025-11-17": {
+     "prices": {
+      "avg": {
+       "price": 5993,
+       "previousPrice": 5942
+      }
+     }
+    },
+    "2025-11-24": {
+     "prices": {
+      "avg": {
+       "price": 5991,
+       "previousPrice": 5993
+      }
+     }
+    },
+    "2025-12-01": {
+     "prices": {
+      "avg": {
+       "price": 6059,
+       "previousPrice": 5991
+      }
+     }
+    },
+    "2025-12-08": {
+     "prices": {
+      "avg": {
+       "price": 6212,
+       "previousPrice": 6059
+      }
+     }
+    },
+    "2025-12-15": {
+     "prices": {
+      "avg": {
+       "price": 6151,
+       "previousPrice": 6212
+      }
+     }
+    },
+    "2025-12-22": {
+     "prices": {
+      "avg": {
+       "price": 6009,
+       "previousPrice": 6151
+      }
+     }
+    },
+    "2025-12-29": {
+     "prices": {
+      "avg": {
+       "price": 5775,
+       "previousPrice": 6009
+      }
+     }
+    },
+    "2026-01-05": {
+     "prices": {
+      "avg": {
+       "price": 5872,
+       "previousPrice": 5775
+      }
+     }
+    },
+    "2026-01-12": {
+     "prices": {
+      "avg": {
+       "price": 5773,
+       "previousPrice": 5872
+      }
+     }
+    },
+    "2026-01-19": {
+     "prices": {
+      "avg": {
+       "price": 5817,
+       "previousPrice": 5773
+      }
+     }
+    },
+    "2026-01-26": {
+     "prices": {
+      "avg": {
+       "price": 5941,
+       "previousPrice": 5817
+      }
+     }
+    },
+    "2026-02-02": {
+     "prices": {
+      "avg": {
+       "price": 5898,
+       "previousPrice": 5941
+      }
+     }
+    },
+    "2026-02-09": {
+     "prices": {
+      "avg": {
+       "price": 5881,
+       "previousPrice": 5898
+      }
+     }
+    },
+    "2026-02-16": {
+     "prices": {
+      "avg": {
+       "price": 5280,
+       "previousPrice": 5881
+      }
+     }
+    },
+    "2026-02-23": {
+     "prices": {
+      "avg": {
+       "price": 5606,
+       "previousPrice": 5280
+      }
+     }
+    },
+    "2026-03-02": {
+     "prices": {
+      "avg": {
+       "price": 5167,
+       "previousPrice": 5606
+      }
+     }
+    },
+    "2026-03-09": {
+     "prices": {
+      "avg": {
+       "price": 5523,
+       "previousPrice": 5167
+      }
+     }
+    },
+    "2026-03-16": {
+     "prices": {
+      "avg": {
+       "price": 5608,
+       "previousPrice": 5523
+      }
+     }
+    },
+    "2026-03-23": {
+     "prices": {
+      "avg": {
+       "price": 5676,
+       "previousPrice": 5608
+      }
+     }
+    },
+    "2026-03-30": {
+     "prices": {
+      "avg": {
+       "price": 5669,
+       "previousPrice": 5676
+      }
+     }
+    },
+    "2026-04-06": {
+     "prices": {
+      "avg": {
+       "price": 5964,
+       "previousPrice": 5669
+      }
+     }
+    },
+    "2026-04-13": {
+     "prices": {
+      "avg": {
+       "price": 6365,
+       "previousPrice": 5964
+      }
+     }
+    },
+    "2026-04-20": {
+     "prices": {
+      "avg": {
+       "price": 6726,
+       "previousPrice": 6365
+      }
+     }
+    },
+    "2026-04-27": {
+     "prices": {
+      "avg": {
+       "price": 6885,
+       "previousPrice": 6726
+      }
+     }
+    },
+    "2026-05-04": {
+     "prices": {
+      "avg": {
+       "price": 6380,
+       "previousPrice": 6885
+      }
+     }
+    },
+    "2026-05-11": {
+     "prices": {
+      "avg": {
+       "price": 6601,
+       "previousPrice": 6380
+      }
+     }
+    },
+    "2026-05-18": {
+     "prices": {
+      "avg": {
+       "price": 6658,
+       "previousPrice": 6601
+      }
+     }
+    },
+    "2026-05-25": {
+     "prices": {
+      "avg": {
+       "price": 6470,
+       "previousPrice": 6658
+      }
+     }
+    },
+    "2026-06-01": {
+     "prices": {
+      "avg": {
+       "price": 6460,
+       "previousPrice": 6470
+      }
+     }
+    },
+    "2026-06-08": {
+     "prices": {
+      "avg": {
+       "price": 6814,
+       "previousPrice": 6460
+      }
+     }
+    },
+    "2026-06-15": {
+     "prices": {
+      "avg": {
+       "price": 7140,
+       "previousPrice": 6814
+      }
+     }
+    },
+    "2026-06-22": {
+     "prices": {
+      "avg": {
+       "price": 6670,
+       "previousPrice": 7140
+      }
+     }
+    },
+    "2026-06-29": {
+     "prices": {
+      "avg": {
+       "price": 6622,
+       "previousPrice": 6670
+      }
+     }
+    },
+    "2026-07-06": {
+     "prices": {
+      "avg": {
+       "price": 6882,
+       "previousPrice": 6622
+      }
+     }
+    },
+    "2026-07-13": {
+     "prices": {
+      "avg": {
+       "price": 6818,
+       "previousPrice": 6882
+      }
+     }
+    },
+    "2026-07-20": {
+     "prices": {
+      "avg": {
+       "price": 6586,
+       "previousPrice": 6818
+      }
+     }
+    },
+    "2026-07-27": {
+     "prices": {
+      "avg": {
+       "price": 6523,
+       "previousPrice": 6586
+      }
+     }
+    },
+    "2026-08-03": {
+     "prices": {
+      "avg": {
+       "price": 6793,
+       "previousPrice": 6523
+      }
+     }
+    },
+    "2026-08-10": {
+     "prices": {
+      "avg": {
+       "price": 6902,
+       "previousPrice": 6793
+      }
+     }
+    },
+    "2026-08-17": {
+     "prices": {
+      "avg": {
+       "price": 6328,
+       "previousPrice": 6902
+      }
+     }
+    },
+    "2026-08-24": {
+     "prices": {
+      "avg": {
+       "price": 7111,
+       "previousPrice": 6328
+      }
+     }
+    },
+    "2026-08-31": {
+     "prices": {
+      "avg": {
+       "price": 7309,
+       "previousPrice": 7111
+      }
+     }
+    },
+    "2026-09-07": {
+     "prices": {
+      "avg": {
+       "price": 7765,
+       "previousPrice": 7309
+      }
+     }
+    },
+    "2026-09-14": {
+     "prices": {
+      "avg": {
+       "price": 7942,
+       "previousPrice": 7765
+      }
+     }
+    },
+    "2026-09-21": {
+     "prices": {
+      "avg": {
+       "price": 7195,
+       "previousPrice": 7942
+      }
+     }
+    },
+    "2026-09-28": {
+     "prices": {
+      "avg": {
+       "price": 6148,
+       "previousPrice": 7195
+      }
+     }
+    },
+    "2026-10-05": {
+     "prices": {
+      "avg": {
+       "price": 6057,
+       "previousPrice": 6148
+      }
+     }
+    },
+    "2026-10-12": {
+     "prices": {
+      "avg": {
+       "price": 6632,
+       "previousPrice": 6057
+      }
+     }
+    },
+    "2026-10-19": {
+     "prices": {
+      "avg": {
+       "price": 6534,
+       "previousPrice": 6632
+      }
+     }
+    },
+    "2026-10-26": {
+     "prices": {
+      "avg": {
+       "price": 5993,
+       "previousPrice": 6534
+      }
+     }
+    },
+    "2026-11-02": {
+     "prices": {
+      "avg": {
+       "price": 5779,
+       "previousPrice": 5993
+      }
+     }
+    },
+    "2026-11-09": {
+     "prices": {
+      "avg": {
+       "price": 5940,
+       "previousPrice": 5779
+      }
+     }
+    },
+    "2026-11-16": {
+     "prices": {
+      "avg": {
+       "price": 5892,
+       "previousPrice": 5940
+      }
+     }
+    },
+    "2026-11-23": {
+     "prices": {
+      "avg": {
+       "price": 5927,
+       "previousPrice": 5892
+      }
+     }
+    },
+    "2026-11-30": {
+     "prices": {
+      "avg": {
+       "price": 5815,
+       "previousPrice": 5927
+      }
+     }
+    },
+    "2026-12-07": {
+     "prices": {
+      "avg": {
+       "price": 5739,
+       "previousPrice": 5815
+      }
+     }
+    },
+    "2026-12-14": {
+     "prices": {
+      "avg": {
+       "price": 5856,
+       "previousPrice": 5739
+      }
+     }
+    },
+    "2026-12-18": {
+     "prices": {
+      "avg": {
+       "price": 5582,
+       "previousPrice": 5856
+      }
+     }
+    },
+    "2026-12-21": {
+     "prices": {
+      "avg": {
+       "price": 5689,
+       "previousPrice": 5582
+      }
+     }
+    },
+    "2026-12-22": {
+     "prices": {
+      "avg": {
+       "price": 5704,
+       "previousPrice": 5689
+      }
+     }
+    }
+   },
+   "latestDate": "2026-12-22",
+   "updatedAt": "2026-12-23T18:39:48+09:00"
+  },
+  "egg": {
+   "label": "계란(산란계)",
+   "unit": "원/30개",
+   "freq": "daily",
+   "items": [
+    [
+     "origin",
+     "산지가격"
+    ],
+    [
+     "wholesale",
+     "도매가격"
+    ],
+    [
+     "consumer",
+     "소비자가격"
+    ]
+   ],
+   "data": {
+    "2026-11-23": {
+     "prices": {
+      "origin": {
+       "price": 4979,
+       "previousPrice": null
+      },
+      "wholesale": {
+       "price": 5236,
+       "previousPrice": null
+      },
+      "consumer": {
+       "price": 7068,
+       "previousPrice": null
+      }
+     }
+    },
+    "2026-11-24": {
+     "prices": {
+      "origin": {
+       "price": 4967,
+       "previousPrice": 4979
+      },
+      "wholesale": {
+       "price": 5251,
+       "previousPrice": 5236
+      },
+      "consumer": {
+       "price": 7068,
+       "previousPrice": 7068
+      }
+     }
+    },
+    "2026-11-25": {
+     "prices": {
+      "origin": {
+       "price": 4958,
+       "previousPrice": 4967
+      },
+      "wholesale": {
+       "price": 5460,
+       "previousPrice": 5251
+      },
+      "consumer": {
+       "price": 7068,
+       "previousPrice": 7068
+      }
+     }
+    },
+    "2026-11-26": {
+     "prices": {
+      "origin": {
+       "price": 4925,
+       "previousPrice": 4958
+      },
+      "wholesale": {
+       "price": 5267,
+       "previousPrice": 5460
+      },
+      "consumer": {
+       "price": 6870,
+       "previousPrice": 7068
+      }
+     }
+    },
+    "2026-11-27": {
+     "prices": {
+      "origin": {
+       "price": 4944,
+       "previousPrice": 4925
+      },
+      "wholesale": {
+       "price": 5474,
+       "previousPrice": 5267
+      },
+      "consumer": {
+       "price": 6870,
+       "previousPrice": 6870
+      }
+     }
+    },
+    "2026-11-30": {
+     "prices": {
+      "origin": {
+       "price": 4982,
+       "previousPrice": 4944
+      },
+      "wholesale": {
+       "price": 5444,
+       "previousPrice": 5474
+      },
+      "consumer": {
+       "price": 6892,
+       "previousPrice": 6870
+      }
+     }
+    },
+    "2026-12-01": {
+     "prices": {
+      "origin": {
+       "price": 4969,
+       "previousPrice": 4982
+      },
+      "wholesale": {
+       "price": 5279,
+       "previousPrice": 5444
+      },
+      "consumer": {
+       "price": 6892,
+       "previousPrice": 6892
+      }
+     }
+    },
+    "2026-12-02": {
+     "prices": {
+      "origin": {
+       "price": 4947,
+       "previousPrice": 4969
+      },
+      "wholesale": {
+       "price": 5414,
+       "previousPrice": 5279
+      },
+      "consumer": {
+       "price": 6892,
+       "previousPrice": 6892
+      }
+     }
+    },
+    "2026-12-03": {
+     "prices": {
+      "origin": {
+       "price": 4959,
+       "previousPrice": 4947
+      },
+      "wholesale": {
+       "price": 5287,
+       "previousPrice": 5414
+      },
+      "consumer": {
+       "price": 6955,
+       "previousPrice": 6892
+      }
+     }
+    },
+    "2026-12-04": {
+     "prices": {
+      "origin": {
+       "price": 4955,
+       "previousPrice": 4959
+      },
+      "wholesale": {
+       "price": 5415,
+       "previousPrice": 5287
+      },
+      "consumer": {
+       "price": 6955,
+       "previousPrice": 6955
+      }
+     }
+    },
+    "2026-12-07": {
+     "prices": {
+      "origin": {
+       "price": 4967,
+       "previousPrice": 4955
+      },
+      "wholesale": {
+       "price": 5303,
+       "previousPrice": 5415
+      },
+      "consumer": {
+       "price": 6955,
+       "previousPrice": 6955
+      }
+     }
+    },
+    "2026-12-08": {
+     "prices": {
+      "origin": {
+       "price": 4927,
+       "previousPrice": 4967
+      },
+      "wholesale": {
+       "price": 5224,
+       "previousPrice": 5303
+      },
+      "consumer": {
+       "price": 6955,
+       "previousPrice": 6955
+      }
+     }
+    },
+    "2026-12-09": {
+     "prices": {
+      "origin": {
+       "price": 4888,
+       "previousPrice": 4927
+      },
+      "wholesale": {
+       "price": 5378,
+       "previousPrice": 5224
+      },
+      "consumer": {
+       "price": 6955,
+       "previousPrice": 6955
+      }
+     }
+    },
+    "2026-12-10": {
+     "prices": {
+      "origin": {
+       "price": 4851,
+       "previousPrice": 4888
+      },
+      "wholesale": {
+       "price": 5364,
+       "previousPrice": 5378
+      },
+      "consumer": {
+       "price": 6993,
+       "previousPrice": 6955
+      }
+     }
+    },
+    "2026-12-11": {
+     "prices": {
+      "origin": {
+       "price": 4819,
+       "previousPrice": 4851
+      },
+      "wholesale": {
+       "price": 5351,
+       "previousPrice": 5364
+      },
+      "consumer": {
+       "price": 6976,
+       "previousPrice": 6993
+      }
+     }
+    },
+    "2026-12-14": {
+     "prices": {
+      "origin": {
+       "price": 4853,
+       "previousPrice": 4819
+      },
+      "wholesale": {
+       "price": 5200,
+       "previousPrice": 5351
+      },
+      "consumer": {
+       "price": 7038,
+       "previousPrice": 6976
+      }
+     }
+    },
+    "2026-12-15": {
+     "prices": {
+      "origin": {
+       "price": 4843,
+       "previousPrice": 4853
+      },
+      "wholesale": {
+       "price": 5127,
+       "previousPrice": 5200
+      },
+      "consumer": {
+       "price": 7038,
+       "previousPrice": 7038
+      }
+     }
+    },
+    "2026-12-16": {
+     "prices": {
+      "origin": {
+       "price": 4814,
+       "previousPrice": 4843
+      },
+      "wholesale": {
+       "price": 5228,
+       "previousPrice": 5127
+      },
+      "consumer": {
+       "price": 7006,
+       "previousPrice": 7038
+      }
+     }
+    },
+    "2026-12-17": {
+     "prices": {
+      "origin": {
+       "price": 4785,
+       "previousPrice": 4814
+      },
+      "wholesale": {
+       "price": 5191,
+       "previousPrice": 5228
+      },
+      "consumer": {
+       "price": 6918,
+       "previousPrice": 7006
+      }
+     }
+    },
+    "2026-12-18": {
+     "prices": {
+      "origin": {
+       "price": 4739,
+       "previousPrice": 4785
+      },
+      "wholesale": {
+       "price": 4988,
+       "previousPrice": 5191
+      },
+      "consumer": {
+       "price": 6918,
+       "previousPrice": 6918
+      }
+     }
+    },
+    "2026-12-21": {
+     "prices": {
+      "origin": {
+       "price": 4811,
+       "previousPrice": 4739
+      },
+      "wholesale": {
+       "price": 5116,
+       "previousPrice": 4988
+      },
+      "consumer": {
+       "price": 7013,
+       "previousPrice": 6918
+      }
+     }
+    },
+    "2026-12-22": {
+     "prices": {
+      "origin": {
+       "price": 4675,
+       "previousPrice": 4811
+      },
+      "wholesale": {
+       "price": 4960,
+       "previousPrice": 5116
+      },
+      "consumer": {
+       "price": 7013,
+       "previousPrice": 7013
+      }
+     }
+    },
+    "2026-12-23": {
+     "prices": {
+      "origin": {
+       "price": 4653,
+       "previousPrice": 4675
+      },
+      "wholesale": {
+       "price": 4802,
+       "previousPrice": 4960
+      },
+      "consumer": {
+       "price": null,
+       "previousPrice": 7013
+      }
+     }
+    }
+   },
+   "latestDate": "2026-12-23",
+   "updatedAt": "2026-12-23T18:39:48+09:00"
+  },
+  "chicken": {
+   "label": "육계",
+   "unit": "원/kg",
+   "freq": "daily",
+   "items": [
+    [
+     "origin",
+     "산지(생계유통 대)"
+    ],
+    [
+     "wholesale",
+     "도매(10호)"
+    ],
+    [
+     "retail",
+     "소매"
+    ]
+   ],
+   "data": {
+    "2026-11-23": {
+     "prices": {
+      "origin": {
+       "price": null,
+       "previousPrice": null
+      },
+      "wholesale": {
+       "price": 3215,
+       "previousPrice": null
+      },
+      "retail": {
+       "price": 5148,
+       "previousPrice": null
+      }
+     }
+    },
+    "2026-11-24": {
+     "prices": {
+      "origin": {
+       "price": 1100,
+       "previousPrice": null
+      },
+      "wholesale": {
+       "price": 3101,
+       "previousPrice": 3215
+      },
+      "retail": {
+       "price": 5148,
+       "previousPrice": 5148
+      }
+     }
+    },
+    "2026-11-25": {
+     "prices": {
+      "origin": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "wholesale": {
+       "price": 3135,
+       "previousPrice": 3101
+      },
+      "retail": {
+       "price": 5207,
+       "previousPrice": 5148
+      }
+     }
+    },
+    "2026-11-26": {
+     "prices": {
+      "origin": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "wholesale": {
+       "price": 3052,
+       "previousPrice": 3135
+      },
+      "retail": {
+       "price": 5218,
+       "previousPrice": 5207
+      }
+     }
+    },
+    "2026-11-27": {
+     "prices": {
+      "origin": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "wholesale": {
+       "price": 3162,
+       "previousPrice": 3052
+      },
+      "retail": {
+       "price": 5070,
+       "previousPrice": 5218
+      }
+     }
+    },
+    "2026-11-30": {
+     "prices": {
+      "origin": {
+       "price": 1200,
+       "previousPrice": 1100
+      },
+      "wholesale": {
+       "price": 3226,
+       "previousPrice": 3162
+      },
+      "retail": {
+       "price": 5117,
+       "previousPrice": 5070
+      }
+     }
+    },
+    "2026-12-01": {
+     "prices": {
+      "origin": {
+       "price": 1262,
+       "previousPrice": 1200
+      },
+      "wholesale": {
+       "price": 3205,
+       "previousPrice": 3226
+      },
+      "retail": {
+       "price": 5117,
+       "previousPrice": 5117
+      }
+     }
+    },
+    "2026-12-02": {
+     "prices": {
+      "origin": {
+       "price": 1400,
+       "previousPrice": 1262
+      },
+      "wholesale": {
+       "price": 3394,
+       "previousPrice": 3205
+      },
+      "retail": {
+       "price": 5117,
+       "previousPrice": 5117
+      }
+     }
+    },
+    "2026-12-03": {
+     "prices": {
+      "origin": {
+       "price": 1400,
+       "previousPrice": 1400
+      },
+      "wholesale": {
+       "price": 3479,
+       "previousPrice": 3394
+      },
+      "retail": {
+       "price": 5121,
+       "previousPrice": 5117
+      }
+     }
+    },
+    "2026-12-04": {
+     "prices": {
+      "origin": {
+       "price": 1400,
+       "previousPrice": 1400
+      },
+      "wholesale": {
+       "price": 3467,
+       "previousPrice": 3479
+      },
+      "retail": {
+       "price": 5056,
+       "previousPrice": 5121
+      }
+     }
+    },
+    "2026-12-07": {
+     "prices": {
+      "origin": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "wholesale": {
+       "price": 3450,
+       "previousPrice": 3467
+      },
+      "retail": {
+       "price": 5062,
+       "previousPrice": 5056
+      }
+     }
+    },
+    "2026-12-08": {
+     "prices": {
+      "origin": {
+       "price": 1105,
+       "previousPrice": 1300
+      },
+      "wholesale": {
+       "price": 3220,
+       "previousPrice": 3450
+      },
+      "retail": {
+       "price": 5033,
+       "previousPrice": 5062
+      }
+     }
+    },
+    "2026-12-09": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1105
+      },
+      "wholesale": {
+       "price": 3039,
+       "previousPrice": 3220
+      },
+      "retail": {
+       "price": 5025,
+       "previousPrice": 5033
+      }
+     }
+    },
+    "2026-12-10": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3081,
+       "previousPrice": 3039
+      },
+      "retail": {
+       "price": 5017,
+       "previousPrice": 5025
+      }
+     }
+    },
+    "2026-12-11": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3060,
+       "previousPrice": 3081
+      },
+      "retail": {
+       "price": 5150,
+       "previousPrice": 5017
+      }
+     }
+    },
+    "2026-12-14": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3053,
+       "previousPrice": 3060
+      },
+      "retail": {
+       "price": 5182,
+       "previousPrice": 5150
+      }
+     }
+    },
+    "2026-12-15": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3008,
+       "previousPrice": 3053
+      },
+      "retail": {
+       "price": 5172,
+       "previousPrice": 5182
+      }
+     }
+    },
+    "2026-12-16": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3027,
+       "previousPrice": 3008
+      },
+      "retail": {
+       "price": 5177,
+       "previousPrice": 5172
+      }
+     }
+    },
+    "2026-12-17": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 2990,
+       "previousPrice": 3027
+      },
+      "retail": {
+       "price": 5185,
+       "previousPrice": 5177
+      }
+     }
+    },
+    "2026-12-18": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3048,
+       "previousPrice": 2990
+      },
+      "retail": {
+       "price": 4969,
+       "previousPrice": 5185
+      }
+     }
+    },
+    "2026-12-21": {
+     "prices": {
+      "origin": {
+       "price": 1000,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3056,
+       "previousPrice": 3048
+      },
+      "retail": {
+       "price": 5044,
+       "previousPrice": 4969
+      }
+     }
+    },
+    "2026-12-22": {
+     "prices": {
+      "origin": {
+       "price": 1100,
+       "previousPrice": 1000
+      },
+      "wholesale": {
+       "price": 3015,
+       "previousPrice": 3056
+      },
+      "retail": {
+       "price": 5044,
+       "previousPrice": 5044
+      }
+     }
+    },
+    "2026-12-23": {
+     "prices": {
+      "origin": {
+       "price": 1200,
+       "previousPrice": 1100
+      },
+      "wholesale": {
+       "price": 3176,
+       "previousPrice": 3015
+      },
+      "retail": {
+       "price": null,
+       "previousPrice": 5044
+      }
+     }
+    }
+   },
+   "latestDate": "2026-12-23",
+   "updatedAt": "2026-12-23T18:39:48+09:00"
+  },
+  "chick": {
+   "label": "병아리(산란계 초생추)",
+   "unit": "원/수",
+   "freq": "monthly",
+   "items": [
+    [
+     "layer",
+     "산란계 초생추"
+    ]
+   ],
+   "data": {
+    "2026-09": {
+     "prices": {
+      "layer": {
+       "price": 1936,
+       "previousPrice": null
+      }
+     }
+    },
+    "2026-10": {
+     "prices": {
+      "layer": {
+       "price": 1919,
+       "previousPrice": 1936
+      }
+     }
+    },
+    "2026-11": {
+     "prices": {
+      "layer": {
+       "price": 1841,
+       "previousPrice": 1919
+      }
+     }
+    }
+   },
+   "latestDate": "2026-11",
+   "updatedAt": "2026-12-23T18:39:48+09:00"
   }
  }
 }
