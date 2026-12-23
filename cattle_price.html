@@ -1,4 +1,4 @@
-<!-- cattle_price.html · 소 산지가격 조회 · 참고자료(강제수정 기준 아님) · 데이터: 두당→AWS Lambda→표준JSON. API 미설정 시 '연동 준비 중' 표시(임의값 미표시) · v71(2026-10-05 07:12 KST): 농가수취가격 카드에 1kg당 단가 표기(≈천원가×1000÷600 원/kg, 생체중×단가=판매금액 산정용), 가축시장 탭은 미표기 · v75(2026-10-06 06:28 KST): 농가수취가격 카드 아래에 '📊 1kg당 단가' 요약 블록 추가(한우평균·거세우·비거세우·육우평균 4종을 한 번에, 생체중×단가=판매금액 산정용, renderKgSummary). 조사표 가격조회 팝업용 embed 모드(?embed=1→html.embed, 헤더 숨김) 추가 · v80(2026-10-23 04:42 KST): data/cattle_price/prices.json 소 산지가격을 다봄(ekapepia 생산자가격 producer.do) 실발표가로 2026-10-05~10-21 추가(44→56일), latestDate 2026-10-21. 0(거래없음)은 null. 10-09(한글날)·주말 제외. 코드 변경 없음(데이터만). · v81(2026-12-23 18:21 KST): 축종 통합 조회 — 소 외 돼지·계란·육계·병아리 추가. 상단 축종 선택바(🐄소·🐖돼지·🥚계란·🍗육계·🐤병아리), prices.json 에 species.<축종> 섹션(소는 top-level data 그대로 유지·호환). 축종별 단위(소 천원/마리·돼지·육계 원/kg·계란 원/30개·병아리 원/수)·항목·추이 자동. 병아리는 월별(날짜선택 숨김). URL ?sp=pig 등으로 초기 축종 지정. 데이터 출처=다봄(producer.do·distrPrice.do·egg/chick.do). -->
+<!-- cattle_price.html · 소 산지가격 조회 · 참고자료(강제수정 기준 아님) · 데이터: 두당→AWS Lambda→표준JSON. API 미설정 시 '연동 준비 중' 표시(임의값 미표시) · v71(2026-10-05 07:12 KST): 농가수취가격 카드에 1kg당 단가 표기(≈천원가×1000÷600 원/kg, 생체중×단가=판매금액 산정용), 가축시장 탭은 미표기 · v75(2026-10-06 06:28 KST): 농가수취가격 카드 아래에 '📊 1kg당 단가' 요약 블록 추가(한우평균·거세우·비거세우·육우평균 4종을 한 번에, 생체중×단가=판매금액 산정용, renderKgSummary). 조사표 가격조회 팝업용 embed 모드(?embed=1→html.embed, 헤더 숨김) 추가 · v80(2026-10-23 04:42 KST): data/cattle_price/prices.json 소 산지가격을 다봄(ekapepia 생산자가격 producer.do) 실발표가로 2026-10-05~10-21 추가(44→56일), latestDate 2026-10-21. 0(거래없음)은 null. 10-09(한글날)·주말 제외. 코드 변경 없음(데이터만). · v81(2026-12-23 18:21 KST): 축종 통합 조회 — 소 외 돼지·계란·육계·병아리 추가. 상단 축종 선택바(🐄소·🐖돼지·🥚계란·🍗육계·🐤병아리), prices.json 에 species.<축종> 섹션(소는 top-level data 그대로 유지·호환). 축종별 단위(소 천원/마리·돼지·육계 원/kg·계란 원/30개·병아리 원/수)·항목·추이 자동. 병아리는 월별(날짜선택 숨김). URL ?sp=pig 등으로 초기 축종 지정. 데이터 출처=다봄(producer.do·distrPrice.do·egg/chick.do). · v82(2026-12-23 KST): 한국육계협회(chicken.or.kr) 별도 섹션 추가 — 🐔육계생계(대/중/소 원/kg)·🐣병아리(육계·일별 원/수)·🏭닭고기공장도(냉장벌크 호별 원/kg)·🍲삼계(호별 원/수). ekapepia 섹션은 그대로 유지(추이 비교용). kpc_* 키, 2년치 백필(sdate/edate 월별). -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -231,8 +231,9 @@ const COW_ITEMS={
   ]
 };
 /* 축종 목록·라벨. 소 외 축종은 prices.json 의 species.<key> 에서 읽음 */
-const SPECIES_ORDER=["cow","pig","egg","chicken","chick"];
-const SPECIES_LABEL={cow:"🐄 소",pig:"🐖 돼지",egg:"🥚 계란",chicken:"🍗 육계",chick:"🐤 병아리"};
+const SPECIES_ORDER=["cow","pig","egg","chicken","chick","kpc_live","kpc_chick","kpc_factory","kpc_samgye"];
+const SPECIES_LABEL={cow:"🐄 소",pig:"🐖 돼지",egg:"🥚 계란",chicken:"🍗 육계",chick:"🐤 병아리",
+  kpc_live:"🐔 육계생계",kpc_chick:"🐣 병아리(육계)",kpc_factory:"🏭 닭고기공장도",kpc_samgye:"🍲 삼계"};
 let curSpecies="cow", curTab="market";
 
 /* 활성 축종의 데이터 섹션 정규화 */
@@ -407,7 +408,7 @@ function render(data){
     const unit=sec?sec.unit:"";
     $("genericSub").innerHTML=(SPECIES_LABEL[curSpecies]||"")+" · 단위 <b style='color:var(--navy)'>"+unit+"</b>"+((sec&&sec.note)?(" · "+sec.note):"");
     $("gridGeneric").innerHTML=((sec&&sec.items)||[]).map(([key,nm])=>cardHtmlG(nm, prices[key], unit)).join("");
-    $("genericNote").textContent=(sec&&sec.freq==="monthly")?"※ 병아리(산란계 초생추)는 월 단위로 발표됩니다. '산지가격 전용'이 아니라 다봄 발표 기준 참고가격입니다.":"※ 다봄 발표 기준 참고가격입니다. 실제 거래가격을 보장하지 않습니다.";
+    $("genericNote").textContent=(sec&&sec.freq==="monthly")?"※ 월 단위로 발표됩니다. 발표 기준 참고가격입니다.":("※ "+((sec&&sec.note)?sec.note+" ":"")+"기준 참고가격입니다. 실제 거래가격을 보장하지 않습니다.");
   }
   $("basisDate").textContent=(data&&(data.dataDate||data.requestedDate))||curDate||"—";
   $("updatedAt").textContent=(data&&data.updatedAt)?("· 발표 "+fmtTime2(data.updatedAt)):"";
