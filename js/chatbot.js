@@ -1,3 +1,144 @@
+/* [v134] 저장: 2026-12-25 01:51 KST · 대화 기록·조사표 전달값을 기기별 열쇠로 암호화해 저장 */
+/* ===== 두당 보안 저장소 DSec v1 (모든 페이지에 같은 코드) =====
+   - 자료: localStorage에 AES-256-GCM으로 암호화해 둔다. 이름(농가명 포함)도 암호화 자료 안에 넣고, 저장 이름은 해시만 쓴다.
+   - 열쇠: IndexedDB '__dudang_keyvault'에 '꺼낼 수 없는' CryptoKey로 둔다. 기기·브라우저마다 다르다. 코드·백업 파일에는 없다.
+   - 옛 방식(ENC1·평문) 자료는 새로 저장하고 다시 열어 같은지 확인한 뒤에만 지운다.
+   - 열쇠 저장을 못 하는 브라우저는 옛 방식(ENC1)을 그대로 쓴다(자료 손실 없음). */
+(function(){
+  "use strict";
+  if(window.DSec) return;
+  var P="dudang_x2_", CK="dudang!cache$2026#key", LS=null;
+  try{ LS=window.localStorage; }catch(e){}
+  var key=null, mac=null, scopes={}, cache=new Map(), phys=new Map(), stamp=new Map(), seen=new Map(), dirty=new Set(), ver=new Map(), pendOf=new Map(), locked=new Set(), keepOld=new Set();   // keepOld: 옛 방식 자료가 아직 남아 있는 이름
+  var running=null, scanning=Promise.resolve(), leaving=false, warned=false, resolveReady, ready=new Promise(function(r){ resolveReady=r; }), started=false;
+
+  function scopeOf(k){ k=String(k);
+    if(/^dudang_(breeding|beeffat|beef|dairy|pig|layer|broiler)_/.test(k)) return "sv";
+    if(/^dudang_gachuk_(?!autocoef_)/.test(k)) return "gc";
+    if(k==="dudangAI_sessions") return "ai";
+    if(k==="dudang_insem_recent_v1") return "rc";
+    if(k==="cattle_mgrs") return "ct";
+    if(k==="dudang_chukbi_recs"||k==="dudang_chukbi_set") return "cb";
+    if(k==="dudang_trace_req"||k==="dudang_trace_res"||k==="dudang_ai_handoff") return "tx";
+    return ""; }
+  function lsGet(k){ try{ return LS?LS.getItem(k):null; }catch(e){ return null; } }
+  function lsDel(k){ try{ LS.removeItem(k); }catch(e){} }
+  function lsKeys(){ var a=[]; try{ for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k!=null) a.push(k); } }catch(e){} return a; }
+  // 옛 방식(ENC1): 옮기기·비상 저장에만 쓴다
+  function xor(s){ var o=""; for(var i=0;i<s.length;i++) o+=String.fromCharCode(s.charCodeAt(i)^CK.charCodeAt(i%CK.length)); return o; }
+  function enc1(s){ return "ENC1:"+btoa(unescape(encodeURIComponent(xor(s)))); }
+  function dec1(s){ if(typeof s!=="string"||s.slice(0,5)!=="ENC1:") return s; return xor(decodeURIComponent(escape(atob(s.slice(5))))); }
+  function b64(u){ var s=""; for(var i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); }
+  function u8(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  var te=new TextEncoder(), td=new TextDecoder();
+
+  /* ---- 열쇠 ---- */
+  function idb(fn){ return new Promise(function(res,rej){ var q; try{ q=indexedDB.open("__dudang_keyvault",1); }catch(e){ return rej(e); }
+    var tm=setTimeout(function(){ rej(new Error("keyvault timeout")); },8000);
+    q.onupgradeneeded=function(){ q.result.createObjectStore("keys"); };
+    q.onerror=function(){ clearTimeout(tm); rej(q.error); };
+    q.onsuccess=function(){ clearTimeout(tm); var db=q.result, out; try{ var t=db.transaction("keys",fn.rw?"readwrite":"readonly"); fn(t.objectStore("keys"),function(v){ out=v; });
+      t.oncomplete=function(){ db.close(); res(out); }; t.onerror=t.onabort=function(){ db.close(); rej(t.error||new Error("keyvault abort")); }; }catch(e){ db.close(); rej(e); } }; }); }
+  function readKeys(){ return idb(function(st,out){ var q=st.get("v1"); q.onsuccess=function(){ out(q.result||null); }; }); }
+  function okKeys(k){ return !!(k&&k.a&&k.m&&k.a.type==="secret"&&k.m.type==="secret"&&!k.a.extractable&&!k.m.extractable); }
+  async function openVault(){
+    if(!LS||!window.indexedDB||!window.crypto||!crypto.subtle) throw new Error("unsupported");
+    var k=await readKeys();
+    if(!k){
+      var na=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+      var nm=await crypto.subtle.generateKey({name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+      var put=function(st){ var q=st.get("v1"); q.onsuccess=function(){ if(!q.result) st.put({a:na,m:nm},"v1"); }; }; put.rw=true;   // 다른 탭이 먼저 만들었으면 그 열쇠를 쓴다
+      await idb(put); k=await readKeys();
+    }
+    if(!okKeys(k)) throw new Error("bad key");
+    // 자가 검증: 저장소에서 다시 읽은 열쇠로 암호화·복호화가 되는지 확인
+    var iv=crypto.getRandomValues(new Uint8Array(12)), ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k.a,te.encode("두당")), k2=await readKeys();
+    if(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k2.a,ct))!=="두당") throw new Error("self test");
+    key=k2.a; mac=k2.m; }
+  async function macHex(s){ var h=new Uint8Array(await crypto.subtle.sign("HMAC",mac,te.encode(s))), o=""; for(var i=0;i<16;i++) o+=("0"+h[i].toString(16)).slice(-2); return o; }
+  async function sealStr(s,name){ var iv=crypto.getRandomValues(new Uint8Array(12)), ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv,additionalData:te.encode(name)},key,te.encode(s))), u=new Uint8Array(12+ct.length); u.set(iv); u.set(ct,12); return "X2:"+b64(u); }
+  async function openStr(raw,name){ if(String(raw).slice(0,3)!=="X2:") throw new Error("format"); var u=u8(raw.slice(3)); return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12),additionalData:te.encode(name)},key,u.subarray(12))); }
+
+  /* ---- 쓰기 ---- */
+  function bump(k){ ver.set(k,(ver.get(k)||0)+1); }
+  function writePend(k){ var n=pendOf.get(k)||(P+"pend_"+Math.random().toString(36).slice(2,12)); try{ LS.setItem(n,enc1(JSON.stringify({k:k,v:cache.get(k),t:Date.now()}))); pendOf.set(k,n); }catch(e){} }
+  function dropPend(k){ var n=pendOf.get(k); if(n){ lsDel(n); pendOf.delete(k); } }
+  async function persist(k){
+    for(;;){ var g=ver.get(k), v=cache.get(k); if(v===undefined){ dirty.delete(k); dropPend(k); return null; }
+      var n=phys.get(k)||(P+scopeOf(k)+"_"+await macHex(k)), t=Date.now(), raw=await sealStr(JSON.stringify([k,v,t]),n);
+      if(ver.get(k)!==g) continue;
+      LS.setItem(n,raw); seen.set(n,raw); phys.set(k,n); stamp.set(k,t); dirty.delete(k); dropPend(k);
+      if(keepOld.has(k)){ try{ var chk=JSON.parse(await openStr(lsGet(n),n)); if(chk[0]===k&&chk[2]===t){ lsDel(k); keepOld.delete(k); } }catch(e){} }   // 새 저장이 확인되면 남아 있던 옛 자료를 지운다
+      return n; } }
+  function pump(){ if(running) return running;
+    running=(async function(){ while(dirty.size){ var k=dirty.values().next().value; try{ await persist(k); }
+      catch(e){ dirty.delete(k); var v=cache.get(k); if(v!==undefined){ try{ LS.setItem(k,enc1(v)); keepOld.add(k); dropPend(k); }catch(_){ failed(); } } } } })().finally(function(){ running=null; if(dirty.size) pump(); });
+    return running; }
+  function failed(){ if(warned) return; warned=true; bar("⚠️ 저장 공간이 부족해 저장하지 못했습니다. 백업한 뒤 안 쓰는 농가를 지우세요."); }
+
+  /* ---- 읽기·옮기기 ---- */
+  async function scan(){
+    var names=lsKeys(), present={}, pend=[], i, n;
+    if(!key){ names.forEach(function(x){ var s=x.indexOf(P)===0?x.slice(P.length).split("_")[0]:""; if(s&&s!=="pend"&&scopes[s]) locked.add(x); }); }
+    for(i=0;i<names.length;i++){ n=names[i]; if(n.indexOf(P)!==0) continue;
+      var s=n.slice(P.length).split("_")[0]; if(s==="pend"){ pend.push(n); continue; } if(!scopes[s]||!key) continue;
+      present[n]=1; var raw=lsGet(n); if(raw==null||seen.get(n)===raw) continue;
+      var a; try{ a=JSON.parse(await openStr(raw,n)); }catch(e){ if(lsGet(n)===raw) locked.add(n); continue; }
+      if(lsGet(n)!==raw||dirty.has(a[0])) continue;
+      locked.delete(n); seen.set(n,raw); phys.set(a[0],n); cache.set(a[0],a[1]); stamp.set(a[0],a[2]||0); }
+    if(key) Array.from(phys.entries()).forEach(function(e){ if(!dirty.has(e[0])&&lsGet(e[1])==null){ cache.delete(e[0]); phys.delete(e[0]); seen.delete(e[1]); stamp.delete(e[0]); } });   // 다른 탭에서 지운 자료
+    // 비상 저장분(창을 닫는 순간 아직 암호화가 안 끝난 자료)
+    for(i=0;i<pend.length;i++){ var pr=lsGet(pend[i]), p; if(pr==null) continue; try{ p=JSON.parse(dec1(pr)); }catch(e){ continue; }
+      if(!p||!scopes[scopeOf(p.k)]||typeof p.v!=="string"||pendOf.get(p.k)===pend[i]) continue;
+      if(!key){ if(lsGet(p.k)==null){ try{ LS.setItem(p.k,enc1(p.v)); lsDel(pend[i]); }catch(e){} } continue; }
+      if(p.t>=(stamp.get(p.k)||0)&&!dirty.has(p.k)){ cache.set(p.k,p.v); bump(p.k); if(!(await verified(p.k,p.v))) continue; }
+      lsDel(pend[i]); }
+    // 옛 방식 자료 옮기기
+    if(key) for(i=0;i<names.length;i++){ n=names[i]; var sc=n.indexOf(P)===0?"":scopeOf(n); if(!sc||!scopes[sc]) continue;
+      var lr=lsGet(n), v; if(lr==null) continue; try{ v=dec1(lr); if(typeof v!=="string") continue; JSON.parse(v); }catch(e){ continue; }   // 읽을 수 없는 자료는 건드리지 않는다
+      if(cache.has(n)&&cache.get(n)!==v&&sc!=="tx") v=merge(cache.get(n),v);   // 둘 다 있으면 합친다. 같은 달·같은 항목은 옛 방식 쪽(나중에 쓴 것)을 쓴다
+      cache.set(n,v); bump(n);
+      if(await verified(n,v)){ if(lsGet(n)===lr) lsDel(n); } else keepOld.add(n); } }
+  function merge(a,b){ try{ var x=JSON.parse(a), y=JSON.parse(b);
+      if(Array.isArray(x)&&Array.isArray(y)){ var idOf=function(e){ return e&&typeof e==="object"?(e.farm_no!==undefined?[e.farm_no,e.survey_year,e.survey_month,e.sheet_type].join("|"):(e.id!==undefined?"id:"+e.id:JSON.stringify(e))):"v:"+e; }, has={};
+        y.forEach(function(e){ has[idOf(e)]=1; }); return JSON.stringify(y.concat(x.filter(function(e){ return !has[idOf(e)]; }))); }
+      if(x&&y&&typeof x==="object"&&typeof y==="object"&&!Array.isArray(x)&&!Array.isArray(y)) return JSON.stringify(Object.assign({},x,y)); }catch(e){} return b; }
+  async function verified(k,v){ try{ var n=await persist(k); if(!n) return false; var a=JSON.parse(await openStr(lsGet(n),n)); return a[0]===k&&(a[1]===v||a[1]===cache.get(k)); }catch(e){ return false; } }
+  function refresh(){ scanning=scanning.then(scan,scan).catch(function(){}); return scanning; }
+
+  /* ---- 안내줄 ---- */
+  function bar(msg){ function go(){ var d=document.createElement("div"); d.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:2147483000;background:#742a2a;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start";
+      var t=document.createElement("div"); t.style.flex="1"; t.textContent=msg; var b=document.createElement("button"); b.type="button"; b.textContent="닫기"; b.style.cssText="background:#fff;color:#742a2a;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer"; b.onclick=function(){ d.remove(); }; d.appendChild(t); d.appendChild(b); document.body.appendChild(d); }
+    if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); }
+  function lockedNotice(n){ if(!n) return; bar(key?("⚠️ 이 브라우저에서 열 수 없는 자료가 "+n+"건 있습니다. 열쇠가 지워졌거나 바뀐 경우입니다. 백업 파일이 있으면 가져오기로 복구하세요."):("⚠️ 보안 저장소를 열지 못해 저장된 자료 "+n+"건을 보여 주지 못합니다. 자료는 지워지지 않았습니다. 새로고침하거나 브라우저를 다시 여세요.")); }
+
+  /* ---- 공개 함수(localStorage와 같은 모양) ---- */
+  function managed(k){ var s=scopeOf(k); return !!(s&&scopes[s]); }
+  function keys(){ if(key) return Array.from(cache.keys()); return lsKeys().filter(function(k){ return k.indexOf(P)!==0&&managed(k); }); }
+  var D={
+    ready:ready, get on(){ return !!key; }, get lockedCount(){ return locked.size; },
+    init:function(list){ (list||[]).forEach(function(s){ scopes[s]=1; }); if(started) return refresh(); started=true;
+      openVault().catch(function(e){ key=null; mac=null; try{ console.warn("DSec: 옛 방식 저장을 씁니다 -",e&&e.message); }catch(_){} }).then(refresh).then(function(){
+        var c=0; locked.forEach(function(n){ if(/^dudang_x2_(sv|gc|ai|ct)_/.test(n)) c++; }); lockedNotice(c); resolveReady(); }); return ready; },
+    getItem:function(k){ if(!managed(k)){ var r0=lsGet(k); if(r0!=null&&scopeOf(k)){ try{ return dec1(r0); }catch(e){ return null; } } return r0; } if(key) return cache.has(k)?cache.get(k):null; var r=lsGet(k); if(r==null) return null; try{ return dec1(r); }catch(e){ return null; } },
+    setItem:function(k,v){ v=String(v); if(!managed(k)){ LS.setItem(k,v); return; } if(!key){ try{ LS.setItem(k,enc1(v)); }catch(e){ failed(); } return; }
+      if(cache.get(k)===v&&!dirty.has(k)&&phys.has(k)) return; cache.set(k,v); bump(k); dirty.add(k); if(leaving) writePend(k); pump(); },
+    removeItem:function(k){ if(!managed(k)){ lsDel(k); return; } lsDel(k); if(!key) return; cache.delete(k); bump(k); dirty.delete(k); dropPend(k); var n=phys.get(k); if(n){ lsDel(n); seen.delete(n); phys.delete(k); stamp.delete(k); } },
+    get length(){ return keys().length; }, key:function(i){ var a=keys(); return i<a.length?a[i]:null; }, keys:keys,
+    flush:async function(){ while(dirty.size||running) await pump(); }, refresh:refresh, notice:lockedNotice,
+    // IndexedDB 행 암호화용
+    mac:macHex,
+    seal:async function(o){ var iv=crypto.getRandomValues(new Uint8Array(12)); return {iv:iv,ct:await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,te.encode(JSON.stringify(o)))}; },
+    open:async function(x){ return JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.iv},key,x.ct))); }
+  };
+  window.DSec=D;
+  function emergency(){ if(key) dirty.forEach(writePend); }
+  window.addEventListener("pagehide",function(){ leaving=true; emergency(); });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") emergency(); });
+  window.addEventListener("pageshow",function(e){ leaving=false; if(e.persisted&&started) refresh(); });
+  window.addEventListener("storage",function(e){ if(started&&e.key&&(e.key.indexOf(P)===0||managed(e.key))) refresh(); });
+})();
+/* [v133] 저장: 2026-12-25 01:43 KST · 추출·분석 결과 다운로드(Excel·CSV·텍스트) 전 개인정보 경고 */
 /* chatbot.js · 두당 AI 챗봇 · 저장: 2026-12-23 18:21 KST · v116[축종 산지가격 검색]: 추천질문에 돼지·계란·육계 산지가격 추가, 가격 참고링크 라벨 '📊 축산물 산지가격'으로 변경. 서버(Lambda)가 prices.json species 섹션으로 돼지·계란·육계·병아리 가격 답변. · v115[유기적 통합조회]: 질문 하나로 여러 자료를 '함께' 조회·답변. (A)질문탭 라우팅을 복합질의 인식(looksCompound: 가격·금액·조사표·설명·비교)으로 보강 — 순수 통계질의만 빠른 통계모드(stats), 가격/조사표/설명이 섞이면 통합(일반)경로로 보내 서버(Lambda v23)가 참고체중+산지가격+금액+통계+조사표를 한 번에 조회. (B)일반답변에 서버가 생성한 조사표 structured가 오면 조사표 카드도 이어서 표시(renderSurveyAnswer) — 예 "비육우 거세 24개월 지금 산지가격 팔면 얼마+조사표"→설명+참고금액(참고체중 580kg×거세우 단가)+② 판매 조사표 동시. (C)참고자료 링크에 ⚖️참고체중·📈공표통계(+KOSIS 원문 URL) 추가(buildMeta). ※v114[참고체중 라우팅 개선]: '체중·무게·중량·몸무게·생체중' + (월령 또는 소 축종: 번식우/비육우/거세/비거세/미경산/송아지/한우/육우) 질문을 통계모드(mode:stats)로 자동 라우팅 → 서버가 한우연구소 2013 월령별 참고체중을 데이터에서 조회. 기존엔 'N개월+체중/무게'만 라우팅돼 "비육우 중량","번식우 무게","거세우 체중" 등이 일반답변으로 샜음(데이터 미활용). v113[URL 링크화]: 답변 속 http(s) URL을 클릭 가능한 링크로(linkify, esc 후). 공식 축산정보 사이트 안내(서버 Lambda v21가 data/info_sites.json 기반으로 답변 끝에 첨부)를 탭할 수 있게. (v112: 전 페이지 더블탭 확대 차단·핀치 유지) v111[OCR 인식률 개선]: 사진 OCR 전처리 추가 — 작은 사진 확대(가로<1600→최대1600·상한2600)+그레이스케일+대비강화(기기 안 canvas)로 Tesseract 정확도 향상, PSM=6(단일 블록). 검증: 300px 작은사진에서 이력번호 3건 정확추출. (서버 Lambda v19: 통계 내부자료 없을 때 AI 일반지식 폴백+출처표시) v110[정리 요약·조사표 연계]: 첨부 사진/PDF에 🧾 정리 요약(규칙기반·AI미사용·외부전송 없음) — 금액·날짜·항목(키:값) 자동 정리, 판매금액/판매비용 감지 시 실판매(A−B) 계산. 금액 감지되면 [📝 조사표 ②에 금액 넣기] 버튼(핸드오프→조사표 모달에서 축종·수량 등 완성). 이미지/PDF 텍스트 복사 버튼. v109[사진 OCR·사진 이력비교]: 📎에 이미지(jpg/png/webp) 지원 — Tesseract.js(kor+eng) 브라우저 내 OCR로 사진에서 이력번호(개체식별번호 12자리) 추출(사진은 기기 밖으로 안 나감, 언어모델만 CDN). 사진 2장이면 이력번호로 추가/없어진 소 비교(엑셀 비교와 동일 renderCompare). OCR 부정확 안내·전체텍스트·이력번호 CSV 다운로드. v108[파일 2개 비교]: 엑셀/CSV 2개 첨부 시 이력번호(개체식별) 기준 자동 비교 — 🟢추가된 소(이후 신규=구입/편입)·🔴없어진 소(판매/도태/폐사)·⚪유지, 합계검증·품종/성별 표시·비교결과 엑셀(추가/없어진/유지 시트) 다운로드. findKeyCol(헤더 이력/개체/번호 또는 9~15자리 숫자 열 자동), 첨부순=이전→이후. 브라우저 내 처리(외부 전송 없음). v107[파일분석 PDF 추가]: 📎에 PDF 지원 — pdf.js(3.11.174)로 브라우저 내 텍스트 추출(페이지별·숫자/금액 추출·텍스트 다운로드/복사). 스캔(이미지)PDF면 텍스트없음 감지→'이미지 OCR 필요' 안내. 여전히 외부 전송 없음. v106[파일분석 1차·브라우저내 처리]: 📎 첨부(엑셀xlsx/xls·CSV, 최대3개·10MB)→SheetJS로 브라우저 안에서만 분석(파일·숫자를 OpenAI 등 외부로 전송 안 함). 시트별 표 미리보기+열별 합계/평균/건수/누락·중복행·단위추출, xlsx/CSV 다운로드(집계시트 포함). 첨부 있으면 doSend가 analyzeFiles로 분기(OpenAI 미경유). PDF·이미지 OCR은 다음 단계. v105[통계 라우팅 키워드]: 질문탭 통계 자동라우팅에 '공표자료·코시스·kosis' 추가(대소문자무관). (신규 페이지 chukbi_stats.html 축비공표자료 조회는 index 카드) v104[소이력 판매정리·조사표 자동작성]: 소이력 조회결과 기억(lastTrace). 이후 '판매금액 ○○, 판매비용 ○○ (구입금액·구입체중)' 입력하면 실판매금액·실구입·두당평균사육일수·일당증체량(=(추정생체중−구입체중)÷사육일수) 정리 + [📝 조사표 ②에 입력] 버튼. 핸드오프는 축종힌트(육우→beef/한우→비육우)·사육구분힌트(출하개월)·구입당시(buy) 포함→survey.html ② 비육완료 both 행 자동(사육일수·일당증체 자동계산). 금액파서 억/만/콤마. v103[탭 합치기·소이력 전체정보]: (A)💬일반+📊통계 → '💬 질문'(통계·체중 포함) 1탭으로 통합, 질문탭에서 통계성 질의(looksLikeStats)면 자동 mode:stats, 아니면 일반. 조사표 탭은 분리. (B)소이력 조회를 전체필드로 확장 — 품종·성별·출생·신고/이동·구입일·구입개월령·사육개월수·도축일·출하개월수·육질등급·검사결과·도축장·주소·도체중량·도체율(품종성별자동)·추정생체중량(도체중÷도체율). 판매금액·조사표자동작성은 다음단계 안내. v102[소이력 조회·개인정보보호]: 이력번호(12자리 또는 410+12) 감지 시 OpenAI로 안 보내고 축산물이력제 API(TRACE_URL, cattle.html과 동일)로만 조회→품종·성별·출생·도축·등급·도체중·이동 요약. 모든 탭 공통(doSend 최상단). 전화11·금액·주민13자리는 미감지. v99[B확장 ①사육현황]: [📝 조사표에 입력] 버튼을 ②구입판매 외 ①사육현황(livestock_status) handoff에도 표시. 서버 Lambda v11가 ① 증감종류(분만/구입/판매/도태/폐사)+두수 handoff 제공. +③ 축산물판매수입(product_sales_income, Lambda v12 계란/유대) 버튼도 표시. v98[플로팅 위젯·내질문 복사]: 모든 페이지 우측하단 🐮 AI 버튼(js/ai_widget.js)→팝업 iframe(chatbot.html?embed=1)로 어디서나 질문. EMBED 모드 감지(?embed=1 또는 iframe내)→[📝 조사표에 입력] 누르면 부모창에 postMessage(dudang-ai-handoff)→조사표 페이지면 그 자리서 미리보기, 아니면 survey.html 이동. 내가 질문한 메시지(me)에도 📋 복사 버튼 추가. v97[B-1 조사표 핸드오프]: 조사표(②) 답변에 [📝 조사표에 입력] 버튼(st.handoff 있을 때만) → handoff를 localStorage(dudang_ai_handoff)에 기록 후 survey.html 이동(조사표에서 미리보기·확인 후 ②원장 입력). 서버 Lambda v10가 survey 결과에 handoff 블록 제공. v96[통계·체중 조회]: [📊 통계·체중] 모드 추가(chatMode chat/survey/stats), mode:stats 전송→서버가 데이터에서 조회(숫자 서버조회)·KOSIS 원문 링크. v95[스크롤·A단계보강]: scrollDown이 <main>을 스크롤(새 답변시 항상 맨아래 이동, requestAnimationFrame). v94[A단계 조사표 작성모드]: [일반질문/조사표 작성] 토글, 조사표 질문→서버가 구조화JSON+프로그램 재계산→표 답변(부호·구분·수량·금액·실금액·연계·신뢰도). 데이터 survey_schema.json. v93[대화기록·복사·UI]: 대화 '대화별' 로컬저장(dudangAI_sessions, 목록·날짜시간·열기/복사/삭제, 🕘 기록 모달), AI답변·대화 복사(토스트), 새대화시 이전대화 기록유지, 음성 아이콘 SVG·입력창 자동확장 160px. v92[음성 녹음→Whisper전사]: 음성입력을 MediaRecorder 녹음→RELAY_URL(body.audio base64)→서버 Whisper 전사→텍스트 입력으로 교체(iOS Safari의 Web Speech 미지원 해결). 미지원/권한거부 안내. v91[관리버튼·음성(구)·로컬기록]: 🎤 음성입력(SpeechRecognition ko-KR, 지원시만), 대화 기기내 로컬저장(dudangAI_chatHistory·서버저장 안함·새대화시 삭제·복원), 관리자(role=admin)만 '👤 관리'→members.html 노출(chatbot.html 모듈). v90[접근제어]: 전송 시 Firebase ID토큰 첨부(window.__dudangAuth.getToken) → 서버 승인검증. 게이트는 chatbot.html 모듈 스크립트. v89[조사표 부호 연동]: 답변 참고자료에 '🔢 조사표 부호' 링크 추가(buildMeta codes 매핑·중복제거). 서버(Lambda v4)가 codes.json으로 부호 근거 제공. v88[PWA 헤더 수정]. v87[3단계 연결완료]: RELAY_URL에 aws_dudang_ai 함수 URL 입력 → 실제 OpenAI 답변 연결. (AWS 검증완료: 빈질문400·개인정보차단·OpenAI한국어답변200). v86[3단계 연결준비]: 서버 전송 history를 '현재 질문 제외 이전 맥락'으로 정정(서버가 뒤에 현재 질문 추가 → 중복 방지). v85[신규·2단계 화면]
    역할: 챗봇 화면 동작 + 1차(클라이언트) 개인정보 차단 + 질문 전송/답변 표시.
    원칙(개발 시나리오 B안·9장·10장):
@@ -42,8 +183,8 @@
   var MAX_SESS = 40;
   var _restoring = false;
   var activeId = "";
-  function loadSessions() { try { var a = JSON.parse(localStorage.getItem(SESS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function saveSessions(a) { try { localStorage.setItem(SESS_KEY, JSON.stringify(a.slice(0, MAX_SESS))); } catch (e) {} }
+  function loadSessions() { try { var a = JSON.parse(DSec.getItem(SESS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveSessions(a) { try { DSec.setItem(SESS_KEY, JSON.stringify(a.slice(0, MAX_SESS))); } catch (e) {} }
   function saveActive() { try { localStorage.setItem(ACT_KEY, activeId || ""); } catch (e) {} }
   function getActive() { if (!activeId) return null; var a = loadSessions(); for (var i = 0; i < a.length; i++) if (a[i].id === activeId) return a[i]; return null; }
   function recordMsg(role, text, meta) {
@@ -392,10 +533,12 @@
   }
   function traceDayOfMonth(ymd) { ymd = String(ymd || "").replace(/\D/g, ""); return /^\d{8}$/.test(ymd) ? parseInt(ymd.slice(6, 8), 10) : null; }
   function writeHandoffAndGo(handoff) {
-    try { localStorage.setItem("dudang_ai_handoff", JSON.stringify({ t: Date.now(), h: handoff })); }
+    try { DSec.setItem("dudang_ai_handoff", JSON.stringify({ t: Date.now(), h: handoff })); }
     catch (e) { alert("브라우저 저장소에 접근할 수 없어 전달하지 못했습니다."); return; }
-    if (EMBED && window.parent && window.parent !== window) { try { window.parent.postMessage({ type: "dudang-ai-handoff" }, "*"); return; } catch (e) {} }
-    location.href = "survey.html";
+    DSec.flush().then(function () {   // [v134] 암호화 저장이 끝난 뒤 넘긴다
+      if (EMBED && window.parent && window.parent !== window) { try { window.parent.postMessage({ type: "dudang-ai-handoff" }, "*"); return; } catch (e) {} }
+      location.href = "survey.html";
+    });
   }
   function appendHandoffBtn(bubble, handoff, label) {
     var cr = document.createElement("div"); cr.className = "copyrow";
@@ -527,7 +670,10 @@
     bubble.appendChild(cr);
     logEl.appendChild(div); scrollDown();
   }
+  // [v133] 암호화되지 않는 파일을 만들기 전에 확인
+  function plainWarn(kind) { return confirm("⚠️ " + kind + "에는 암호가 걸리지 않습니다.\n\n이력번호 등 원본 자료가 그대로 들어 있을 수 있습니다. 파일을 받은 사람은 누구나 볼 수 있습니다.\n업무에 필요한 사람에게만 보내세요.\n\n계속할까요?"); }
   function downloadResult(res, fmt) {
+    if (!plainWarn(fmt === "csv" ? "CSV 파일" : "Excel 파일")) return;
     try {
       var out = XLSX.utils.book_new();
       res.sheets.forEach(function (s, idx) {
@@ -663,7 +809,7 @@
     var cr = document.createElement("div"); cr.className = "copyrow";
     if (res.ids.length) {
       var cb = document.createElement("button"); cb.className = "copybtn"; cb.type = "button"; cb.textContent = "⬇ 이력번호 CSV";
-      cb.onclick = function () { var csv = "이력번호\n" + res.ids.join("\n"); var blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "이력번호_" + res.name.replace(/\.[^.]+$/, "") + ".csv"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); showToast("다운로드를 시작합니다"); };
+      cb.onclick = function () { if (!plainWarn("CSV 파일")) return; var csv = "이력번호\n" + res.ids.join("\n"); var blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "이력번호_" + res.name.replace(/\.[^.]+$/, "") + ".csv"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); showToast("다운로드를 시작합니다"); };
       cr.appendChild(cb);
     }
     var ct = document.createElement("button"); ct.className = "copybtn"; ct.type = "button"; ct.textContent = "📋 텍스트 복사"; ct.onclick = function () { copyText(res.text || ""); };
@@ -715,6 +861,7 @@
     var cr = document.createElement("div"); cr.className = "copyrow";
     var cb = document.createElement("button"); cb.className = "copybtn"; cb.type = "button"; cb.textContent = "⬇ 비교결과 엑셀";
     cb.onclick = function () {
+      if (!plainWarn("Excel 파일")) return;
       try {
         var wb = XLSX.utils.book_new();
         var mk = function (keys, map, cols, a) { var head = ["이력번호"].concat(cols.map(function (j) { return a.headers[j]; })); var rows = keys.map(function (k) { return [k].concat(cols.map(function (j) { return (map[k] || [])[j]; })); }); return XLSX.utils.aoa_to_sheet([head].concat(rows)); };
@@ -762,7 +909,7 @@
     var bubble = div.querySelector(".bubble");
     var cr = document.createElement("div"); cr.className = "copyrow";
     var cb = document.createElement("button"); cb.className = "copybtn"; cb.type = "button"; cb.textContent = "⬇ 텍스트 다운로드";
-    cb.onclick = function () { var blob = new Blob(["﻿" + allText], { type: "text/plain;charset=utf-8" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "추출_" + res.name.replace(/\.[^.]+$/, "") + ".txt"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); showToast("다운로드를 시작합니다"); };
+    cb.onclick = function () { if (!plainWarn("텍스트 파일")) return; var blob = new Blob(["﻿" + allText], { type: "text/plain;charset=utf-8" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "추출_" + res.name.replace(/\.[^.]+$/, "") + ".txt"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); showToast("다운로드를 시작합니다"); };
     var cc = document.createElement("button"); cc.className = "copybtn"; cc.type = "button"; cc.textContent = "📋 복사"; cc.onclick = function () { copyText(allText); };
     cr.appendChild(cb); cr.appendChild(cc); bubble.appendChild(cr);
     maybeSurveyBtn(bubble, sum);
@@ -822,14 +969,16 @@
       hb.style.marginLeft = "6px"; hb.style.background = "#2b6cb0"; hb.style.color = "#fff"; hb.style.borderColor = "#2b6cb0";
       hb.textContent = "📝 조사표에 입력";
       hb.onclick = function () {
-        try { localStorage.setItem("dudang_ai_handoff", JSON.stringify({ t: Date.now(), h: st.handoff })); }
+        try { DSec.setItem("dudang_ai_handoff", JSON.stringify({ t: Date.now(), h: st.handoff })); }
         catch (e) { alert("브라우저 저장소에 접근할 수 없어 전달하지 못했습니다."); return; }
+        DSec.flush().then(function () {   // [v134] 암호화 저장이 끝난 뒤 넘긴다
         // 플로팅 위젯(iframe) 안에서는 부모 창이 조사표로 반영하도록 알림, 아니면 직접 이동
         if (EMBED && window.parent && window.parent !== window) {
           try { window.parent.postMessage({ type: "dudang-ai-handoff" }, "*"); return; }
           catch (e) { /* 폴백: 직접 이동 */ }
         }
         location.href = "survey.html";
+        });
       };
       cr.appendChild(hb);
     }
@@ -1037,6 +1186,7 @@
     qEl.focus();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  function boot() { DSec.init(["ai", "tx"]).then(init); }   // [v134] 저장된 대화를 푼 뒤 시작한다
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

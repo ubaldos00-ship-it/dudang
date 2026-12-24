@@ -1,3 +1,5 @@
+<!-- survey.html · 저장: 2026-12-25 01:51 KST · [v134] 브라우저 저장 암호화 강화: 기기별 열쇠(IndexedDB, 꺼낼 수 없음)로 AES-256 암호화, 농가명도 암호화. 옛 자료는 확인 후 자동으로 옮김 -->
+<!-- survey.html · 저장: 2026-12-25 01:43 KST · [v133] 내보내기·공유 비밀번호 기본값(2026) 삭제: 8자 이상 직접 입력해야 내보내짐. 가져오기는 예전 파일(2026)도 그대로 열림 -->
 <!-- survey.html · 저장: 2026-12-24 14:41 KST · [v132] ② 원장에 '기본값 사용 ON/OFF' 버튼 추가(처음엔 ON, 월별 저장·다음 달 이월). OFF면 기본값은 보관하고 자동생성·행 추가·소이력제 반영에 쓰지 않음 -->
 <!-- survey.html · 저장: 2026-12-24 14:32 KST · [v131] 소 산지가격 자동채움(번식우·비육우·육우): 그 달 안에서 품목별로 값이 있는 마지막 발표일을 사용, 안내문에 실제 기준일 표시 -->
 <!-- survey.html · 저장: 2026-12-24 14:27 KST · [v130] 육계·산란계: (1)전월 월말이 남은 무리의 입추일·월초 자동 이월(12월→1월 포함) (2)② 자동생성을 무리별 입추일 순서로 배열 (3)육계 기본값 설정 추가(처음엔 비어 있음, 비면 조회한 산지가격 사용) (4)육계 사료 '사육일' 칸(급여량=1일섭취량×마리수×사육일) (5)단위 두→수 -->
@@ -358,7 +360,8 @@
     <div class="modal-b">
       <div class="msec">
         <div class="mst">🔐 비밀번호 (내보내기·가져오기 암호화)</div>
-        <div class="pwrow"><input id="mPw" type="text" value="2026" style="width:150px"></div>
+        <div class="pwrow"><input id="mPw" type="text" value="" placeholder="8자 이상 · 글자 포함" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:200px"></div>
+        <div class="sub" style="margin-top:5px"><b>내보내기·공유할 때 꼭 넣어야 합니다.</b> 비밀번호는 저장하지 않습니다. 잊으면 파일을 열 수 없습니다.<br>받는 사람에게는 파일과 <b>따로</b> 알려 주세요. 예전에 내보낸 파일은 그때 쓴 비밀번호로 엽니다(바꾸지 않았다면 2026).</div>
       </div>
       <div class="msec">
         <div class="mst">📤 내보내기 / 가져오기 / 공유</div>
@@ -438,6 +441,147 @@
   </div>
 </div>
 
+<script>
+/* ===== 두당 보안 저장소 DSec v1 (모든 페이지에 같은 코드) =====
+   - 자료: localStorage에 AES-256-GCM으로 암호화해 둔다. 이름(농가명 포함)도 암호화 자료 안에 넣고, 저장 이름은 해시만 쓴다.
+   - 열쇠: IndexedDB '__dudang_keyvault'에 '꺼낼 수 없는' CryptoKey로 둔다. 기기·브라우저마다 다르다. 코드·백업 파일에는 없다.
+   - 옛 방식(ENC1·평문) 자료는 새로 저장하고 다시 열어 같은지 확인한 뒤에만 지운다.
+   - 열쇠 저장을 못 하는 브라우저는 옛 방식(ENC1)을 그대로 쓴다(자료 손실 없음). */
+(function(){
+  "use strict";
+  if(window.DSec) return;
+  var P="dudang_x2_", CK="dudang!cache$2026#key", LS=null;
+  try{ LS=window.localStorage; }catch(e){}
+  var key=null, mac=null, scopes={}, cache=new Map(), phys=new Map(), stamp=new Map(), seen=new Map(), dirty=new Set(), ver=new Map(), pendOf=new Map(), locked=new Set(), keepOld=new Set();   // keepOld: 옛 방식 자료가 아직 남아 있는 이름
+  var running=null, scanning=Promise.resolve(), leaving=false, warned=false, resolveReady, ready=new Promise(function(r){ resolveReady=r; }), started=false;
+
+  function scopeOf(k){ k=String(k);
+    if(/^dudang_(breeding|beeffat|beef|dairy|pig|layer|broiler)_/.test(k)) return "sv";
+    if(/^dudang_gachuk_(?!autocoef_)/.test(k)) return "gc";
+    if(k==="dudangAI_sessions") return "ai";
+    if(k==="dudang_insem_recent_v1") return "rc";
+    if(k==="cattle_mgrs") return "ct";
+    if(k==="dudang_chukbi_recs"||k==="dudang_chukbi_set") return "cb";
+    if(k==="dudang_trace_req"||k==="dudang_trace_res"||k==="dudang_ai_handoff") return "tx";
+    return ""; }
+  function lsGet(k){ try{ return LS?LS.getItem(k):null; }catch(e){ return null; } }
+  function lsDel(k){ try{ LS.removeItem(k); }catch(e){} }
+  function lsKeys(){ var a=[]; try{ for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k!=null) a.push(k); } }catch(e){} return a; }
+  // 옛 방식(ENC1): 옮기기·비상 저장에만 쓴다
+  function xor(s){ var o=""; for(var i=0;i<s.length;i++) o+=String.fromCharCode(s.charCodeAt(i)^CK.charCodeAt(i%CK.length)); return o; }
+  function enc1(s){ return "ENC1:"+btoa(unescape(encodeURIComponent(xor(s)))); }
+  function dec1(s){ if(typeof s!=="string"||s.slice(0,5)!=="ENC1:") return s; return xor(decodeURIComponent(escape(atob(s.slice(5))))); }
+  function b64(u){ var s=""; for(var i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); }
+  function u8(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  var te=new TextEncoder(), td=new TextDecoder();
+
+  /* ---- 열쇠 ---- */
+  function idb(fn){ return new Promise(function(res,rej){ var q; try{ q=indexedDB.open("__dudang_keyvault",1); }catch(e){ return rej(e); }
+    var tm=setTimeout(function(){ rej(new Error("keyvault timeout")); },8000);
+    q.onupgradeneeded=function(){ q.result.createObjectStore("keys"); };
+    q.onerror=function(){ clearTimeout(tm); rej(q.error); };
+    q.onsuccess=function(){ clearTimeout(tm); var db=q.result, out; try{ var t=db.transaction("keys",fn.rw?"readwrite":"readonly"); fn(t.objectStore("keys"),function(v){ out=v; });
+      t.oncomplete=function(){ db.close(); res(out); }; t.onerror=t.onabort=function(){ db.close(); rej(t.error||new Error("keyvault abort")); }; }catch(e){ db.close(); rej(e); } }; }); }
+  function readKeys(){ return idb(function(st,out){ var q=st.get("v1"); q.onsuccess=function(){ out(q.result||null); }; }); }
+  function okKeys(k){ return !!(k&&k.a&&k.m&&k.a.type==="secret"&&k.m.type==="secret"&&!k.a.extractable&&!k.m.extractable); }
+  async function openVault(){
+    if(!LS||!window.indexedDB||!window.crypto||!crypto.subtle) throw new Error("unsupported");
+    var k=await readKeys();
+    if(!k){
+      var na=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+      var nm=await crypto.subtle.generateKey({name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+      var put=function(st){ var q=st.get("v1"); q.onsuccess=function(){ if(!q.result) st.put({a:na,m:nm},"v1"); }; }; put.rw=true;   // 다른 탭이 먼저 만들었으면 그 열쇠를 쓴다
+      await idb(put); k=await readKeys();
+    }
+    if(!okKeys(k)) throw new Error("bad key");
+    // 자가 검증: 저장소에서 다시 읽은 열쇠로 암호화·복호화가 되는지 확인
+    var iv=crypto.getRandomValues(new Uint8Array(12)), ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k.a,te.encode("두당")), k2=await readKeys();
+    if(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k2.a,ct))!=="두당") throw new Error("self test");
+    key=k2.a; mac=k2.m; }
+  async function macHex(s){ var h=new Uint8Array(await crypto.subtle.sign("HMAC",mac,te.encode(s))), o=""; for(var i=0;i<16;i++) o+=("0"+h[i].toString(16)).slice(-2); return o; }
+  async function sealStr(s,name){ var iv=crypto.getRandomValues(new Uint8Array(12)), ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv,additionalData:te.encode(name)},key,te.encode(s))), u=new Uint8Array(12+ct.length); u.set(iv); u.set(ct,12); return "X2:"+b64(u); }
+  async function openStr(raw,name){ if(String(raw).slice(0,3)!=="X2:") throw new Error("format"); var u=u8(raw.slice(3)); return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12),additionalData:te.encode(name)},key,u.subarray(12))); }
+
+  /* ---- 쓰기 ---- */
+  function bump(k){ ver.set(k,(ver.get(k)||0)+1); }
+  function writePend(k){ var n=pendOf.get(k)||(P+"pend_"+Math.random().toString(36).slice(2,12)); try{ LS.setItem(n,enc1(JSON.stringify({k:k,v:cache.get(k),t:Date.now()}))); pendOf.set(k,n); }catch(e){} }
+  function dropPend(k){ var n=pendOf.get(k); if(n){ lsDel(n); pendOf.delete(k); } }
+  async function persist(k){
+    for(;;){ var g=ver.get(k), v=cache.get(k); if(v===undefined){ dirty.delete(k); dropPend(k); return null; }
+      var n=phys.get(k)||(P+scopeOf(k)+"_"+await macHex(k)), t=Date.now(), raw=await sealStr(JSON.stringify([k,v,t]),n);
+      if(ver.get(k)!==g) continue;
+      LS.setItem(n,raw); seen.set(n,raw); phys.set(k,n); stamp.set(k,t); dirty.delete(k); dropPend(k);
+      if(keepOld.has(k)){ try{ var chk=JSON.parse(await openStr(lsGet(n),n)); if(chk[0]===k&&chk[2]===t){ lsDel(k); keepOld.delete(k); } }catch(e){} }   // 새 저장이 확인되면 남아 있던 옛 자료를 지운다
+      return n; } }
+  function pump(){ if(running) return running;
+    running=(async function(){ while(dirty.size){ var k=dirty.values().next().value; try{ await persist(k); }
+      catch(e){ dirty.delete(k); var v=cache.get(k); if(v!==undefined){ try{ LS.setItem(k,enc1(v)); keepOld.add(k); dropPend(k); }catch(_){ failed(); } } } } })().finally(function(){ running=null; if(dirty.size) pump(); });
+    return running; }
+  function failed(){ if(warned) return; warned=true; bar("⚠️ 저장 공간이 부족해 저장하지 못했습니다. 백업한 뒤 안 쓰는 농가를 지우세요."); }
+
+  /* ---- 읽기·옮기기 ---- */
+  async function scan(){
+    var names=lsKeys(), present={}, pend=[], i, n;
+    if(!key){ names.forEach(function(x){ var s=x.indexOf(P)===0?x.slice(P.length).split("_")[0]:""; if(s&&s!=="pend"&&scopes[s]) locked.add(x); }); }
+    for(i=0;i<names.length;i++){ n=names[i]; if(n.indexOf(P)!==0) continue;
+      var s=n.slice(P.length).split("_")[0]; if(s==="pend"){ pend.push(n); continue; } if(!scopes[s]||!key) continue;
+      present[n]=1; var raw=lsGet(n); if(raw==null||seen.get(n)===raw) continue;
+      var a; try{ a=JSON.parse(await openStr(raw,n)); }catch(e){ if(lsGet(n)===raw) locked.add(n); continue; }
+      if(lsGet(n)!==raw||dirty.has(a[0])) continue;
+      locked.delete(n); seen.set(n,raw); phys.set(a[0],n); cache.set(a[0],a[1]); stamp.set(a[0],a[2]||0); }
+    if(key) Array.from(phys.entries()).forEach(function(e){ if(!dirty.has(e[0])&&lsGet(e[1])==null){ cache.delete(e[0]); phys.delete(e[0]); seen.delete(e[1]); stamp.delete(e[0]); } });   // 다른 탭에서 지운 자료
+    // 비상 저장분(창을 닫는 순간 아직 암호화가 안 끝난 자료)
+    for(i=0;i<pend.length;i++){ var pr=lsGet(pend[i]), p; if(pr==null) continue; try{ p=JSON.parse(dec1(pr)); }catch(e){ continue; }
+      if(!p||!scopes[scopeOf(p.k)]||typeof p.v!=="string"||pendOf.get(p.k)===pend[i]) continue;
+      if(!key){ if(lsGet(p.k)==null){ try{ LS.setItem(p.k,enc1(p.v)); lsDel(pend[i]); }catch(e){} } continue; }
+      if(p.t>=(stamp.get(p.k)||0)&&!dirty.has(p.k)){ cache.set(p.k,p.v); bump(p.k); if(!(await verified(p.k,p.v))) continue; }
+      lsDel(pend[i]); }
+    // 옛 방식 자료 옮기기
+    if(key) for(i=0;i<names.length;i++){ n=names[i]; var sc=n.indexOf(P)===0?"":scopeOf(n); if(!sc||!scopes[sc]) continue;
+      var lr=lsGet(n), v; if(lr==null) continue; try{ v=dec1(lr); if(typeof v!=="string") continue; JSON.parse(v); }catch(e){ continue; }   // 읽을 수 없는 자료는 건드리지 않는다
+      if(cache.has(n)&&cache.get(n)!==v&&sc!=="tx") v=merge(cache.get(n),v);   // 둘 다 있으면 합친다. 같은 달·같은 항목은 옛 방식 쪽(나중에 쓴 것)을 쓴다
+      cache.set(n,v); bump(n);
+      if(await verified(n,v)){ if(lsGet(n)===lr) lsDel(n); } else keepOld.add(n); } }
+  function merge(a,b){ try{ var x=JSON.parse(a), y=JSON.parse(b);
+      if(Array.isArray(x)&&Array.isArray(y)){ var idOf=function(e){ return e&&typeof e==="object"?(e.farm_no!==undefined?[e.farm_no,e.survey_year,e.survey_month,e.sheet_type].join("|"):(e.id!==undefined?"id:"+e.id:JSON.stringify(e))):"v:"+e; }, has={};
+        y.forEach(function(e){ has[idOf(e)]=1; }); return JSON.stringify(y.concat(x.filter(function(e){ return !has[idOf(e)]; }))); }
+      if(x&&y&&typeof x==="object"&&typeof y==="object"&&!Array.isArray(x)&&!Array.isArray(y)) return JSON.stringify(Object.assign({},x,y)); }catch(e){} return b; }
+  async function verified(k,v){ try{ var n=await persist(k); if(!n) return false; var a=JSON.parse(await openStr(lsGet(n),n)); return a[0]===k&&(a[1]===v||a[1]===cache.get(k)); }catch(e){ return false; } }
+  function refresh(){ scanning=scanning.then(scan,scan).catch(function(){}); return scanning; }
+
+  /* ---- 안내줄 ---- */
+  function bar(msg){ function go(){ var d=document.createElement("div"); d.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:2147483000;background:#742a2a;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start";
+      var t=document.createElement("div"); t.style.flex="1"; t.textContent=msg; var b=document.createElement("button"); b.type="button"; b.textContent="닫기"; b.style.cssText="background:#fff;color:#742a2a;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer"; b.onclick=function(){ d.remove(); }; d.appendChild(t); d.appendChild(b); document.body.appendChild(d); }
+    if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); }
+  function lockedNotice(n){ if(!n) return; bar(key?("⚠️ 이 브라우저에서 열 수 없는 자료가 "+n+"건 있습니다. 열쇠가 지워졌거나 바뀐 경우입니다. 백업 파일이 있으면 가져오기로 복구하세요."):("⚠️ 보안 저장소를 열지 못해 저장된 자료 "+n+"건을 보여 주지 못합니다. 자료는 지워지지 않았습니다. 새로고침하거나 브라우저를 다시 여세요.")); }
+
+  /* ---- 공개 함수(localStorage와 같은 모양) ---- */
+  function managed(k){ var s=scopeOf(k); return !!(s&&scopes[s]); }
+  function keys(){ if(key) return Array.from(cache.keys()); return lsKeys().filter(function(k){ return k.indexOf(P)!==0&&managed(k); }); }
+  var D={
+    ready:ready, get on(){ return !!key; }, get lockedCount(){ return locked.size; },
+    init:function(list){ (list||[]).forEach(function(s){ scopes[s]=1; }); if(started) return refresh(); started=true;
+      openVault().catch(function(e){ key=null; mac=null; try{ console.warn("DSec: 옛 방식 저장을 씁니다 -",e&&e.message); }catch(_){} }).then(refresh).then(function(){
+        var c=0; locked.forEach(function(n){ if(/^dudang_x2_(sv|gc|ai|ct)_/.test(n)) c++; }); lockedNotice(c); resolveReady(); }); return ready; },
+    getItem:function(k){ if(!managed(k)){ var r0=lsGet(k); if(r0!=null&&scopeOf(k)){ try{ return dec1(r0); }catch(e){ return null; } } return r0; } if(key) return cache.has(k)?cache.get(k):null; var r=lsGet(k); if(r==null) return null; try{ return dec1(r); }catch(e){ return null; } },
+    setItem:function(k,v){ v=String(v); if(!managed(k)){ LS.setItem(k,v); return; } if(!key){ try{ LS.setItem(k,enc1(v)); }catch(e){ failed(); } return; }
+      if(cache.get(k)===v&&!dirty.has(k)&&phys.has(k)) return; cache.set(k,v); bump(k); dirty.add(k); if(leaving) writePend(k); pump(); },
+    removeItem:function(k){ if(!managed(k)){ lsDel(k); return; } lsDel(k); if(!key) return; cache.delete(k); bump(k); dirty.delete(k); dropPend(k); var n=phys.get(k); if(n){ lsDel(n); seen.delete(n); phys.delete(k); stamp.delete(k); } },
+    get length(){ return keys().length; }, key:function(i){ var a=keys(); return i<a.length?a[i]:null; }, keys:keys,
+    flush:async function(){ while(dirty.size||running) await pump(); }, refresh:refresh, notice:lockedNotice,
+    // IndexedDB 행 암호화용
+    mac:macHex,
+    seal:async function(o){ var iv=crypto.getRandomValues(new Uint8Array(12)); return {iv:iv,ct:await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,te.encode(JSON.stringify(o)))}; },
+    open:async function(x){ return JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.iv},key,x.ct))); }
+  };
+  window.DSec=D;
+  function emergency(){ if(key) dirty.forEach(writePend); }
+  window.addEventListener("pagehide",function(){ leaving=true; emergency(); });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") emergency(); });
+  window.addEventListener("pageshow",function(e){ leaving=false; if(e.persisted&&started) refresh(); });
+  window.addEventListener("storage",function(e){ if(started&&e.key&&(e.key.indexOf(P)===0||managed(e.key))) refresh(); });
+})();
+</script>
 <script>
 const SPECIES_LIST=[
  {id:"breeding",label:"번식우",emoji:"🐮",ready:true},{id:"beeffat",label:"비육우",emoji:"🐂",ready:true},
@@ -940,12 +1084,9 @@ function colorAll(){ document.querySelectorAll('#invTbl input,#feedTbl input,#co
 let farm="", year=2026, month=1, M=null;   // M = 현재 월 데이터
 
 function storeKey(f){ return "dudang_"+KIND+"_"+(f||"_default"); }
-// 캐시(localStorage) 경량 암호화 — 평문 노출 방지(내보내기는 아래 AES 강암호화)
-const CKEY="dudang!cache$2026#key";
-function encStr(s){ try{ let o=""; for(let i=0;i<s.length;i++) o+=String.fromCharCode(s.charCodeAt(i)^CKEY.charCodeAt(i%CKEY.length)); return "ENC1:"+btoa(unescape(encodeURIComponent(o))); }catch(e){ return s; } }
-function decStr(s){ if(typeof s!=="string"||s.slice(0,5)!=="ENC1:") return s; try{ const raw=decodeURIComponent(escape(atob(s.slice(5)))); let o=""; for(let i=0;i<raw.length;i++) o+=String.fromCharCode(raw.charCodeAt(i)^CKEY.charCodeAt(i%CKEY.length)); return o; }catch(e){ return "{}"; } }
-function loadFarm(f){ try{ const raw=localStorage.getItem(storeKey(f)); if(!raw) return {}; return JSON.parse(decStr(raw)); }catch(e){ return {}; } }
-function saveFarm(f,obj){ try{ localStorage.setItem(storeKey(f),encStr(JSON.stringify(obj))); }catch(e){} }
+// [v134] 저장은 DSec(기기 열쇠 AES-256)로 한다. 이름과 내용이 모두 암호화된다
+function loadFarm(f){ try{ const raw=DSec.getItem(storeKey(f)); if(!raw) return {}; return JSON.parse(raw); }catch(e){ return {}; } }
+function saveFarm(f,obj){ try{ DSec.setItem(storeKey(f),JSON.stringify(obj)); }catch(e){} }
 function mkMonth(){ const m={inv:{},herd:{},feedBasis:(CFG.feedDefault||"adult"),coef:Object.assign({},DEF_COEF),feedItems:defaultFeedItems(),ledgerRows:[],intake:{},intakeRough:[],perFeed:{conc:[],rough:[]},poultryFlocks:[],eggSales:[],milkSales:[],byproduct:[],costRows:[],pigDefaults:{}};
   CATS.forEach(c=>m.inv[c.id]={begin:0,birth:0,buy:0,in:0,out:0,sell:0,cull:0,dead:0,endChk:0});
   HERD.forEach(([k])=>m.herd[k]=0);
@@ -955,7 +1096,7 @@ function prevKey(y,mo){ return mo>1 ? (y+"-"+(mo-1)) : null; } // v1: 같은 해
 
 function refreshFarmList(){
   const names=[]; const PRE="dudang_"+KIND+"_";
-  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(PRE)){ const n=k.slice(PRE.length); if(n&&n!=="_default") names.push(n); } } }catch(e){}   // file://·프라이빗 등 localStorage 차단 대비
+  try{ for(let i=0;i<DSec.length;i++){ const k=DSec.key(i); if(k&&k.startsWith(PRE)){ const n=k.slice(PRE.length); if(n&&n!=="_default") names.push(n); } } }catch(e){}   // file://·프라이빗 등 localStorage 차단 대비
   names.sort();
   $("farmList").innerHTML=names.map(n=>`<option value="${n}">`).join("");
   const cur=$("farmSel")?$("farmSel").value:"";
@@ -2051,8 +2192,8 @@ $("traceLookup").addEventListener("click",()=>{
   if(!$("farm").value.trim()){ alert("농가명을 먼저 입력/선택하세요."); return; }
   autosave();
   const req={kind:KIND,farm:$("farm").value.trim(),ym:year+"-"+month,back:location.pathname+location.search,ts:Date.now()};
-  try{ localStorage.setItem("dudang_trace_req",JSON.stringify(req)); }catch(e){}
-  location.href="cattle.html?pick=survey";
+  try{ DSec.setItem("dudang_trace_req",JSON.stringify(req)); }catch(e){}
+  DSec.flush().then(()=>{ location.href="cattle.html?pick=survey"; });
 });
 // 💰 가격조회 팝업(산지가격) — 조사표 화면을 벗어나지 않고 iframe으로 조회, 닫기=이전 화면 복귀
 (function(){
@@ -2106,11 +2247,11 @@ function applyTraceResult(res){
 }
 function consumeTraceResult(){
   let res=null,req=null;
-  try{ const r=localStorage.getItem("dudang_trace_res"); if(r)res=JSON.parse(r); }catch(e){}
-  try{ const q=localStorage.getItem("dudang_trace_req"); if(q)req=JSON.parse(q); }catch(e){}
+  try{ const r=DSec.getItem("dudang_trace_res"); if(r)res=JSON.parse(r); }catch(e){}
+  try{ const q=DSec.getItem("dudang_trace_req"); if(q)req=JSON.parse(q); }catch(e){}
   if(!req) return;   // 소이력제 왕복이 아니면 종료
   const fresh = req.ts && (Date.now()-req.ts < 10*60*1000);   // 10분 내만 복원
-  try{ localStorage.removeItem("dudang_trace_res"); localStorage.removeItem("dudang_trace_req"); }catch(e){}
+  try{ DSec.removeItem("dudang_trace_res"); DSec.removeItem("dudang_trace_req"); }catch(e){}
   if(!fresh) return;
   // 요청 당시 축종/농가/월 복원 — 취소·전송 모두 이전 화면 유지
   if(req.kind&&SPCFG[req.kind]) setSpecies(req.kind);
@@ -2142,13 +2283,13 @@ $("btnSave").addEventListener("click",()=>{ if(!$("farm").value.trim()){ alert("
   if($("quickCost")) $("quickCost").addEventListener("click",function(){ closeQ(); scrollToCard("costCard"); });
   if($("quickBackup")) $("quickBackup").addEventListener("click",function(){ closeQ(); $("btnManage").click(); });
 })();
-$("btnDelFarm").addEventListener("click",()=>{ const f=$("farm").value.trim(); if(!f){ alert("삭제할 농가를 입력/선택하세요."); return; } if(!confirm(`'${f}' 농가의 모든 월 데이터를 삭제할까요? (되돌릴 수 없습니다)`))return; try{ localStorage.removeItem(storeKey(f)); }catch(e){} $("farm").value=""; if($("farmSel")) $("farmSel").value=""; refreshFarmList(); loadMonth(); alert("삭제되었습니다."); });
+$("btnDelFarm").addEventListener("click",()=>{ const f=$("farm").value.trim(); if(!f){ alert("삭제할 농가를 입력/선택하세요."); return; } if(!confirm(`'${f}' 농가의 모든 월 데이터를 삭제할까요? (되돌릴 수 없습니다)`))return; try{ DSec.removeItem(storeKey(f)); }catch(e){} $("farm").value=""; if($("farmSel")) $("farmSel").value=""; refreshFarmList(); loadMonth(); alert("삭제되었습니다."); });
 $("btnRename").addEventListener("click",()=>{
   const cur=$("farm").value.trim(); if(!cur){ alert("변경할 농가명을 입력/선택하세요."); return; }
   const nn=(prompt(`'${cur}' 농가명을 무엇으로 변경할까요?`, cur)||"").trim();
   if(!nn || nn===cur) return;
   let moved=0, conflict=false;   // 전 축종에서 같은 이름 데이터 이동
-  SPECIES_LIST.forEach(sp=>{ const ok=kindStoreKey(sp.id,cur), nk=kindStoreKey(sp.id,nn); const raw=localStorage.getItem(ok); if(raw==null)return; if(localStorage.getItem(nk)!=null){ conflict=true; return; } try{ localStorage.setItem(nk,raw); localStorage.removeItem(ok); moved++; }catch(e){} });
+  SPECIES_LIST.forEach(sp=>{ const ok=kindStoreKey(sp.id,cur), nk=kindStoreKey(sp.id,nn); const raw=DSec.getItem(ok); if(raw==null)return; if(DSec.getItem(nk)!=null){ conflict=true; return; } try{ DSec.setItem(nk,raw); DSec.removeItem(ok); moved++; }catch(e){} });
   if(moved===0){ alert(conflict?`'${nn}' 농가가 이미 있어 변경할 수 없습니다. 다른 이름을 쓰세요.`:`'${cur}' 저장 자료가 없습니다.`); return; }
   $("farm").value=nn; if($("farmSel")) $("farmSel").value=""; refreshFarmList(); loadMonth();
   toast(`농가명 변경 완료: '${cur}' → '${nn}'`);
@@ -2158,7 +2299,7 @@ $("btnClear").addEventListener("click",()=>{ if(!confirm("이 달 입력을 초�
 
 // ===== 저장·공유·백업 =====
 
-function farmNames(){ const SPREFIX="dudang_"+KIND+"_"; const a=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(SPREFIX)){ const n=k.slice(SPREFIX.length); if(n&&n!=="_default") a.push(n); } } a.sort(); return a; }
+function farmNames(){ const SPREFIX="dudang_"+KIND+"_"; const a=[]; for(let i=0;i<DSec.length;i++){ const k=DSec.key(i); if(k&&k.startsWith(SPREFIX)){ const n=k.slice(SPREFIX.length); if(n&&n!=="_default") a.push(n); } } a.sort(); return a; }
 async function deriveKey(pw,salt){ const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]); return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]); }
 function b64(buf){ let s=""; const b=new Uint8Array(buf); for(let i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
 function unb64(s){ return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
@@ -2170,10 +2311,10 @@ function renderMList(){
   if(!names.length){ box.innerHTML="<div class='sub'>저장된 농가가 없습니다.</div>"; return; }
   box.innerHTML=names.map(n=>{ const mo=Object.keys(loadFarm(n)).length; return `<div class='mrow'><span class='nm'>${n}</span><span class='mo'>${mo}개월</span><button class='op' data-open='${n}'>열기</button><button class='rm' data-rm='${n}'>삭제</button></div>`; }).join("");
   box.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ $("farm").value=b.dataset.open; closeModal(); loadMonth(); });
-  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ const n=b.dataset.rm; if(!confirm(`'${n}' 농가를 삭제할까요?`))return; try{localStorage.removeItem(storeKey(n));}catch(e){} if($("farm").value===n)$("farm").value=""; refreshFarmList(); renderMList(); });
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ const n=b.dataset.rm; if(!confirm(`'${n}' 농가를 삭제할까요?`))return; try{DSec.removeItem(storeKey(n));}catch(e){} if($("farm").value===n)$("farm").value=""; refreshFarmList(); renderMList(); });
 }
-function openModal(){ if(!$("mPw").value)$("mPw").value="2026"; renderMList(); renderExportList(); mMsg(""); $("modal").hidden=false; }
-function closeModal(){ $("modal").hidden=true; }
+function openModal(){ $("mPw").value=""; renderMList(); renderExportList(); mMsg(""); $("modal").hidden=false; }
+function closeModal(){ $("mPw").value=""; $("modal").hidden=true; }
 $("btnManage").addEventListener("click",openModal);
 // ===== 농가 메모(월별 저장·전월 열람) =====
 function renderMemoList(f){
@@ -2244,10 +2385,10 @@ $("mClose").addEventListener("click",closeModal);
 $("modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
 const KINDS=[["breeding","번식우"],["beeffat","비육우"],["beef","육우"],["dairy","젖소"],["pig","비육돈"],["layer","산란계"],["broiler","육계"]];
 function kindStoreKey(k,f){ return "dudang_"+k+"_"+(f||"_default"); }
-function loadKindFarm(k,f){ try{ const raw=localStorage.getItem(kindStoreKey(k,f)); if(!raw)return {}; return JSON.parse(decStr(raw)); }catch(e){ return {}; } }
-function saveKindFarm(k,f,obj){ try{ localStorage.setItem(kindStoreKey(k,f), encStr(JSON.stringify(obj))); }catch(e){} }
+function loadKindFarm(k,f){ try{ const raw=DSec.getItem(kindStoreKey(k,f)); if(!raw)return {}; return JSON.parse(raw); }catch(e){ return {}; } }
+function saveKindFarm(k,f,obj){ try{ DSec.setItem(kindStoreKey(k,f), JSON.stringify(obj)); }catch(e){} }
 function kindLabel(k){ const x=KINDS.find(a=>a[0]===k); return x?x[1]:k; }
-function allKindFarms(){ const out=[]; KINDS.forEach(([k,lbl])=>{ const pre="dudang_"+k+"_"; for(let i=0;i<localStorage.length;i++){ const key=localStorage.key(i); if(key&&key.startsWith(pre)){ const f=key.slice(pre.length); if(f&&f!=="_default") out.push({k,label:lbl,farm:f,months:Object.keys(loadKindFarm(k,f)).length}); } } }); return out; }
+function allKindFarms(){ const out=[]; KINDS.forEach(([k,lbl])=>{ const pre="dudang_"+k+"_"; for(let i=0;i<DSec.length;i++){ const key=DSec.key(i); if(key&&key.startsWith(pre)){ const f=key.slice(pre.length); if(f&&f!=="_default") out.push({k,label:lbl,farm:f,months:Object.keys(loadKindFarm(k,f)).length}); } } }); return out; }
 function renderExportList(){ const box=$("mExportList"); if(!box)return; const all=allKindFarms(); if(!all.length){ box.innerHTML="<div class='sub'>저장된 농가가 없습니다.</div>"; return; } box.innerHTML=all.map(it=>`<label class='mrow' style='cursor:pointer'><input type='checkbox' class='xchk' data-k='${it.k}' data-f='${it.farm}' checked style='width:auto'> <span class='nm'>${it.label} · ${it.farm}</span><span class='mo'>${it.months}개월</span></label>`).join(""); }
 function normalizeImport(p){ const out=[]; if(p&&p.kinds){ Object.keys(p.kinds).forEach(k=>Object.keys(p.kinds[k]||{}).forEach(f=>out.push({k,farm:f,data:p.kinds[k][f]||{}}))); } else if(p&&p.farms){ Object.keys(p.farms).forEach(f=>out.push({k:(p.kind||KIND),farm:f,data:p.farms[f]||{}})); } else if(p&&p.farm){ out.push({k:(p.kind||KIND),farm:p.farm,data:p.data||{}}); } return out; }
 function collectFarms(){ const o={}; farmNames().forEach(n=>o[n]=loadFarm(n)); return o; }
@@ -2257,11 +2398,14 @@ function triggerDownload(name, text){
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ try{ a.remove(); URL.revokeObjectURL(url); }catch(e){} },4000);
 }
-async function mExport(){ const pw=$("mPw").value||"2026"; const sel=[...document.querySelectorAll(".xchk:checked")].map(c=>({k:c.dataset.k,f:c.dataset.f})); if(!sel.length){ mMsg("내보낼 농가를 선택하세요.",false); return; } const kinds={}; sel.forEach(({k,f})=>{ if(!kinds[k])kinds[k]={}; kinds[k][f]=loadKindFarm(k,f); }); try{ const pkg=await encPack({app:"dudang",ver:2,kinds,exportedAt:new Date().toISOString()},pw); triggerDownload(`두당_축비조사표_${new Date().toISOString().slice(0,10)}.dudang.json`, JSON.stringify(pkg)); mMsg(`${sel.length}개 농가를 내보냈습니다(암호화). 다운로드 폴더를 확인하세요.`); }catch(e){ mMsg("내보내기 실패: "+e,false); } }
+// [v133] 내보내기 비밀번호 검사: 기본값 없음. 문제가 있으면 안내문, 없으면 ""
+function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<8) return "비밀번호는 8자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
+function needPw(){ const pw=$("mPw").value.trim(), bad=pwProblem(pw); if(bad){ mMsg(bad,false); $("mPw").focus(); return ""; } return pw; }
+async function mExport(){ const pw=needPw(); if(!pw) return; const sel=[...document.querySelectorAll(".xchk:checked")].map(c=>({k:c.dataset.k,f:c.dataset.f})); if(!sel.length){ mMsg("내보낼 농가를 선택하세요.",false); return; } const kinds={}; sel.forEach(({k,f})=>{ if(!kinds[k])kinds[k]={}; kinds[k][f]=loadKindFarm(k,f); }); try{ const pkg=await encPack({app:"dudang",ver:2,kinds,exportedAt:new Date().toISOString()},pw); triggerDownload(`두당_축비조사표_${new Date().toISOString().slice(0,10)}.dudang.json`, JSON.stringify(pkg)); mMsg(`${sel.length}개 농가를 내보냈습니다(암호화). 다운로드 폴더를 확인하세요.`); }catch(e){ mMsg("내보내기 실패: "+e,false); } }
 let pendingImport=null;
-async function mImportFile(file){ const pw=$("mPw").value||"2026"; try{ const pkg=JSON.parse(await file.text()); const payload=await decPack(pkg,pw); pendingImport=normalizeImport(payload); if(!pendingImport.length){ mMsg("가져올 농가가 없습니다.",false); $("mImportBox").hidden=true; return; } $("mImportList").innerHTML=pendingImport.map((it,i)=>`<label class='mrow' style='cursor:pointer'><input type='checkbox' class='impchk' value='${i}' checked style='width:auto'> <span class='nm'>${kindLabel(it.k)} · ${it.farm}</span><span class='mo'>${Object.keys(it.data||{}).length}개월</span></label>`).join(""); $("mImportBox").hidden=false; mMsg(`${pendingImport.length}개 농가 확인 — 선택 후 '가져오기 실행'을 누르세요.`); }catch(e){ mMsg("가져오기 실패 — 비밀번호/파일을 확인하세요.",false); $("mImportBox").hidden=true; pendingImport=null; } }
+async function mImportFile(file){ let pw=$("mPw").value.trim(); if(!pw){ pw=(prompt("이 파일의 비밀번호를 입력하세요.\n(예전 파일에서 비밀번호를 바꾸지 않았다면 2026입니다)")||"").trim(); if(!pw){ mMsg("비밀번호를 넣지 않아 가져오기를 취소했습니다.",false); return; } } try{ const pkg=JSON.parse(await file.text()); const payload=await decPack(pkg,pw); pendingImport=normalizeImport(payload); if(!pendingImport.length){ mMsg("가져올 농가가 없습니다.",false); $("mImportBox").hidden=true; return; } $("mImportList").innerHTML=pendingImport.map((it,i)=>`<label class='mrow' style='cursor:pointer'><input type='checkbox' class='impchk' value='${i}' checked style='width:auto'> <span class='nm'>${kindLabel(it.k)} · ${it.farm}</span><span class='mo'>${Object.keys(it.data||{}).length}개월</span></label>`).join(""); $("mImportBox").hidden=false; mMsg(`${pendingImport.length}개 농가 확인 — 선택 후 '가져오기 실행'을 누르세요.`); }catch(e){ mMsg("가져오기 실패 — 비밀번호/파일을 확인하세요.",false); $("mImportBox").hidden=true; pendingImport=null; } }
 function mImportApply(){ if(!pendingImport||!pendingImport.length) return; const mode=(document.querySelector("input[name=impmode]:checked")||{}).value||"merge"; const idxs=[...document.querySelectorAll(".impchk:checked")].map(c=>+c.value); if(!idxs.length){ mMsg("가져올 농가를 선택하세요.",false); return; } let curLoaded=null; idxs.forEach(i=>{ const it=pendingImport[i]; if(!it)return; if(mode==="replace"){ saveKindFarm(it.k,it.farm,it.data); } else { const st=loadKindFarm(it.k,it.farm); Object.assign(st,it.data); saveKindFarm(it.k,it.farm,st); } if(it.k===KIND) curLoaded=it.farm; }); refreshFarmList(); renderMList(); renderExportList(); if(curLoaded){ $("farm").value=curLoaded; loadMonth(); } mMsg(`가져오기 완료: ${idxs.length}개 농가 (${mode==="replace"?"교체":"추가"}).`); toast(`${idxs.length}농가 불러오기 완료했습니다 (${mode==="replace"?"교체":"추가"})`); $("mImportBox").hidden=true; pendingImport=null; }
-async function mShare(){ const pw=$("mPw").value||"2026"; const sel=[...document.querySelectorAll(".xchk:checked")].map(c=>({k:c.dataset.k,f:c.dataset.f})); if(!sel.length){ mMsg("공유할 농가를 선택하세요.",false); return; } const kinds={}; sel.forEach(({k,f})=>{ if(!kinds[k])kinds[k]={}; kinds[k][f]=loadKindFarm(k,f); }); let pkg; try{ pkg=await encPack({app:"dudang",ver:2,kinds},pw); }catch(e){ mMsg("암호화 실패: "+e,false); return; } const txt=JSON.stringify(pkg); const fname="두당_축비조사표.dudang.json"; const file=new File([txt],fname,{type:"application/json"}); if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:"두당 축비 조사표",text:"축비 조사표(암호화)"}); mMsg("공유했습니다."); return; }catch(e){ if(e&&e.name==="AbortError"){ mMsg("공유를 취소했습니다."); return; } } } triggerDownload(fname, txt); mMsg("이 브라우저는 앱 바로 공유가 안 됩니다. 암호화 파일을 저장했으니 카카오톡·메일에 직접 첨부해 보내세요."); }
+async function mShare(){ const pw=needPw(); if(!pw) return; const sel=[...document.querySelectorAll(".xchk:checked")].map(c=>({k:c.dataset.k,f:c.dataset.f})); if(!sel.length){ mMsg("공유할 농가를 선택하세요.",false); return; } const kinds={}; sel.forEach(({k,f})=>{ if(!kinds[k])kinds[k]={}; kinds[k][f]=loadKindFarm(k,f); }); let pkg; try{ pkg=await encPack({app:"dudang",ver:2,kinds},pw); }catch(e){ mMsg("암호화 실패: "+e,false); return; } const txt=JSON.stringify(pkg); const fname="두당_축비조사표.dudang.json"; const file=new File([txt],fname,{type:"application/json"}); if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:"두당 축비 조사표",text:"축비 조사표(암호화)"}); mMsg("공유했습니다. 비밀번호는 파일과 따로 알려 주세요."); return; }catch(e){ if(e&&e.name==="AbortError"){ mMsg("공유를 취소했습니다."); return; } } } triggerDownload(fname, txt); mMsg("이 브라우저는 앱 바로 공유가 안 됩니다. 암호화 파일을 저장했으니 카카오톡·메일에 직접 첨부해 보내세요."); }
 $("mExport").addEventListener("click",mExport);
 $("mImport").addEventListener("click",()=>$("mFile").click());
 $("mFile").addEventListener("change",e=>{ if(e.target.files&&e.target.files[0]) mImportFile(e.target.files[0]); e.target.value=""; });
@@ -2275,7 +2419,7 @@ function renderChips(){
 }
 function setSpecies(id){
   const sp=SPECIES_LIST.find(s=>s.id===id)||SPECIES_LIST[0];
-  SPID=sp.id; try{localStorage.setItem("dudang_survey_last",SPID);}catch(e){}
+  SPID=sp.id; try{DSec.setItem("dudang_survey_last",SPID);}catch(e){}
   renderChips();
   if(!sp.ready || !SPCFG[id]){ $("formMain").hidden=true; $("soonBox").hidden=false; $("soonBox").innerHTML=`<div class='big'>🚧</div><b>${sp.label} 조사표</b>는 준비 중입니다.<br>부호(구입·판매 코드)와 사육구분을 알려주시면 <b>같은 틀로 바로</b> 만들어 드립니다.`; updateHeaderInfo(); return; }
   $("soonBox").hidden=true; $("formMain").hidden=false;
@@ -2326,12 +2470,12 @@ function confirmLeave(where){
   else { if(history.length>1) history.back(); else location.href="index.html"; }
   return false;
 }
-(function init(){
+DSec.init(["sv","tx"]).then(function init(){   // [v134] 저장된 자료를 푼 뒤 화면을 시작한다
   $("month").innerHTML=Array.from({length:12},(_,i)=>`<option value='${i+1}'>${i+1}월</option>`).join("");
   const now=new Date(); let _pm=now.getMonth(), _py=now.getFullYear(); if(_pm===0){ _pm=12; _py-=1; } $("year").value=_py; $("month").value=_pm; /* 기본=전월(한 달 후 정리) */
-  applySec(); let _st; try{_st=localStorage.getItem("dudang_survey_last");}catch(e){} if(!_st||!SPECIES_LIST.some(s=>s.id===_st))_st="breeding"; setSpecies(_st);
+  applySec(); let _st; try{_st=DSec.getItem("dudang_survey_last");}catch(e){} if(!_st||!SPECIES_LIST.some(s=>s.id===_st))_st="breeding"; setSpecies(_st);
   consumeTraceResult();   // 소이력제 조회에서 돌아온 경우 결과 반영
-})();
+});
 </script>
 <!-- [B-1] 두당 AI 챗봇 → ② 대·소동물 구입·판매 핸드오프(미리보기·확인 후 입력). 기존 구조 불변, 끝에 자립형 훅만 추가 -->
 <script>
@@ -2339,13 +2483,13 @@ function confirmLeave(where){
 function __dudangOpenHandoff(){
   try{
     var KEY="dudang_ai_handoff";
-    var raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+    var raw=null; try{ raw=DSec.getItem(KEY); }catch(e){ return; }
     if(!raw) return;
-    var pkg=null; try{ pkg=JSON.parse(raw); }catch(e){ try{localStorage.removeItem(KEY);}catch(_){} return; }
+    var pkg=null; try{ pkg=JSON.parse(raw); }catch(e){ try{DSec.removeItem(KEY);}catch(_){} return; }
     var h=pkg&&pkg.h;
     // 10분 지난 전달은 폐기(오래된 재방문 방지)
-    if(!h || !pkg.t || (Date.now()-pkg.t)>600000){ try{localStorage.removeItem(KEY);}catch(e){} return; }
-    if(h.form_id!=="livestock_purchase_sale" && h.form_id!=="livestock_status" && h.form_id!=="product_sales_income"){ try{localStorage.removeItem(KEY);}catch(e){} return; }
+    if(!h || !pkg.t || (Date.now()-pkg.t)>600000){ try{DSec.removeItem(KEY);}catch(e){} return; }
+    if(h.form_id!=="livestock_purchase_sale" && h.form_id!=="livestock_status" && h.form_id!=="product_sales_income"){ try{DSec.removeItem(KEY);}catch(e){} return; }
     // 이미 열려 있으면 중복 생성 방지
     var old=document.getElementById("_aiHandoffOverlay"); if(old&&old.parentNode) old.parentNode.removeChild(old);
     if(h.form_id==="livestock_status"){ __aiHandoffInv(h); return; }        // ① 사육현황 전용 모달
@@ -2370,7 +2514,7 @@ function __dudangOpenHandoff(){
     var num=function(v){ v=String(v==null?"":v).replace(/,/g,""); var m=v.match(/-?\d+(?:\.\d+)?/); return m?parseFloat(m[0]):0; };
 
     // [#1] 대상 축종의 저장된 농가 목록·월 목록
-    function farmsForSp(sp){ var pre="dudang_"+sp+"_"; var out=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf(pre)===0){ var n=k.slice(pre.length); if(n&&n!=="_default") out.push(n); } } }catch(e){} out.sort(); return out; }
+    function farmsForSp(sp){ var pre="dudang_"+sp+"_"; var out=[]; try{ for(var i=0;i<DSec.length;i++){ var k=DSec.key(i); if(k&&k.indexOf(pre)===0){ var n=k.slice(pre.length); if(n&&n!=="_default") out.push(n); } } }catch(e){} out.sort(); return out; }
     function monthsForSp(sp,farm){ try{ return Object.keys(loadKindFarm(sp,farm)||{}).sort(); }catch(e){ return []; } }
     var savedFarms=farmsForSp(targetSp);
     var farmNow=($("farm")&&$("farm").value.trim())||"", yNow=($("year")&&$("year").value)||"", mNow=($("month")&&$("month").value)||"";
@@ -2416,7 +2560,7 @@ function __dudangOpenHandoff(){
       "<button id='_aiCancel' style='padding:8px 14px;border:1px solid #cbd5e0;background:#fff;border-radius:8px;font-size:14px;cursor:pointer'>취소</button>"+
       "<button id='_aiOk' style='padding:8px 16px;border:1px solid #2b6cb0;background:#2b6cb0;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer'>입력 확정</button>"+
       "</div></div>";
-    function close(){ try{localStorage.removeItem(KEY);}catch(e){} if(ov.parentNode) ov.parentNode.removeChild(ov); }
+    function close(){ try{DSec.removeItem(KEY);}catch(e){} if(ov.parentNode) ov.parentNode.removeChild(ov); }
     document.body.appendChild(ov);
     ov.addEventListener("click",function(e){ if(e.target===ov) close(); });
     // [#1] 저장농가↔신규 토글 + 저장농가 선택 시 최근 저장 월로 자동 설정
@@ -2484,7 +2628,7 @@ function __aiHandoffInv(h){
     var num=function(v){ v=String(v==null?"":v).replace(/,/g,""); var m=v.match(/-?\d+(?:\.\d+)?/); return m?parseFloat(m[0]):0; };
     // 축종 후보(가금 제외)
     var spList=(typeof SPECIES_LIST!=="undefined"?SPECIES_LIST:[]).filter(function(s){ return s.ready && SPCFG[s.id] && !POULTRY[s.id]; });
-    if(!spList.length){ try{localStorage.removeItem(KEY);}catch(e){} return; }
+    if(!spList.length){ try{DSec.removeItem(KEY);}catch(e){} return; }
     // 품명 힌트로 축종·사육구분 추정(한 축종에서만 매칭되면 프리셀렉트)
     var nm=String(h.name||""); var hit=null, multi=false;
     spList.forEach(function(s){ (SPCFG[s.id].cats||[]).forEach(function(c){ if(c.label && nm.indexOf(c.label)>=0){ if(hit&&(hit.species!==s.id||hit.cat!==c.id)) multi=true; if(!hit) hit={species:s.id,cat:c.id}; } }); });
@@ -2493,7 +2637,7 @@ function __aiHandoffInv(h){
     var defField=(["birth","buy","sell","cull","dead"].indexOf(h.change)>=0)?h.change:"dead";
     var defQty=(h.qty!=null?h.qty:"");
 
-    function farmsForSp(sp){ var pre="dudang_"+sp+"_"; var out=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf(pre)===0){ var n=k.slice(pre.length); if(n&&n!=="_default") out.push(n); } } }catch(e){} out.sort(); return out; }
+    function farmsForSp(sp){ var pre="dudang_"+sp+"_"; var out=[]; try{ for(var i=0;i<DSec.length;i++){ var k=DSec.key(i); if(k&&k.indexOf(pre)===0){ var n=k.slice(pre.length); if(n&&n!=="_default") out.push(n); } } }catch(e){} out.sort(); return out; }
     function monthsForSp(sp,farm){ try{ return Object.keys(loadKindFarm(sp,farm)||{}).sort(); }catch(e){ return []; } }
     var FIELD_OPTS=[["birth","분만 (증가)"],["buy","구입 (증가)"],["sell","판매 (감소)"],["cull","도태 (감소)"],["dead","폐사 (감소)"]];
     var inpCss="width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #cbd5e0;border-radius:7px;font-size:15px";
@@ -2536,7 +2680,7 @@ function __aiHandoffInv(h){
       "<button id='_aiCancel' style='padding:8px 14px;border:1px solid #cbd5e0;background:#fff;border-radius:8px;font-size:14px;cursor:pointer'>취소</button>"+
       "<button id='_aiOk' style='padding:8px 16px;border:1px solid #2b6cb0;background:#2b6cb0;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer'>입력 확정</button>"+
       "</div></div>";
-    function close(){ try{localStorage.removeItem(KEY);}catch(e){} if(ov.parentNode) ov.parentNode.removeChild(ov); }
+    function close(){ try{DSec.removeItem(KEY);}catch(e){} if(ov.parentNode) ov.parentNode.removeChild(ov); }
     document.body.appendChild(ov);
     ov.addEventListener("click",function(e){ if(e.target===ov) close(); });
     var spEl=document.getElementById("_aiSp"), catEl=document.getElementById("_aiCat"), selEl=document.getElementById("_aiFarmSel"), newEl=document.getElementById("_aiFarmNew");
@@ -2574,7 +2718,7 @@ function __aiHandoffSales(h){
   try{
     var KEY="dudang_ai_handoff";
     var num=function(v){ v=String(v==null?"":v).replace(/,/g,""); var m=v.match(/-?\d+(?:\.\d+)?/); return m?parseFloat(m[0]):0; };
-    function farmsForSp(sp){ var pre="dudang_"+sp+"_"; var out=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf(pre)===0){ var n=k.slice(pre.length); if(n&&n!=="_default") out.push(n); } } }catch(e){} out.sort(); return out; }
+    function farmsForSp(sp){ var pre="dudang_"+sp+"_"; var out=[]; try{ for(var i=0;i<DSec.length;i++){ var k=DSec.key(i); if(k&&k.indexOf(pre)===0){ var n=k.slice(pre.length); if(n&&n!=="_default") out.push(n); } } }catch(e){} out.sort(); return out; }
     function monthsForSp(sp,farm){ try{ return Object.keys(loadKindFarm(sp,farm)||{}).sort(); }catch(e){ return []; } }
     var kind=(h.kind==="milk")?"milk":"egg";
     var inpCss="width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #cbd5e0;border-radius:7px;font-size:15px";
@@ -2627,7 +2771,7 @@ function __aiHandoffSales(h){
       "<button id='_aiCancel' style='padding:8px 14px;border:1px solid #cbd5e0;background:#fff;border-radius:8px;font-size:14px;cursor:pointer'>취소</button>"+
       "<button id='_aiOk' style='padding:8px 16px;border:1px solid #2b6cb0;background:#2b6cb0;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer'>입력 확정</button>"+
       "</div></div>";
-    function close(){ try{localStorage.removeItem(KEY);}catch(e){} if(ov.parentNode) ov.parentNode.removeChild(ov); }
+    function close(){ try{DSec.removeItem(KEY);}catch(e){} if(ov.parentNode) ov.parentNode.removeChild(ov); }
     document.body.appendChild(ov);
     ov.addEventListener("click",function(e){ if(e.target===ov) close(); });
     var kindEl=document.getElementById("_aiKind"), selEl=document.getElementById("_aiFarmSel"), newEl=document.getElementById("_aiFarmNew");
@@ -2680,8 +2824,8 @@ function __aiHandoffSales(h){
     };
   }catch(e){ /* 훅 실패해도 기존 화면 영향 없음 */ }
 }
-window.__aiHandoffOpen=__dudangOpenHandoff;   // 플로팅 위젯(ai_widget.js)에서 호출
-__dudangOpenHandoff();                          // 페이지 로드 시 대기 핸드오프 있으면 자동
+window.__aiHandoffOpen=function(){ DSec.refresh().then(__dudangOpenHandoff); };   // 플로팅 위젯(ai_widget.js)에서 호출
+DSec.ready.then(__dudangOpenHandoff);                          // 페이지 로드 시 대기 핸드오프 있으면 자동
 </script>
 <script src="js/ai_widget.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){});});}</script>
