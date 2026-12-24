@@ -1,3 +1,5 @@
+<!-- survey.html · 저장: 2026-12-24 14:32 KST · [v131] 소 산지가격 자동채움(번식우·비육우·육우): 그 달 안에서 품목별로 값이 있는 마지막 발표일을 사용, 안내문에 실제 기준일 표시 -->
+<!-- survey.html · 저장: 2026-12-24 14:27 KST · [v130] 육계·산란계: (1)전월 월말이 남은 무리의 입추일·월초 자동 이월(12월→1월 포함) (2)② 자동생성을 무리별 입추일 순서로 배열 (3)육계 기본값 설정 추가(처음엔 비어 있음, 비면 조회한 산지가격 사용) (4)육계 사료 '사육일' 칸(급여량=1일섭취량×마리수×사육일) (5)단위 두→수 -->
 <!-- survey.html · 저장: 2026-12-18 03:43 KST · [v123] 손가락 핀치 확대 허용(viewport maximum-scale=5·user-scalable=yes) — 이전 확대잠금 해제. ※iPhone은 글씨 작은 입력칸 포커스 시 자동확대 다시 생길 수 있음(iOS 특성) -->
 <!-- survey.html · 저장: 2026-11-23 16:10 KST · [v115d] -->
 <!-- [v115d · 2026-11-23] 6건: (1)입력 포커스 시 화면확대 방지(viewport maximum-scale·user-scalable=no) (2)젖소 유대 구분·세균수·체세포를 드롭다운화(선택하세요/구분=정상·기타, 세균수=2.02~6.1B등급, 체세포=1.1~5.5등급) (3)(4)사료비 농후/조사료 추가사료마다 블록 테두리 진하게(사료선택~소계)+조사료 작물구분 드롭다운 굵게 (5)사료비 전월이관=마리수는 이달 기준 재계산(전월 마리수 이월안함), 1일섭취량·단가 이월→급여량·금액 재계산 (6)⑥생산비 수량·평가액 숫자키패드 확인+합계99(수량·단가·평가액)를 표 아래 요약바로 이동 -->
@@ -294,17 +296,17 @@
 
   <!-- ⑤ 사료비 투입내역 -->
   <div class="card">
-    <div class="lb"><span class="num" id="numFeed">5</span>사료비 투입내역 (먹는량 × 마리수 × 월일수)
+    <div class="lb"><span class="num" id="numFeed">5</span>사료비 투입내역 <span id="feedFormula">(먹는량 × 마리수 × 월일수)</span>
       <button class="btn del" id="feedClear" style="margin-left:8px;padding:4px 10px;font-size:12px;vertical-align:middle">🧹 초기화</button>
       <button class="btn manage" id="feedCarry" style="margin-left:4px;padding:4px 10px;font-size:12px;vertical-align:middle">📥 전월이관</button>
     </div>
     <div class="radio-row" style="margin-bottom:10px">
       <label><input type="radio" name="basis" value="perhead" checked> 사료별 섭취량</label>
       <label><input type="radio" name="basis" value="cat"> 사육구분별</label>
-      <label><input type="radio" name="basis" value="adult"> 성우환산 <b id="adultCnt">0</b>두</label>
+      <label><input type="radio" name="basis" value="adult"> 성우환산 <b id="adultCnt">0</b><span class="hdU">두</span></label>
     </div>
     <div class="tbl-scroll"><table id="feedTbl"></table></div>
-    <div class="hint">먹는량(kg/두·일)과 단가(원/kg)를 입력하면 월투입량·금액이 자동계산됩니다. <b>반대로 초록 테두리 칸(월투입·월금액)에 직접 입력하면 먹는량·단가가 역산됩니다</b>(양방향, 마리수 있어야 먹는량 역산 가능). <b>다음 달은 이 값이 그대로 이어집니다</b>(수정 가능). 성우환산 계수는 맨 아래에서 조정하세요.</div>
+    <div class="hint">먹는량(kg/<span class="hdU">두</span>·일)과 단가(원/kg)를 입력하면 월투입량·금액이 자동계산됩니다. <b>반대로 초록 테두리 칸(월투입·월금액)에 직접 입력하면 먹는량·단가가 역산됩니다</b>(양방향, 마리수 있어야 먹는량 역산 가능). <b>다음 달은 이 값이 그대로 이어집니다</b>(수정 가능). 성우환산 계수는 맨 아래에서 조정하세요.</div>
     <div id="feedSurvey"></div>
     <div id="feedSurveyRough"></div>
     <div class="tbl-scroll" style="margin-top:14px"><table id="coefTbl"></table></div>
@@ -415,7 +417,7 @@
   <div class="modal">
     <div class="modal-h"><span id="gdTitle">⚙️ 기본값 설정</span><span style="display:flex;gap:5px;margin-left:auto;align-items:center"><button class="btn save" id="gdApply" style="padding:3px 9px;font-size:12px;font-weight:700">적용</button><button class="btn reset" id="gdReset" style="padding:3px 8px;font-size:12px;font-weight:600">비우기</button><button class="mx" id="gdClose" style="padding:3px 9px;font-size:12px">닫기 ✕</button></span></div>
     <div class="modal-b">
-      <div class="sub" style="margin-bottom:10px">품명별 <b>체중·축령·금액·비용</b> 기본값입니다. 비워 두면(0) 자동 채움 없이 <b>직접 입력</b>합니다. 값을 넣으면 이후 새 행·자동생성에 반영되고 다음 달로 이월됩니다.</div>
+      <div class="sub" style="margin-bottom:10px"><span id="gdHint">품명별 <b>체중·축령·금액·비용</b> 기본값입니다. 비워 두면(0) 자동 채움 없이 <b>직접 입력</b>합니다. 값을 넣으면 이후 새 행·자동생성에 반영되고 다음 달로 이월됩니다.</span></div>
       <div id="gdBody"></div>
       <div class="mmsg" id="gdMsg"></div>
     </div>
@@ -524,6 +526,7 @@ const SPCFG={
   coef:{broiler:1.0},
   sellGubun:[["11","판매"],["21","도태판매"],["31","편입"]], sellSrc:[["sell","11"],["cull","21"],["out","31"]],
   edgeNext:{}, starOut:[], starIn:[],
+  defGroups:[{t:"육계(병아리) 구입",cat:"broiler",side:"buy",cost:"구입시비용"},{t:"육계 판매",cat:"broiler",side:"sell",cost:"판매시비용"}],   /* [v130] 값은 넣지 않음: 비면 조회한 산지가격 사용 */
   starHint:"" }
 };
 let SPID="breeding", KIND="breeding", KLABEL="번식우", CFG=SPCFG.breeding;
@@ -558,7 +561,7 @@ function buildLedger(){
     `<th colspan='${noBB?7:10}' style='background:#fdeeee;color:#a12b2b'>판매 (부호 ${SPSELL})</th>`+
     "<th rowspan='2'>삭제<br><button type='button' data-clearledger='1' class='mini del' title='전체 삭제' style='margin-top:3px;font-size:10px;padding:1px 6px;white-space:nowrap'>전체</button></th></tr>";
   h+="<tr><th>구분</th><th>수량</th><th>체중</th><th>축령</th><th>금액(A)</th><th>구입시<br>비용(B)</th><th>실구입<br>(A+B)</th>"+
-     "<th>구분</th><th>수량</th><th>체중</th><th>축령</th><th>금액(A)</th><th>판매시<br>비용(B)</th><th>실판매<br>(A−B)</th>"+(noBB?"":"<th>구입당시<br>일자</th><th>두당평균<br>사육일수</th><th>일당<br>증체(g)</th>")+"</tr>";
+     "<th>구분</th><th>수량</th><th>체중</th><th>축령</th><th>금액(A)</th><th>판매시<br>비용(B)</th><th>실판매<br>(A−B)</th>"+(noBB?"":`<th>구입당시<br>일자</th><th>${headU()}당평균<br>사육일수</th><th>일당<br>증체(g)</th>`)+"</tr>";
   h+=rows.map((r,i)=>`<tr class='cs-${r.codeSel||"buy"}${((+r.bQty>0)&&(+r.sQty>0))?' hasboth':''}'>`+`
     <td>${i+1}</td>
     <td><input type='number' inputmode='numeric' min='1' max='31' data-lrow='${r.id}' data-f='date' value='${r.date||""}' placeholder='일' style='width:40px'></td>
@@ -580,7 +583,7 @@ function buildLedger(){
     <td class='end scol'><span id='sab_${r.id}'>0</span></td>
     ${noBB?"":`<td class='scol'><input type='number' inputmode='numeric' min='0' data-lrow='${r.id}' data-f='buyDate' value='${r.buyDate||""}' placeholder='YYMMDD' style='width:60px'></td>
     <td class='scol'>${lnum(r.id,'days',r.days)}</td>
-    <td class='scol end'><span id='gain_${r.id}' title='(두당 판매체중−두당 구입체중)÷사육일수×1000, 자동계산'>0</span></td>`}
+    <td class='scol end'><span id='gain_${r.id}' title='(${headU()}당 판매체중−${headU()}당 구입체중)÷사육일수×1000, 자동계산'>0</span></td>`}
     <td class='act'><button type='button' class='mini del' data-dellrow='${r.id}'>－</button></td></tr>`).join("");
   if(rows.length){   // [v78] 합계 행(구분 제외, 수량~일당증체) — 축령·사육일수·일당증체는 수량 가중평균
     h+=`<tr class='ltot'><td colspan='5' class='rc'>합계</td>`+
@@ -608,6 +611,7 @@ function defGroupLedgerDef(r){
   groups.forEach(g=>{ if(g.cat!==r.cat) return; const pre=g.cat+"_"+g.side+"_";
     const wt=+D[pre+"wt"]||0, age=+D[pre+"age"]||0, amt=+D[pre+"amt"]||0, cost=+D[pre+"cost"]||0;
     const s=res[g.side]; if(wt)s.wt=wt; if(age)s.age=age; if(amt)s.aPer=amt; if(cost)s.bPer=cost;
+    if(!amt&&+D[pre+"kgp"]) s.kgp=+D[pre+"kgp"];   // [v130] 육계: 체중 없이 1kg 단가만 넣은 경우
   });
   return res;
 }
@@ -624,8 +628,8 @@ function pigLedgerDef(r){
 function applyLedgerDefaults(r){
   const def=ledgerDefaultsFor(r); if(!def) return;
   const cs=r.codeSel||"buy";
-  if(cs==="buy"||cs==="both"){ const b=def.buy||{}; r._bWtPer=(b.wt!=null?b.wt:0); if(b.age!=null)r.bAge=b.age; r._bAPer=b.aPer||0; r._bBPer=b.bPer||0; r._bWtMan=false; r._bAMan=false; r._bBMan=false; }
-  if(cs==="sell"||cs==="both"){ const s=def.sell||{}; r._sWtPer=(s.wt!=null?s.wt:0); if(s.age!=null)r.sAge=s.age; r._sAPer=s.aPer||0; r._sBPer=s.bPer||0; r._sWtMan=false; r._sAMan=false; r._sBMan=false; }
+  if(cs==="buy"||cs==="both"){ const b=def.buy||{}; r._bWtPer=(b.wt!=null?b.wt:0); if(b.age!=null)r.bAge=b.age; r._bAPer=b.aPer||0; r._bBPer=b.bPer||0; r._bWtMan=false; r._bAMan=false; r._bBMan=false; if(r._mktB) r._mktB=""; }
+  if(cs==="sell"||cs==="both"){ const s=def.sell||{}; r._sWtPer=(s.wt!=null?s.wt:0); if(s.age!=null)r.sAge=s.age; r._sAPer=s.aPer||0; r._sBPer=s.bPer||0; r._sWtMan=false; r._sAMan=false; r._sBMan=false; if(s.kgp||r._sKgPer) r._sKgPer=s.kgp||0; if(r._mktS) r._mktS=""; }
 }
 function computeLedgerAuto(r){
   if(r._bWtPer && !r._bWtMan) r.bWt=Math.round(r._bWtPer*(+r.bQty||0)*10)/10;   // 체중 = 기본값체중 × 수량(자동생성)
@@ -633,6 +637,7 @@ function computeLedgerAuto(r){
   if(r._bAPer && !r._bAMan) r.bA=Math.round(r._bAPer*(+r.bQty||0));
   if(r._bBPer && !r._bBMan) r.bB=Math.round(r._bBPer*(+r.bQty||0));
   if(r._sAPer && !r._sAMan) r.sA=Math.round(r._sAPer*(+r.sQty||0));
+  if(r._sKgPer && !r._sAPer && !r._sAMan) r.sA=Math.round(r._sKgPer*(+r.sWt||0));   // [v130] 육계: 1kg 단가 × 총체중
   if(r._sBPer && !r._sBMan) r.sB=Math.round(r._sBPer*(+r.sQty||0));
 }
 function setLedgerInput(r,f,v){ const el=document.querySelector(`input[data-lrow='${r.id}'][data-f='${f}']`); if(el && document.activeElement!==el) el.value=v; }
@@ -642,7 +647,7 @@ function renderSellSummary(){
   const agg={};
   (M.ledgerRows||[]).forEach(r=>{ const q=+(r.sQty||0), a=+(r.sA||0); if(q>0 && a>0){ if(!agg[r.cat])agg[r.cat]={qty:0,amt:0,wtsum:0,cost:0}; agg[r.cat].qty+=q; agg[r.cat].amt+=a; agg[r.cat].wtsum+=(+(r.sWt||0)); agg[r.cat].cost+=(+(r.sB||0)); } });
   const cats=Object.keys(agg); if(!cats.length){ box.innerHTML=""; return; }
-  let h="<div class='mst' style='margin-top:12px'>💰 판매 요약 (판매금액이 있는 품명 · 두당)</div><div class='tbl-scroll'><table><tr><th class='rc'>품명</th><th>판매수량<br><span class='sub'>두</span></th><th>두당 체중<br><span class='sub'>kg</span></th><th>두당 금액<br><span class='sub'>원</span></th><th>1kg 단가<br><span class='sub'>원/kg</span></th><th>판매금액 계<br><span class='sub'>원</span></th><th>실판매(A−B) 계<br><span class='sub'>원</span></th></tr>";
+  let h="<div class='mst' style='margin-top:12px'>💰 판매 요약 (판매금액이 있는 품명 · "+headU()+"당)</div><div class='tbl-scroll'><table><tr><th class='rc'>품명</th><th>판매수량<br><span class='sub'>"+headU()+"</span></th><th>"+headU()+"당 체중<br><span class='sub'>kg</span></th><th>"+headU()+"당 금액<br><span class='sub'>원</span></th><th>1kg 단가<br><span class='sub'>원/kg</span></th><th>판매금액 계<br><span class='sub'>원</span></th><th>실판매(A−B) 계<br><span class='sub'>원</span></th></tr>";
   cats.forEach(c=>{ const a=agg[c], lbl=(CATS.find(x=>x.id===c)||{}).label||c; const perKg=(a.wtsum>0)?Math.round(a.amt/a.wtsum):0; h+=`<tr><td class='rc'>${lbl}</td><td>${nf(a.qty)}</td><td>${nf(Math.round(a.wtsum/a.qty*10)/10)}</td><td>${nf(Math.round(a.amt/a.qty))}</td><td style='color:#2b6cb0;font-weight:800'>${nf(perKg)}</td><td class='end'>${nf(a.amt)}</td><td class='end'>${nf(a.amt-a.cost)}</td></tr>`; });
   h+="</table></div>";
   box.innerHTML=h;
@@ -653,7 +658,7 @@ function renderBuySummary(){
   const agg={};
   (M.ledgerRows||[]).forEach(r=>{ const q=+(r.bQty||0), a=+(r.bA||0); if(q>0 && a>0){ if(!agg[r.cat])agg[r.cat]={qty:0,amt:0,wtsum:0,cost:0}; agg[r.cat].qty+=q; agg[r.cat].amt+=a; agg[r.cat].wtsum+=(+(r.bWt||0)); agg[r.cat].cost+=(+(r.bB||0)); } });
   const cats=Object.keys(agg); if(!cats.length){ box.innerHTML=""; return; }
-  let h="<div class='mst' style='margin-top:12px'>🛒 구입 요약 (구입금액이 있는 품명 · 두당)</div><div class='tbl-scroll'><table><tr><th class='rc'>품명</th><th>구입수량<br><span class='sub'>두</span></th><th>두당 체중<br><span class='sub'>kg</span></th><th>두당 금액<br><span class='sub'>원</span></th><th>1kg 단가<br><span class='sub'>원/kg</span></th><th>구입금액 계<br><span class='sub'>원</span></th><th>실구입(A+B) 계<br><span class='sub'>원</span></th></tr>";
+  let h="<div class='mst' style='margin-top:12px'>🛒 구입 요약 (구입금액이 있는 품명 · "+headU()+"당)</div><div class='tbl-scroll'><table><tr><th class='rc'>품명</th><th>구입수량<br><span class='sub'>"+headU()+"</span></th><th>"+headU()+"당 체중<br><span class='sub'>kg</span></th><th>"+headU()+"당 금액<br><span class='sub'>원</span></th><th>1kg 단가<br><span class='sub'>원/kg</span></th><th>구입금액 계<br><span class='sub'>원</span></th><th>실구입(A+B) 계<br><span class='sub'>원</span></th></tr>";
   cats.forEach(c=>{ const a=agg[c], lbl=(CATS.find(x=>x.id===c)||{}).label||c; const perKg=(a.wtsum>0)?Math.round(a.amt/a.wtsum):0; h+=`<tr><td class='rc'>${lbl}</td><td>${nf(a.qty)}</td><td>${nf(Math.round(a.wtsum/a.qty*10)/10)}</td><td>${nf(Math.round(a.amt/a.qty))}</td><td style='color:#2b6cb0;font-weight:800'>${nf(perKg)}</td><td class='end'>${nf(a.amt)}</td><td class='end'>${nf(a.amt+a.cost)}</td></tr>`; });
   h+="</table></div>";
   box.innerHTML=h;
@@ -713,6 +718,30 @@ function expandLedgerPerHead(rows){
   });
   return out;
 }
+// [v130] 가금 자동생성: 무리를 입추일 순서로 놓고, 한 무리 안에서는 구입→편입→판매→도태 순서로 만든다.
+// 일자: 구입=입추일이 이 달이면 그 날, 아니면 말일. 육계 판매=입추일+축령(기본값)이 이 달이면 그 날, 아니면 말일(수정 가능).
+function flockDate(fl){ if(!(+fl.y&&+fl.m&&+fl.d)) return null; const d=new Date(2000+(+fl.y%100),+fl.m-1,+fl.d); return isNaN(d.getTime())?null:d; }
+function genFlockRows(hasMan,srcOf,out){
+  const inMonth=d=>!!d&&d.getFullYear()===+year&&d.getMonth()===+month-1, last=daysIn(year,month);
+  const fls=(M.poultryFlocks||[]).map((fl,i)=>({fl,i,t:flockDate(fl)}));
+  fls.sort((a,b)=>(a.t&&b.t)?(a.t-b.t)||(a.i-b.i):(a.t?-1:b.t?1:a.i-b.i));
+  fls.forEach(({fl,t})=>{
+    const c=CATS.find(x=>x.id===fl.grp); if(!c) return;
+    BUY_SRC.forEach(([col,gub])=>{ if(col==="in"&&STAR_IN.indexOf(c.id)<0) return; const q=+(fl[col]||0); if(q<=0||hasMan(c.id,"buy",gub)) return;
+      const row=blankLedger(c.id); row._auto=true; row.codeSel="buy"; row.bGubun=gub; row.bQty=q; row.date=(col==="buy"&&inMonth(t))?t.getDate():last;
+      if(gub==="31") applyEdgeMirror(row,srcOf[c.id]); else applyLedgerDefaults(row);
+      out.push(row); });
+    SELL_SRC.forEach(([col,gub])=>{ if(col==="out"&&STAR_OUT.indexOf(c.id)<0) return; const q=+(fl[col]||0); if(q<=0||hasMan(c.id,"sell",gub)) return;
+      const row=blankLedger(c.id); row._auto=true; row.codeSel="sell"; row.sGubun=gub; row.sQty=q; row.date=last; applyLedgerDefaults(row);
+      if(KIND==="broiler"&&t){
+        const p2=n=>String(n).padStart(2,"0"); row.buyDate=p2(t.getFullYear()%100)+p2(t.getMonth()+1)+p2(t.getDate());
+        const age=+speciesDefaults()[c.id+"_sell_age"]||0;
+        if(age>0){ const sd=new Date(t.getFullYear(),t.getMonth(),t.getDate()+age); if(inMonth(sd)) row.date=sd.getDate(); }
+        const dd=ledgerDaysFromDates(row); if(dd!=null){ row.days=dd; if(!age){ row.sAge=dd; row._sAgeAuto=true; } }   // 축령 기본값이 없으면 입추일로 계산
+      }
+      out.push(row); });
+  });
+}
 function genLedgerFromInv(perHead){
   if(!M.ledgerRows)M.ledgerRows=[];
   // 매번 최신 현황·기본값으로 재계산: 기존 '자동생성' 행은 제거(수동 추가·수동 편집 행은 유지)
@@ -720,7 +749,8 @@ function genLedgerFromInv(perHead){
   const hasMan=(cat,side,gub)=>manual.some(r=>r.cat===cat && (side==="buy"?(r.bGubun===gub&&(+r.bQty)>0):(r.sGubun===gub&&(+r.sQty)>0)));
   const srcOf={}; Object.keys(EDGE_NEXT||{}).forEach(a=>{ srcOf[EDGE_NEXT[a]]=a; }); // 도착cat ← 출발cat
   const normalRows=[], edgeOut=[], edgeIn=[];   // 편입감소(out)·편입증가(in) 분리 → 뒤에서 묶음
-  CATS.forEach(c=>{
+  if(isPoultry()) genFlockRows(hasMan,srcOf,normalRows);   // [v130] 가금: 무리별·입추일 순서
+  else CATS.forEach(c=>{
     BUY_SRC.forEach(([col,gub])=>{ if(col==="in" && STAR_IN.indexOf(c.id)<0) return; /* 편입+는 별표(사육구분 이동)만 */ const q=+(M.inv[c.id][col]||0); if(q<=0 || hasMan(c.id,"buy",gub)) return;
       const row=blankLedger(c.id); row._auto=true; row.codeSel="buy"; row.bGubun=gub; row.bQty=q;
       if(gub==="31"){ applyEdgeMirror(row,srcOf[c.id]); edgeIn.push(row); } else { applyLedgerDefaults(row); normalRows.push(row); } });
@@ -754,7 +784,7 @@ function askGenMode(cb){
   back.addEventListener("click",e=>{ if(e.target===back) close(); });
 }
 /* ── 소 산지가격 → 원장 금액 자동채움 (번식우·비육우·육우) ──
-   참고자료입니다: 해당 월의 마지막 발표 산지가격(천원/마리)을 두당 금액(원)으로 환산해
+   참고자료입니다: 해당 월에서 품목별로 값이 있는 마지막 발표일의 산지가격(천원/마리)을 두당 금액(원)으로 환산해
    구입·판매 금액에 채웁니다. 사용자가 금액을 직접 고치면(파랑 수동값) 덮어쓰지 않습니다. */
 const MKT_SPECIES=["breeding","beeffat","beef"];
 let _mktStore=null, _mktTried=false;
@@ -765,13 +795,23 @@ async function loadMktPrices(){
   try{ const r=await fetch("data/cattle_price/prices.json",{cache:"no-store"}); if(!r.ok) return null; _mktStore=await r.json(); return _mktStore; }
   catch(e){ return null; }
 }
+// [v131] 품목마다 발표일이 다르다(송아지·큰 암소는 매일 발표되지 않음). 그 달 안에서 품목별로 값이 있는 마지막 발표일을 쓴다.
+// 반환: {품목키:{price,date}}. 그 달 자료가 하나도 없으면 null.
 function monthLastPrices(store,y,mo){
   if(!store||!store.data) return null;
   const pfx=y+"-"+String(mo).padStart(2,"0");
   const ds=Object.keys(store.data).filter(d=>d.startsWith(pfx)).sort();
   if(!ds.length) return null;
-  const last=ds[ds.length-1]; const p=(store.data[last]&&store.data[last].prices)||{};
-  return {date:last,prices:p};
+  const out={};
+  ds.forEach(d=>{ const p=(store.data[d]&&store.data[d].prices)||{}; Object.keys(p).forEach(k=>{ if(p[k]&&p[k].price!=null) out[k]={price:p[k].price,date:d}; }); });
+  return out;
+}
+const MKT_LABEL={largeCow600kg:"큰 암소",femaleCalf4to5:"암송아지 4~5개월",maleCalf4to5:"수송아지 4~5개월",femaleCalf6to7:"암송아지 6~7개월",maleCalf6to7:"수송아지 6~7개월",hanwooAverage600kg:"한우 평균",hanwooSteer600kg:"한우 거세우",hanwooBull600kg:"한우 비거세우",beefCattleAverage600kg:"육우 평균"};
+// 안내문용: 실제로 쓴 품목의 기준일. 모두 같은 날이면 날짜 하나, 다르면 날짜별로 품목을 적는다.
+function mktDateText(used){
+  const by={}; Object.keys(used).forEach(k=>{ (by[used[k]]=by[used[k]]||[]).push(MKT_LABEL[k]||k); });
+  const ds=Object.keys(by).sort().reverse();
+  return ds.length===1?ds[0]:ds.map(d=>`${d}(${by[d].join("·")})`).join(", ");
 }
 // 품명(cat)·구입/판매·구분·축령 → 산지가격 키(없으면 유사 항목으로 대체)
 function marketPriceKey(cat,side,gubun,ageM){
@@ -794,7 +834,37 @@ function marketPriceKey(cat,side,gubun,ageM){
   }
   return null;
 }
+// [v130] 육계: 기본값이 비어 있을 때만 조회한 산지가격으로 채운다. 구입=병아리(원/수), 판매=육계 생계(원/kg)×체중.
+// 거래일(행의 일자) 이전의 가장 가까운 발표일 값을 쓰고, 그 달 자료만 쓴다. 자료 순서: 대한양계협회(서울 대) → 한국육계협회(대, 운반비 포함).
+const BR_BUY=[["acpa_chick","chick"],["kpc_chick","chick"]], BR_SELL=[["acpa_live","se_l"],["kpc_live","l"]];
+function brPrice(store,list,day){
+  const pfx=year+"-"+String(month).padStart(2,"0"), lim=pfx+"-"+String(day||31).padStart(2,"0");
+  let far=null;   // 발표일이 거래일과 7일 넘게 떨어지면 다음 출처를 본다. 모두 멀면 가장 가까운 것
+  for(const [k,code] of list){
+    const sp=store&&store.species&&store.species[k]; if(!sp||!sp.data) continue;
+    const ds=Object.keys(sp.data).filter(d=>d.startsWith(pfx)&&((sp.data[d].prices||{})[code]||{}).price!=null).sort(); if(!ds.length) continue;
+    const before=ds.filter(d=>d<=lim), date=before.length?before[before.length-1]:ds[0], it=(sp.items||[]).find(x=>x[0]===code);
+    const gap=Math.abs(+date.slice(8)-(+day||31)), res={v:+sp.data[date].prices[code].price,date,gap,label:sp.label+(it&&it[1]!=="병아리"?" "+it[1]:"")};
+    if(gap<=7) return res;
+    if(!far||gap<far.gap) far=res;
+  }
+  return far;
+}
+async function applyBroilerPrices(only){
+  const store=await loadMktPrices(), note=$("mktNote"), got=[]; let noWt=0, none=0;
+  (only?[only]:(M.ledgerRows||[])).forEach(r=>{
+    if(+r.bQty>0 && r.bGubun==="11" && !r._bAMan && (!(+r._bAPer)||r._mktB)){ const p=brPrice(store,BR_BUY,+r.date); if(p){ r._bAPer=p.v; r._mktB=p.date; got.push(`구입 병아리 ${nf(p.v)}원/수(${p.label} ${p.date})`); } else none++; }
+    if(+r.sQty>0 && !r._sAMan && !(+r._sAPer) && (!(+r._sKgPer)||r._mktS)){ const p=brPrice(store,BR_SELL,+r.date); if(p){ r._sKgPer=p.v; r._mktS=p.date; got.push(`판매 ${nf(p.v)}원/kg(${p.label} ${p.date})`); if(!(+r.sWt)&&!(+r._sWtPer)) noWt++; } else none++; }
+  });
+  buildLedger(); recalcLedger(); autosave();
+  if(!note) return;
+  let t=got.length?`🐔 기본값이 없어 <b>조회한 산지가격</b>을 썼습니다: ${[...new Set(got)].join(" · ")}. <b>참고값이며 수정 가능</b>합니다.`:"";
+  if(noWt) t+=` <b style="color:#c53030">판매 ${noWt}건은 체중이 없습니다.</b> 체중을 넣으면 금액이 계산됩니다(1kg 단가 × 체중).`;
+  if(none) t+=store?` ${year}년 ${month}월 산지가격 자료가 없는 ${none}건은 금액을 직접 입력하세요.`:` 산지가격 자료를 불러오지 못했습니다. 금액을 직접 입력하세요.`;
+  note.innerHTML=t; note.hidden=!t;
+}
 async function applyMarketPrices(){
+  if(KIND==="broiler") return applyBroilerPrices();
   if(MKT_SPECIES.indexOf(KIND)<0) return;
   const note=$("mktNote");
   const store=await loadMktPrices();
@@ -803,14 +873,15 @@ async function applyMarketPrices(){
     if(note){ note.hidden=false; note.innerHTML= store? `🐄 ${year}년 ${month}월 <b>소 산지가격 자료가 없어</b> 금액 자동채움을 건너뜁니다. <b>소 산지가격</b> 메뉴에서 해당 월 자료를 추가하면 반영됩니다.` : `🐄 소 산지가격 자료를 불러올 수 없어 금액 자동채움을 건너뜁니다.`; }
     return;
   }
-  const pr=ml.prices; let n=0;
+  const pr=ml, used={}; let n=0;   // used: 실제로 쓴 품목키 → 기준일
   (M.ledgerRows||[]).forEach(r=>{
     const cs=r.codeSel||"buy";
-    if((cs==="buy"||cs==="both"||(+r.bQty>0)) && !r._bAMan && !(+r._bAPer)){ const k=marketPriceKey(r.cat,"buy",r.bGubun,+r.bAge); const v=k&&pr[k]&&pr[k].price; if(v!=null){ r._bAPer=v*1000; n++; } }   // [v79] 구입 수량이 있으면(판매 부호+구입데이터 행 포함) 구입가도 산지가격 채움. 기본값(gDef) 있으면 미덮음
-    if((cs==="sell"||cs==="both"||(+r.sQty>0)) && !r._sAMan && !(+r._sAPer)){ const k=marketPriceKey(r.cat,"sell",r.sGubun,+r.sAge); const v=k&&pr[k]&&pr[k].price; if(v!=null){ r._sAPer=v*1000; n++; } }
+    if((cs==="buy"||cs==="both"||(+r.bQty>0)) && !r._bAMan && !(+r._bAPer)){ const k=marketPriceKey(r.cat,"buy",r.bGubun,+r.bAge); const v=k&&pr[k]&&pr[k].price; if(v!=null){ r._bAPer=v*1000; used[k]=pr[k].date; n++; } }   // [v79] 구입 수량이 있으면(판매 부호+구입데이터 행 포함) 구입가도 산지가격 채움. 기본값(gDef) 있으면 미덮음
+    if((cs==="sell"||cs==="both"||(+r.sQty>0)) && !r._sAMan && !(+r._sAPer)){ const k=marketPriceKey(r.cat,"sell",r.sGubun,+r.sAge); const v=k&&pr[k]&&pr[k].price; if(v!=null){ r._sAPer=v*1000; used[k]=pr[k].date; n++; } }
   });
   buildLedger(); recalcLedger(); autosave();
-  if(note){ note.hidden=false; note.innerHTML=`🐄 <b>소 산지가격 ${ml.date} 기준</b>으로 금액을 채웠습니다(${n}건 · 두당가×수량). <b>참고값이며 수정 가능</b>합니다 — 실제 거래가와 다르면 금액칸을 직접 고치세요. 산지가격은 강제 기준이 아닌 <b>참고자료</b>입니다.`; }
+  if(note&&!n){ note.hidden=false; note.innerHTML=`🐄 <b>소 산지가격으로 새로 채운 금액이 없습니다.</b> 구입·판매 내역이 없거나, 이미 금액(기본값)이 있거나, ${year}년 ${month}월에 발표값이 없는 품목입니다.`; return; }
+  if(note){ note.hidden=false; note.innerHTML=`🐄 <b>소 산지가격 ${mktDateText(used)} 기준</b>으로 금액을 채웠습니다(${n}건 · 두당가×수량). <b>참고값이며 수정 가능</b>합니다 — 실제 거래가와 다르면 금액칸을 직접 고치세요. 산지가격은 강제 기준이 아닌 <b>참고자료</b>입니다.`; }
 }
 // 보안 게이트 (개발단계: 기본 공개)
 let secUnlocked=true; const SEC_PW="2026";
@@ -893,6 +964,7 @@ function loadMonth(){
   M._beginAuto={};
   if(pk && store[pk]){ CATS.forEach(c=>{ M.inv[c.id].begin=endOf(store[pk],c.id); M._beginAuto[c.id]=true; }); }
   else { CATS.forEach(c=>M._beginAuto[c.id]=false); }
+  poultryCarry(store);   // [v130] 산란계·육계 무리 이월
   // 구버전(M.feed 객체) → feedItems 배열 마이그레이션
   if(M.feed && !M.feedItems){ M.feedItems=[]; Object.keys(M.feed).forEach(k=>{ const p=k.split(":"); const f=M.feed[k]; M.feedItems.push({id:newFid(),grp:p[0],type:p[1],price:f.price||0,amt:f.amt||0,g:Object.assign(gzero(),f.g||{})}); }); delete M.feed; }
   if(!M.feedItems||!M.feedItems.length) M.feedItems=defaultFeedItems();
@@ -912,7 +984,9 @@ function loadMonth(){
   // 구분별 섭취량(소 축종): perFeed의 1일섭취량·단가·비고 이월(현재 달 미입력 시 전월 값 복사, 마리수는 매월 새로)
   if(!CFG.intakeRows && pk && store[pk] && store[pk].perFeed){
     const cur=M.perFeed, has = cur && [].concat(cur.conc||[],cur.rough||[]).some(ft=>Object.values(ft.lines||{}).some(l=>l&&(l.kg||l.price||l.note)));
-    if(!has){ try{ M.perFeed=JSON.parse(JSON.stringify(store[pk].perFeed)); }catch(e){} }
+    if(!has){ try{ M.perFeed=JSON.parse(JSON.stringify(store[pk].perFeed)); }catch(e){}
+      // [v130] 육계: 마리수·사육일은 매월 다르므로 이월하지 않는다(1일섭취량·단가만 이월)
+      if(hasFday()&&M.perFeed) ["conc","rough"].forEach(k=>(M.perFeed[k]||[]).forEach(ft=>{ ft.socCnt=0; ft.socDay=0; Object.values(ft.lines||{}).forEach(ln=>{ if(ln){ ln.cnt=0; ln.cntMan=false; ln.fday=0; ln.feedMan=false; ln.amtMan=false; } }); })); }
   }
   // 축종별 기본값(원장 등) 이월: 현재 달 미설정 시 전월 저장값 사용
   const DKEY=KIND+"Defaults";
@@ -950,6 +1024,8 @@ function invDataCells(cid){
 }
 const POULTRY_SET=["layer","broiler"];
 function isPoultry(){ return POULTRY_SET.indexOf(KIND)>=0; }
+// [v130] 마리 단위: 산란계·육계=수, 그 외 축종=두
+function headU(){ return isPoultry()?"수":"두"; }
 // 가금 전용 마리수표(무리 단위 다중 행): 입추(연월일)·부호·월초·증가(구입/편입*)·감소(판매/편입/도태/폐사)·월말·육성일수·산란월령·환우일수·월중산란율·비고·추가/삭제
 function flkId(){ return "fk"+Math.random().toString(36).slice(2,8); }
 function newFlock(grp){ return {id:flkId(),grp:grp,y:"",m:"",d:"",begin:0,buy:0,in:0,sell:0,out:0,cull:0,dead:0,raiseDays:"",layMonth:"",moltDays:"",layRate:"",note:""}; }
@@ -961,6 +1037,36 @@ function poultryInit(){
   // 존재하지 않는 그룹의 무리 제거(축종 전환 대비)
   const ids=CATS.map(c=>c.id); M.poultryFlocks=M.poultryFlocks.filter(f=>ids.indexOf(f.grp)>=0);
 }
+// [v130] 전월 무리 이월: 전월 월말이 남은 무리의 입추일과 월초(=전월 월말)를 이 달로 가져온다. 12월→1월도 이어진다.
+// src=전월 무리 id. 사용자가 직접 고친 월초(beginMan)·입추일(dateMan)은 덮어쓰지 않는다.
+function poultryCarry(store){
+  if(!isPoultry()) return;
+  const prev=store[(month>1)?(year+"-"+(month-1)):((year-1)+"-12")];
+  if(!prev||!Array.isArray(prev.poultryFlocks)) return;
+  poultryInit();
+  const MOV=["buy","in","sell","out","cull","dead"], TXT=["raiseDays","layMonth","moltDays","layRate","note"];
+  const hasDate=f=>!!(+f.y&&+f.m&&+f.d), sameDate=(a,b)=>+a.y===+b.y&&+a.m===+b.m&&+a.d===+b.d;
+  const isEmpty=f=>!f.src&&!(+f.y||+f.m||+f.d||+f.begin)&&MOV.concat(TXT).every(k=>!f[k]);
+  const skip=M.flkSkip||[], alive=prev.poultryFlocks.filter(f=>flockEnd(f)>0&&CATS.some(c=>c.id===f.grp)&&skip.indexOf(f.id)<0);
+  // 전월 무리가 없어졌거나 모두 출하된 경우: 자동으로 넣었던 월초를 되돌린다
+  M.poultryFlocks=M.poultryFlocks.filter(f=>{ if(!f.src||alive.some(a=>a.id===f.src)) return true; if(!f.beginMan) f.begin=0; f.src=""; return !!f.beginMan||MOV.some(k=>+f[k]); });
+  let held=0;
+  alive.forEach(a=>{
+    const end=flockEnd(a), g=M.poultryFlocks.filter(f=>f.grp===a.grp);
+    let cur=g.find(f=>f.src===a.id);
+    if(!cur){
+      cur=g.find(f=>!f.src&&hasDate(a)&&sameDate(f,a))||g.find(f=>!f.src&&!hasDate(f)&&+f.begin===end);   // 이미 손으로 옮겨 적은 무리
+      if(cur){ if(f0(cur.begin)&&+cur.begin!==end) cur.beginMan=true; }
+      else if(g.some(f=>!f.src&&+f.begin>0)){ held++; return; }   // 손으로 적은 월초가 따로 있으면 두 번 더하지 않는다
+      else { cur=g.find(isEmpty); if(!cur){ cur=newFlock(a.grp); const at=M.poultryFlocks.findIndex(f=>f.grp===a.grp&&!f.src); if(at>=0) M.poultryFlocks.splice(at,0,cur); else M.poultryFlocks.push(cur); } }
+      cur.src=a.id;
+    }
+    if(!cur.dateMan){ cur.y=a.y; cur.m=a.m; cur.d=a.d; }
+    if(!cur.beginMan) cur.begin=end;
+  });
+  if(held) setTimeout(()=>toast(`전월 무리 ${held}건은 넘기지 않았습니다. 이 달에 직접 적은 월초가 있습니다. 확인하세요.`,5000),300);
+}
+function f0(v){ return +v||0; }
 function poultryAggregate(){   // 무리 합 → M.inv[cat] (원장·사료·성우환산이 집계값 사용)
   poultryInit();
   CATS.forEach(c=>{ const t=M.inv[c.id]||(M.inv[c.id]={}); Object.assign(t,{begin:0,birth:0,buy:0,in:0,sell:0,out:0,cull:0,dead:0}); });
@@ -1372,7 +1478,7 @@ function pfInit(){
 }
 function pfSectionHtml(sect,title){
   const list=M.perFeed[sect]||[], sc=(sect==="conc")?"c":"r", addLabel=(sect==="conc")?"농후사료":"조사료";
-  let h=`<tr><td class='pfstick' style='background:#dfe8f5;color:#1a365d'>${title}</td><td colspan='7' style='background:#dfe8f5'></td></tr>`;
+  let h=`<tr><td class='pfstick' style='background:#dfe8f5;color:#1a365d'>${title}</td><td colspan='${hasFday()?8:7}' style='background:#dfe8f5'></td></tr>`;
   list.forEach(ft=>{
     CATS.forEach((c,ci)=>{
       const ln=ft.lines[c.id]||{kg:0,price:0,note:""};
@@ -1382,34 +1488,40 @@ function pfSectionHtml(sect,title){
         const cropBlk=(sect==="rough")?`<br><span class='sub' style='font-size:10.5px'>작물구분</span><br>${cropSelectHtml(`data-pfcrop='${sect}:${ft.id}'`,ft.type,ft.crop)}`:"";
         h+=`<td class='pgrp' rowspan='${CATS.length}' style='vertical-align:top;white-space:nowrap'><select data-pftype='${sect}:${ft.id}' style='max-width:104px;font-weight:700;font-size:11px'>${opts}</select><br><button type='button' class='btn del' data-pfdel='${sect}:${ft.id}' style='padding:1px 6px;font-size:11px;margin-top:4px'>삭제</button><br><span class='sub' style='font-size:10.5px'>구입구분</span><br><select data-pfgubun='${sect}:${ft.id}' style='max-width:112px;font-size:11px'>${gopts}</select>${cropBlk}</td>`; }
       h+=`<td class='psub'>${c.label}</td>`;
-      h+=`<td class='ip'><input type='number' inputmode='numeric' min='0' id='pfcnt_${ft.id}_${c.id}' data-pf='${sect}:${ft.id}:${c.id}' data-pff='cnt' value='${(ln.cntMan&&ln.cnt!=null&&ln.cnt!=="")?ln.cnt:endOf(M,c.id)}' style='width:50px' title='기본=대소동물 마리수. 무리별로 다르면 수정하세요(비우면 다시 자동)'></td>`;   /* [v78] 마리수 편집 가능 */
+      h+=`<td class='ip'><input type='number' inputmode='numeric' min='0' id='pfcnt_${ft.id}_${c.id}' data-pf='${sect}:${ft.id}:${c.id}' data-pff='cnt' value='${pfCntOf(ln,c.id)}' style='width:${hasFday()?70:50}px' title='기본=대소동물 마리수. 무리별로 다르면 수정하세요(비우면 다시 자동)'></td>`;   /* [v78] 마리수 편집 가능 */
       h+=`<td class='ip'><input type='number' inputmode='decimal' min='0' step='0.01' data-pf='${sect}:${ft.id}:${c.id}' data-pff='kg' value='${ln.kg||0}'></td>`;
+      if(hasFday()) h+=`<td class='ip'><input type='number' inputmode='numeric' min='0' data-pf='${sect}:${ft.id}:${c.id}' data-pff='fday' value='${pfDays(ln,"fday",daysIn(year,month))}' style='width:46px' title='이 달에 사료를 먹인 날 수. 비우면 월일수'></td>`;   /* [v130] 사육일 */
       h+=`<td class='ip redval'><input type='text' inputmode='numeric' class='cma' id='pffeed_${ft.id}_${c.id}' data-pf='${sect}:${ft.id}:${c.id}' data-pff='feed' value='${fmtCommaStr(ln.feed||0)}' style='width:66px'></td>`;
       h+=`<td class='ip'><input type='text' inputmode='numeric' class='cma' data-pf='${sect}:${ft.id}:${c.id}' data-pff='price' value='${fmtCommaStr(ln.price||0)}'></td>`;
       h+=`<td class='end'><input type='text' inputmode='numeric' class='cma' id='pfamt_${ft.id}_${c.id}' data-pf='${sect}:${ft.id}:${c.id}' data-pff='amt' value='${fmtCommaStr(ln.amt||0)}' style='width:84px'></td>`;
       h+=`<td class='ip'><input type='text' data-pf='${sect}:${ft.id}:${c.id}' data-pff='note' value='${(ln.note||"").replace(/'/g,"&#39;").replace(/"/g,"&quot;")}' style='min-width:48px' placeholder='비고'></td>`;
       h+="</tr>";
     });
-    h+=`<tr class='subt pfbk-end'><td class='pfstick tot'>${ft.type} 소계<br><span class='sub' style='font-weight:400;font-size:10px'>↳줄 비면 직접입력(전체)</span></td><td class='psub'></td><td class='end ip'><input type='text' inputmode='numeric' class='cma' id='pfsc_${ft.id}_cnt' data-pfsoc='${sect}:${ft.id}:cnt' value='${fmtCommaStr(ft.socCnt||0)}' style='width:50px'></td><td class='end ip'><input type='number' inputmode='decimal' min='0' step='0.01' id='pfsc_${ft.id}_avgkg' data-pfsoc='${sect}:${ft.id}:kg' value='${ft.socKg||0}' style='width:50px'></td><td class='end redval'><input type='text' inputmode='numeric' class='cma' id='pfsc_${ft.id}_feed' data-pfsoc='${sect}:${ft.id}:feed' value='${fmtCommaStr(ft.socFeed||0)}' style='width:66px'></td><td class='end'><input type='text' inputmode='numeric' class='cma' data-pfsoc='${sect}:${ft.id}:price' value='${fmtCommaStr(ft.socPrice||0)}' style='width:58px'></td><td class='end redval'><input type='text' inputmode='numeric' class='cma' id='pfsc_${ft.id}_amt' data-pfsoc='${sect}:${ft.id}:amt' value='${fmtCommaStr(ft.socAmt||0)}' style='width:84px'></td><td></td></tr>`;
+    h+=`<tr class='subt pfbk-end'><td class='pfstick tot'>${ft.type} 소계<br><span class='sub' style='font-weight:400;font-size:10px'>↳줄 비면 직접입력(전체)</span></td><td class='psub'></td><td class='end ip'><input type='text' inputmode='numeric' class='cma' id='pfsc_${ft.id}_cnt' data-pfsoc='${sect}:${ft.id}:cnt' value='${fmtCommaStr(ft.socCnt||0)}' style='width:50px'></td><td class='end ip'><input type='number' inputmode='decimal' min='0' step='0.01' id='pfsc_${ft.id}_avgkg' data-pfsoc='${sect}:${ft.id}:kg' value='${ft.socKg||0}' style='width:50px'></td>${hasFday()?`<td class='end ip'><input type='number' inputmode='numeric' min='0' data-pfsoc='${sect}:${ft.id}:day' value='${pfDays(ft,"socDay",daysIn(year,month))}' style='width:46px'></td>`:""}<td class='end redval'><input type='text' inputmode='numeric' class='cma' id='pfsc_${ft.id}_feed' data-pfsoc='${sect}:${ft.id}:feed' value='${fmtCommaStr(ft.socFeed||0)}' style='width:66px'></td><td class='end'><input type='text' inputmode='numeric' class='cma' data-pfsoc='${sect}:${ft.id}:price' value='${fmtCommaStr(ft.socPrice||0)}' style='width:58px'></td><td class='end redval'><input type='text' inputmode='numeric' class='cma' id='pfsc_${ft.id}_amt' data-pfsoc='${sect}:${ft.id}:amt' value='${fmtCommaStr(ft.socAmt||0)}' style='width:84px'></td><td></td></tr>`;
   });
   // [v115] 사료명이 2개 이상이면 그 섹션(농후사료/조사료) 전체 합계 행 표시(급여량·단가·금액은 recalc이 pfsec_* 로 채움)
   if(list.length>1){
-    h+=`<tr class='subt'><td class='pfstick tot' style='background:#eaf0f8;color:#1a365d'>${addLabel} 합계</td><td class='tot' style='background:#eaf0f8'></td><td class='end'><span id='pfsec_${sc}_cnt'>0</span></td><td class='end'><span id='pfsec_${sc}_avgkg'>0</span></td><td class='end'><span id='pfsec_${sc}_feed'>0</span></td><td class='end'><span id='pfsec_${sc}_avgprice'>0</span></td><td class='end'><span id='pfsec_${sc}_amt'>0</span></td><td></td></tr>`;
+    h+=`<tr class='subt'><td class='pfstick tot' style='background:#eaf0f8;color:#1a365d'>${addLabel} 합계</td><td class='tot' style='background:#eaf0f8'></td><td class='end'><span id='pfsec_${sc}_cnt'>0</span></td><td class='end'><span id='pfsec_${sc}_avgkg'>0</span></td>${hasFday()?"<td></td>":""}<td class='end'><span id='pfsec_${sc}_feed'>0</span></td><td class='end'><span id='pfsec_${sc}_avgprice'>0</span></td><td class='end'><span id='pfsec_${sc}_amt'>0</span></td><td></td></tr>`;
   }
-  h+=`<tr><td class='pfstick' style='padding:6px 4px;background:#fff'><button type='button' class='btn manage' data-pfadd='${sect}' style='padding:4px 8px;font-size:12px;white-space:nowrap'>＋ 추가</button></td><td colspan='7' style='background:#fff;text-align:left;color:#64748b;font-size:11px'>${addLabel} 추가</td></tr>`;
+  h+=`<tr><td class='pfstick' style='padding:6px 4px;background:#fff'><button type='button' class='btn manage' data-pfadd='${sect}' style='padding:4px 8px;font-size:12px;white-space:nowrap'>＋ 추가</button></td><td colspan='${hasFday()?8:7}' style='background:#fff;text-align:left;color:#64748b;font-size:11px'>${addLabel} 추가</td></tr>`;
   return h;
 }
 function buildFeedPerheadCattle(){
   pfInit();
-  let h="<tr><th class='pfname'>사료명</th><th class='cgub'>사육구분</th><th>마리수<br><span class='sub'>두</span></th><th>1일섭취량<br><span class='sub'>kg/두·일</span></th><th>급여량<br><span class='sub'>kg</span></th><th>단가<br><span class='sub'>원/kg</span></th><th>금액<br><span class='sub'>원</span></th><th>비고</th></tr>";
+  let h="<tr><th class='pfname'>사료명</th><th class='cgub'>사육구분</th><th>마리수<br><span class='sub'>"+headU()+"</span></th><th>1일섭취량<br><span class='sub'>kg/"+headU()+"·일</span></th>"+(hasFday()?"<th>사육일<br><span class='sub'>일</span></th>":"")+"<th>급여량<br><span class='sub'>kg</span></th><th>단가<br><span class='sub'>원/kg</span></th><th>금액<br><span class='sub'>원</span></th><th>비고</th></tr>";
   h+=pfSectionHtml("conc","■ 농후사료");
   if(ROUGH_SPECIES.indexOf(KIND)>=0) h+=pfSectionHtml("rough","■ 조사료");   // 조사료는 소 축종만
-  h+=`<tr><td class='pfstick tot' style='background:#e9eef6'>합계</td><td class='tot' colspan='3' style='background:#e9eef6'></td><td class='end'><span id='pf_feed'>0</span></td><td class='auto'></td><td class='end'><span id='pf_amt'>0</span></td><td></td></tr>`;
-  h+=`<tr><td class='pfstick tot' style='background:#eef6ee'>두당 평균</td><td class='tot' colspan='3' style='background:#eef6ee'><span class='sub' style='font-weight:400'>(사육 <span id='pf_hc'>0</span>두)</span></td><td class='end'><span id='pf_phfeed'>0</span></td><td class='auto'></td><td class='end'><span id='pf_phamt'>0</span></td><td></td></tr>`;
+  h+=`<tr><td class='pfstick tot' style='background:#e9eef6'>합계</td><td class='tot' colspan='${hasFday()?4:3}' style='background:#e9eef6'></td><td class='end'><span id='pf_feed'>0</span></td><td class='auto'></td><td class='end'><span id='pf_amt'>0</span></td><td></td></tr>`;
+  h+=`<tr><td class='pfstick tot' style='background:#eef6ee'>${headU()}당 평균</td><td class='tot' colspan='${hasFday()?4:3}' style='background:#eef6ee'><span class='sub' style='font-weight:400'>(사육 <span id='pf_hc'>0</span>${headU()})</span></td><td class='end'><span id='pf_phfeed'>0</span></td><td class='auto'></td><td class='end'><span id='pf_phamt'>0</span></td><td></td></tr>`;
   $("feedTbl").innerHTML=h; $("feedTbl").classList.add('pfcattle');   // 사료명+사육구분 2열 틀고정
 }
 // [v78] 구분별 섭취량 마리수: 사용자가 수정했으면 그 값, 아니면 대소동물 마리수(endOf)
-function pfCntOf(ln,cid){ return (ln&&ln.cntMan&&ln.cnt!==""&&ln.cnt!=null)?(+ln.cnt||0):endOf(M,cid); }
+function pfCntOf(ln,cid){ return (ln&&ln.cntMan&&ln.cnt!==""&&ln.cnt!=null)?(+ln.cnt||0):pfHead(cid); }
+// [v130] 자동 마리수: 월말. 육계는 그 달에 모두 출하하면 월말이 0이 되므로, 이때는 월초+구입+편입을 쓴다
+function pfHead(cid){ const e=endOf(M,cid); if(KIND!=="broiler"||e>0) return e; const v=M.inv[cid]||{}; return (+v.begin||0)+(+v.buy||0)+(+v.in||0); }
+// [v130] 육계만 사육일(fday)로 급여량을 계산한다. 비우거나 0이면 월일수
+function hasFday(){ return KIND==="broiler"; }
+function pfDays(o,k,days){ const d=hasFday()?(+((o||{})[k])||0):0; return d>0?d:days; }
 // perFeed 라인 계산(양방향): 급여량 입력→1일섭취 역산, 금액 입력→단가 역산
 function pfLineCalc(ln,cnt,days){
   let kg,feed,price,amt;
@@ -1422,16 +1534,16 @@ function pfLineCalc(ln,cnt,days){
 function setFeedInVal(id,v){ const el=$(id); if(el && document.activeElement!==el) el.value=fmtCommaStr(Math.round(v)); }
 // 사료명 소계: 줄(사육구분)에 값 있으면 자동집계, 모두 비면 소계 직접입력값(전체계산) 사용
 function pfTypeTotals(ft,days){
-  let tFeed=0,tAmt=0,tCnt=0; CATS.forEach(c=>{ const ln=ft.lines[c.id]||{}; const cnt=pfCntOf(ln,c.id); const R=pfLineCalc(ln,cnt,days); tFeed+=R.feed; if(R.feed>0)tCnt+=cnt; tAmt+=R.amt; });   // [v78] 편집 마리수 반영
-  if(tFeed>0||tAmt>0){ const kg=(tCnt*days>0)?tFeed/(tCnt*days):0; return {feed:tFeed,amt:tAmt,cnt:tCnt,kg:kg,price:tFeed>0?tAmt/tFeed:0,fromLines:true}; }
+  let tFeed=0,tAmt=0,tCnt=0,tHD=0; CATS.forEach(c=>{ const ln=ft.lines[c.id]||{}; const cnt=pfCntOf(ln,c.id), dd=pfDays(ln,"fday",days); const R=pfLineCalc(ln,cnt,dd); tFeed+=R.feed; if(R.feed>0){ tCnt+=cnt; tHD+=cnt*dd; } tAmt+=R.amt; });   // [v78] 편집 마리수 반영
+  if(tFeed>0||tAmt>0){ const kg=(tHD>0)?tFeed/tHD:0; return {feed:tFeed,amt:tAmt,cnt:tCnt,hd:tHD,kg:kg,price:tFeed>0?tAmt/tFeed:0,fromLines:true}; }
   // [v82] 줄 비면 소계 직접입력(전체계산) — 1일섭취량·마리수·급여량·단가·금액 양방향
-  const C=+(ft.socCnt||0);
+  const C=+(ft.socCnt||0); days=pfDays(ft,"socDay",days);   // [v130] 육계 소계 사육일
   let F = ft.socKgMan ? Math.round((+(ft.socKg||0))*C*days) : (+(ft.socFeed||0));   // 1일섭취량+마리수→급여량, 아니면 급여량 직접
   let A,P;
   if(ft.socAmtMan){ A=+(ft.socAmt||0); P=F>0?A/F:(+(ft.socPrice||0)); }              // 급여량+금액→단가
   else { P=+(ft.socPrice||0); A=F*P; }                                               // 급여량+단가→금액
   const K = ft.socKgMan ? (+(ft.socKg||0)) : ((C*days>0 && F>0)?F/(C*days):0);        // 마리수+급여량→1일섭취량
-  return {feed:F,amt:A,cnt:C,kg:K,price:P,fromLines:false};
+  return {feed:F,amt:A,cnt:C,hd:C*days,kg:K,price:P,fromLines:false};
 }
 // 돼지 구분별섭취량 일반 행(양방향): 급여량→1일섭취 역산, 금액→단가 역산
 function intakeLineCalc(d,cnt,days){
@@ -1446,13 +1558,14 @@ function recalcPerheadCattle(){
   pfInit();
   const days=daysIn(year,month); let TF=0,TA=0;
   ["conc","rough"].forEach(sect=>{
-    let secFeed=0,secAmt=0,secCnt=0;
+    let secFeed=0,secAmt=0,secCnt=0,secHD=0;
     (M.perFeed[sect]||[]).forEach(ft=>{
       let tFeed=0,tCnt=0,tAmt=0;
-      CATS.forEach(c=>{ const ln=ft.lines[c.id]||{}; const cnt=pfCntOf(ln,c.id); const R=pfLineCalc(ln,cnt,days);
+      CATS.forEach(c=>{ const ln=ft.lines[c.id]||{}; const cnt=pfCntOf(ln,c.id); const R=pfLineCalc(ln,cnt,pfDays(ln,"fday",days));
         const cntEl=$("pfcnt_"+ft.id+"_"+c.id); if(cntEl && !ln.cntMan && document.activeElement!==cntEl) cntEl.value=cnt;   // [v78] 자동(미수정)이면 대소동물 마리수 표시(수정하면 그 값 유지)
         setFeedInVal("pffeed_"+ft.id+"_"+c.id, R.feed);
         setFeedInVal("pfamt_"+ft.id+"_"+c.id, R.amt);
+        if(hasFday()){ if(ln.feedMan) ln.kg=R.kg; if(ln.amtMan) ln.price=R.price; }   // [v130] 육계: 역산값을 저장해 다음 달로 바르게 이월
         if(ln.feedMan){ const kgEl=document.querySelector(`input[data-pf='${sect}:${ft.id}:${c.id}'][data-pff='kg']`); if(kgEl && document.activeElement!==kgEl) kgEl.value=Math.round(R.kg*100)/100; }   // 급여량 입력→1일섭취량 역산 표시
         if(ln.amtMan){ const prEl=document.querySelector(`input[data-pf='${sect}:${ft.id}:${c.id}'][data-pff='price']`); if(prEl && document.activeElement!==prEl) prEl.value=fmtCommaStr(Math.round(R.price)); }   // 금액 입력→단가 역산 표시
         tFeed+=R.feed; if(R.feed>0) tCnt+=cnt; tAmt+=R.amt;   // [v78] 소계 마리수·1일섭취량은 실제 급여된(급여량>0) 사육구분만 합산
@@ -1460,15 +1573,16 @@ function recalcPerheadCattle(){
       const T=pfTypeTotals(ft,days);   // 줄 합계 우선, 비면 소계 직접입력(양방향)
       const sccEl=document.querySelector(`input[data-pfsoc='${sect}:${ft.id}:cnt']`); if(sccEl && document.activeElement!==sccEl) sccEl.value=fmtCommaStr(Math.round(T.cnt||0));   // [v82] 소계 마리수 input
       const sckEl=document.querySelector(`input[data-pfsoc='${sect}:${ft.id}:kg']`); if(sckEl && document.activeElement!==sckEl) sckEl.value=Math.round((T.kg||0)*100)/100;   // [v82] 소계 1일섭취량 input
+      if(hasFday()){ const scdEl=document.querySelector(`input[data-pfsoc='${sect}:${ft.id}:day']`); if(scdEl && document.activeElement!==scdEl) scdEl.value=T.fromLines?(T.cnt>0?Math.round(T.hd/T.cnt*10)/10:0):pfDays(ft,"socDay",days); }   // [v130] 소계 사육일
       setFeedInVal("pfsc_"+ft.id+"_feed", T.feed);   // 소계 급여량 input
       setFeedInVal("pfsc_"+ft.id+"_amt", T.amt);     // 소계 금액 input
       const avgPrice=(T.price!=null)?T.price:(T.feed>0?T.amt/T.feed:0);
       const scpEl=document.querySelector(`input[data-pfsoc='${sect}:${ft.id}:price']`); if(scpEl && document.activeElement!==scpEl) scpEl.value=fmtCommaStr(Math.round(avgPrice));
-      secFeed+=T.feed; secAmt+=T.amt; secCnt+=(+T.cnt||0);   // [v115] 사료별 소계 마리수 합산
+      secFeed+=T.feed; secAmt+=T.amt; secCnt+=(+T.cnt||0); secHD+=(+T.hd||0);   // [v115] 사료별 소계 마리수 합산
     });
     const sc=(sect==="conc")?"c":"r";
     if($("pfsec_"+sc+"_cnt"))$("pfsec_"+sc+"_cnt").textContent=nf(secCnt);   // [v115] 마리수 합계(각 사료별 소계 합)
-    if($("pfsec_"+sc+"_avgkg"))$("pfsec_"+sc+"_avgkg").textContent=(secCnt*days>0)?(Math.round(secFeed/(secCnt*days)*100)/100):0;   // [v115] 1일섭취량=급여량합/(마리수합×일수)
+    if($("pfsec_"+sc+"_avgkg"))$("pfsec_"+sc+"_avgkg").textContent=(secHD>0)?(Math.round(secFeed/secHD*100)/100):0;   // [v115] 1일섭취량=급여량합/(마리수합×일수)
     if($("pfsec_"+sc+"_feed"))$("pfsec_"+sc+"_feed").textContent=nf(secFeed);
     if($("pfsec_"+sc+"_avgprice"))$("pfsec_"+sc+"_avgprice").textContent=nf(secFeed>0?Math.round(secAmt/secFeed):0);
     if($("pfsec_"+sc+"_amt"))$("pfsec_"+sc+"_amt").textContent=nf(secAmt);
@@ -1476,7 +1590,7 @@ function recalcPerheadCattle(){
   });
   if($("pf_feed"))$("pf_feed").textContent=nf(TF);
   if($("pf_amt"))$("pf_amt").textContent=nf(TA);
-  const hc=CATS.reduce((a,c)=>a+endOf(M,c.id),0);
+  const hc=CATS.reduce((a,c)=>a+pfHead(c.id),0);
   if($("pf_hc"))$("pf_hc").textContent=nf(hc);
   if($("pf_phfeed"))$("pf_phfeed").textContent=nf(hc>0?Math.round(TF/hc):0);
   if($("pf_phamt"))$("pf_phamt").textContent=nf(hc>0?Math.round(TA/hc):0);
@@ -1566,11 +1680,11 @@ function buildFeed(){
   const lead=1+dataCols;      // 사료+데이터
   const cols=lead+5;          // +월투입+단가+월금액+비고+액션
   let hdrRow="<tr><th class='rc'>사료</th>";
-  if(cat){ FEEDGRP.forEach(([,l])=>hdrRow+=`<th>${l}<br><span class='sub'>kg/두·일</span></th>`); }
-  else { hdrRow+="<th>먹는량<br><span class='sub'>kg/두·일</span></th>"; }
+  if(cat){ FEEDGRP.forEach(([,l])=>hdrRow+=`<th>${l}<br><span class='sub'>kg/${headU()}·일</span></th>`); }
+  else { hdrRow+=`<th>먹는량<br><span class='sub'>kg/${headU()}·일</span></th>`; }
   hdrRow+="<th>월투입<br><span class='sub'>kg</span></th><th>단가<br><span class='sub'>원/kg</span></th><th>월금액<br><span class='sub'>원</span></th><th>비고</th><th>추가<br>삭제</th></tr>";
   let h=hdrRow;
-  if(cat){ h+="<tr class='cntrow'><td class='rc'>적용 마리수(두)</td>"; FEEDGRP.forEach(([k])=>h+=`<td class='auto'><span id='gcnt_${k}'>0</span></td>`); h+="<td></td><td></td><td></td><td></td><td></td></tr>"; }
+  if(cat){ h+=`<tr class='cntrow'><td class='rc'>적용 마리수(${headU()})</td>`; FEEDGRP.forEach(([k])=>h+=`<td class='auto'><span id='gcnt_${k}'>0</span></td>`); h+="<td></td><td></td><td></td><td></td><td></td></tr>"; }
   const spc=(n,st)=>n>0?`<td colspan='${n}'${st?` style='${st}'`:""}></td>`:"";   // 고정 라벨 뒤 빈 칸(스티키+colspan 버그 회피)
   h+=`<tr><td class='rc' style='background:#eef3fb;color:#1a365d'>■ 농후사료</td>${spc(cols-1,'background:#eef3fb')}</tr>`;
   h+=feedTypeBlocks("c",CONC,cat,lead);
@@ -1766,7 +1880,7 @@ document.addEventListener("input",e=>{
       else if(f==="ratio1"){ const v=Math.max(0,Math.min(100,PV(el))); r.ratio1=v; r.ratio2=100-v; const o=$("cr2_"+r.id); if(o&&document.activeElement!==o)o.value=r.ratio2; }   // 비육용/산란계 입력→번식용/육성계 자동
       else if(f==="ratio2"){ const v=Math.max(0,Math.min(100,PV(el))); r.ratio2=v; r.ratio1=100-v; const o=$("cr1_"+r.id); if(o&&document.activeElement!==o)o.value=r.ratio1; }   // 반대도 가능
       recalcCost(); autosave(); } }
-  else if(el.dataset.fl){ const fl=(M.poultryFlocks||[]).find(x=>x.id===el.dataset.fl); if(fl){ const f=el.dataset.flf; fl[f]=(f==="note")?el.value:(PV(el)); recalc(); autosave(); } }
+  else if(el.dataset.fl){ const fl=(M.poultryFlocks||[]).find(x=>x.id===el.dataset.fl); if(fl){ const f=el.dataset.flf; fl[f]=(f==="note")?el.value:(PV(el)); if(fl.src){ const blank=String(el.value).trim()===""; if(f==="begin") fl.beginMan=!blank; else if(f==="y"||f==="m"||f==="d") fl.dateMan=true; } recalc(); autosave(); } }
   else if(el.dataset.cat){ const cid=el.dataset.cat, f=el.dataset.f; M.inv[cid][f]=PV(el); if(f==="out") applyEdge(cid); else if(f==="in") applyEdgeReverse(cid); recalc(); autosave(); }
   else if(el.dataset.herd){ M.herd[el.dataset.herd]=PV(el);
     if(el.dataset.herd==="firstcalf" && M.inv.heifer && M.inv[FIRSTCALF]){ // 초임분만 → 초임우 편입−·경산우 편입+ 자동 채움(수정 가능)
@@ -1816,6 +1930,7 @@ document.addEventListener("input",e=>{
       const ft=((M.perFeed&&M.perFeed[sect])||[]).find(x=>x.id===ftid);
       if(ft){ if(f==="feed"){ ft.socFeed=PV(el); ft.socFeedMan=true; ft.socKgMan=false; }
         else if(f==="kg"){ ft.socKg=PV(el); ft.socKgMan=true; ft.socFeedMan=false; }   // [v82] 소계 1일섭취량 직접입력
+        else if(f==="day"){ ft.socDay=PV(el); }                                          // [v130] 육계 소계 사육일
         else if(f==="cnt"){ ft.socCnt=PV(el); }                                          // [v82] 소계 마리수 직접입력
         else if(f==="price"){ ft.socPrice=PV(el); ft.socAmtMan=false; }
         else if(f==="amt"){ ft.socAmt=PV(el); ft.socAmtMan=true; }
@@ -1826,8 +1941,8 @@ function ledgerSet(el){
   const r=(M.ledgerRows||[]).find(x=>x.id===el.dataset.lrow); if(!r) return;
   const f=el.dataset.f; const numF=["bQty","bWt","bAge","bA","bB","sQty","sWt","sAge","sA","sB","days","gain"];
   r[f]= numF.indexOf(f)>=0 ? (PV(el)) : el.value;
-  if(f==="sA") r._sAMan=true; else if(f==="sB") r._sBMan=true; else if(f==="bA") r._bAMan=true; else if(f==="bB") r._bBMan=true; else if(f==="bWt") r._bWtMan=true; else if(f==="sWt") r._sWtMan=true;   // 사용자 직접 입력 → 자동값 중단
-  if(f==="buyDate"||f==="date"){ const dd=ledgerDaysFromDates(r); if(dd!=null) r.days=dd; }   // [v79] 구입당시일자·판매일자 수정 → 사육일수 재계산(→일당증체도 recalcLedger서 반영)
+  if(f==="sA") r._sAMan=true; else if(f==="sB") r._sBMan=true; else if(f==="bA") r._bAMan=true; else if(f==="bB") r._bBMan=true; else if(f==="bWt") r._bWtMan=true; else if(f==="sWt") r._sWtMan=true; else if(f==="sAge") r._sAgeAuto=false;   // 사용자 직접 입력 → 자동값 중단
+  if(f==="buyDate"||f==="date"){ const dd=ledgerDaysFromDates(r); if(dd!=null){ r.days=dd; if(r._sAgeAuto){ r.sAge=dd; setLedgerInput(r,"sAge",dd); } } if(KIND==="broiler"&&f==="date"&&(r._mktB||r._mktS)) applyBroilerPrices(r); }   // [v79] 구입당시일자·판매일자 수정 → 사육일수 재계산(→일당증체도 recalcLedger서 반영)
   if(f==="cat"||f==="codeSel"||f==="sGubun"||f==="bGubun"){ applyLedgerDefaults(r); buildLedger(); }
   recalcLedger(); autosave();
 }
@@ -1857,7 +1972,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#costAdd")){ if(!Array.isArray(M.costRows))M.costRows=[]; M.costRows.push(newCostRow()); buildCost(); recalcCost(); autosave(); return; }   // ⑥ 생산비 행 추가
   const cstd=e.target.closest("[data-costdel]"); if(cstd){ if(!confirm("생산비 투입내역 1건을 삭제하시겠습니까?"))return; M.costRows=(M.costRows||[]).filter(x=>x.id!==cstd.dataset.costdel); buildCost(); recalcCost(); autosave(); return; }   // ⑥ 생산비 행 삭제(확인)
   const fka=e.target.closest("[data-flkadd]"); if(fka){ if(!Array.isArray(M.poultryFlocks))M.poultryFlocks=[]; M.poultryFlocks.push(newFlock(fka.dataset.flkadd)); buildInv(); recalc(); autosave(); return; }
-  const fkd=e.target.closest("[data-flkdel]"); if(fkd){ M.poultryFlocks=(M.poultryFlocks||[]).filter(x=>x.id!==fkd.dataset.flkdel); buildInv(); recalc(); autosave(); return; }
+  const fkd=e.target.closest("[data-flkdel]"); if(fkd){ const dl=(M.poultryFlocks||[]).find(x=>x.id===fkd.dataset.flkdel); if(dl&&dl.src){ (M.flkSkip=M.flkSkip||[]).push(dl.src); }   /* [v130] 지운 이월 무리는 다시 넣지 않음 */ M.poultryFlocks=(M.poultryFlocks||[]).filter(x=>x.id!==fkd.dataset.flkdel); buildInv(); recalc(); autosave(); return; }
   const a=e.target.closest("[data-add]"), d=e.target.closest("[data-del]");
   const db=e.target.closest("[data-dellrow]");
   const dcl=e.target.closest("[data-clearledger]");
@@ -1881,21 +1996,36 @@ if($("pdApply")) $("pdApply").addEventListener("click",applyPigDef);
 if($("pdReset")) $("pdReset").addEventListener("click",resetPigDef);
 ["pd_jajogeum","pd_salebi"].forEach(id=>{ if($(id)) $(id).addEventListener("input",pdSaleCostSum); });
 // 구성기반(젖소 등) 기본값 팝업 — defGroups로 동적 생성
-function gdFields(g){ const f=[["wt","체중(kg)"],["age","축령"],["amt","금액(원/두)"],["cost",g.cost||"판매시비용(원/두)"]]; return f.map(([k,l])=>{ const money=(k==="amt"||k==="cost"); return `<label>${l}<input id='gd_${g.cat}_${g.side}_${k}' type='${money?"text":"number"}' inputmode='numeric'${money?" class='cma'":""}></label>`; }).join(""); }
+// [v130] 육계 판매만 1kg 단가(kgp) 칸을 더한다. 금액 = 체중 × 1kg 단가(양방향)
+function gdKeys(g){ return (KIND==="broiler"&&g.side==="sell")?["wt","age","kgp","amt","cost"]:["wt","age","amt","cost"]; }
+function gdFields(g){ const br=(KIND==="broiler"), U=headU(), cost=g.cost||"판매시비용(원/두)";
+  const lab=br?{wt:"수당 체중(kg)",age:"축령(일)",kgp:"1kg 단가(원/kg)",amt:g.side==="buy"?"병아리 1마리 가격(원/수)":"수당 금액(원/수)",cost:cost+"(원/수)"}:{wt:"체중(kg)",age:"축령",amt:"금액(원/"+U+")",cost:cost};
+  return gdKeys(g).map(k=>{ const money=(k==="amt"||k==="cost"||k==="kgp"), ph=br?(k==="amt"||k==="kgp"?" placeholder='비우면 조회가격'":(k==="age"&&g.side==="sell"?" placeholder='비우면 자동계산'":"")):""; return `<label>${lab[k]}<input id='gd_${g.cat}_${g.side}_${k}' type='${money?"text":"number"}' inputmode='${br&&k==="wt"?"decimal":"numeric"}'${br&&k==="wt"?" step='0.01' min='0'":""}${money?" class='cma'":""}${ph}></label>`; }).join(""); }
+function gdLink(e){   // 체중·1kg 단가·수당 금액 자동 연결
+  const m=/^gd_(.+)_sell_(wt|kgp|amt)$/.exec(e.target.id||""); if(!m||KIND!=="broiler") return;
+  const el=k=>$("gd_"+m[1]+"_sell_"+k), w=PV(el("wt")), p=PV(el("kgp")), a=PV(el("amt")), set=(k,v)=>{ el(k).value=fmtCommaStr(v); };
+  if(m[2]==="amt"){ if(w>0) el("kgp").value=a>0?fmtCommaStr(Math.round(a/w)):""; }
+  else if(w>0&&p>0) set("amt",Math.round(w*p));
+  else if(m[2]==="wt"&&w>0&&a>0) set("kgp",Math.round(a/w));
+  else if(m[2]==="kgp"&&w>0) el("amt").value="";
+}
+if($("gdBody")) $("gdBody").addEventListener("input",gdLink);
 function openGDefModal(){
   const groups=CFG.defGroups||[], D=speciesDefaults();
   $("gdTitle").textContent="⚙️ "+KLABEL+" 기본값";
+  if($("gdHint")){ const h=$("gdHint"); if(!h.dataset.o) h.dataset.o=h.innerHTML;   // [v130] 육계는 비운 금액을 조회한 산지가격으로 채운다
+    h.innerHTML=(KIND==="broiler")?"값을 넣으면 자동생성 때 <b>1마리 값 × 수량</b>으로 계산하고 다음 달로 이월합니다. <b>금액을 비우면 조회한 산지가격</b>을 씁니다. 판매 금액은 <b>체중 × 1kg 단가</b>입니다.":h.dataset.o; }
   $("gdBody").innerHTML=groups.map(g=>`<div class='msec'><div class='mst'>${g.t}</div><div class='pdgrid'>${gdFields(g)}</div></div>`).join("");
-  groups.forEach(g=>["wt","age","amt","cost"].forEach(k=>{ const id="gd_"+g.cat+"_"+g.side+"_"+k, el=$(id); if(el) el.value=(D[g.cat+"_"+g.side+"_"+k]!=null?D[g.cat+"_"+g.side+"_"+k]:""); }));
+  groups.forEach(g=>gdKeys(g).forEach(k=>{ const id="gd_"+g.cat+"_"+g.side+"_"+k, el=$(id); if(el) { const v=D[g.cat+"_"+g.side+"_"+k]; el.value=(v==null||(KIND==="broiler"&&!+v))?"":v; } }));
   fmtCma($("gDefModal"));
   if($("gdMsg"))$("gdMsg").textContent=""; $("gDefModal").hidden=false;
 }
 function closeGDefModal(){ $("gDefModal").hidden=true; }
 function applyGDef(){ const groups=CFG.defGroups||[], DKEY=KIND+"Defaults"; if(!M[DKEY])M[DKEY]={};
-  groups.forEach(g=>["wt","age","amt","cost"].forEach(k=>{ const el=$("gd_"+g.cat+"_"+g.side+"_"+k); if(el) M[DKEY][g.cat+"_"+g.side+"_"+k]=PV(el); }));
+  groups.forEach(g=>gdKeys(g).forEach(k=>{ const el=$("gd_"+g.cat+"_"+g.side+"_"+k); if(el) M[DKEY][g.cat+"_"+g.side+"_"+k]=PV(el); }));
   autosave(); recalc(); buildLedger(); recalcLedger(); if($("gdMsg"))$("gdMsg").textContent="저장되었습니다. (이후 새 행·자동생성에 반영, 다음 달로 이월)"; toast("저장되었습니다");
 }
-function resetGDef(){ const groups=CFG.defGroups||[], DV=CFG.defValues||{}, hasDV=Object.keys(DV).length>0; groups.forEach(g=>["wt","age","amt","cost"].forEach(k=>{ const el=$("gd_"+g.cat+"_"+g.side+"_"+k); if(el){ const dv=DV[g.cat+"_"+g.side+"_"+k]; el.value=(dv!=null?dv:""); } })); fmtCma($("gDefModal")); if($("gdMsg"))$("gdMsg").textContent=(hasDV?"기본값으로 되돌렸습니다.":"모두 비웠습니다.")+" ‘적용’을 눌러 저장하세요."; }
+function resetGDef(){ const groups=CFG.defGroups||[], DV=CFG.defValues||{}, hasDV=Object.keys(DV).length>0; groups.forEach(g=>gdKeys(g).forEach(k=>{ const el=$("gd_"+g.cat+"_"+g.side+"_"+k); if(el){ const dv=DV[g.cat+"_"+g.side+"_"+k]; el.value=(dv!=null?dv:""); } })); fmtCma($("gDefModal")); if($("gdMsg"))$("gdMsg").textContent=(hasDV?"기본값으로 되돌렸습니다.":"모두 비웠습니다.")+" ‘적용’을 눌러 저장하세요."; }
 if($("gDefBtn")) $("gDefBtn").addEventListener("click",openGDefModal);
 if($("gdClose")) $("gdClose").addEventListener("click",closeGDefModal);
 if($("gdApply")) $("gdApply").addEventListener("click",applyGDef);
@@ -2095,7 +2225,7 @@ $("feedCarry").addEventListener("click",()=>{
   if(prev.intake){ M.intake={}; Object.keys(prev.intake).forEach(k=>{ const s=prev.intake[k]||{}; M.intake[k]={kg:s.kg||0,price:s.price||0,cnt:0,feed:0,feedMan:false,amt:0,amtMan:false,note:s.note||""}; }); }
   if(prev.perFeed){ try{ M.perFeed=JSON.parse(JSON.stringify(prev.perFeed)); }catch(e){}
     // [v115d] 마리수는 이 달 기준으로 다시 계산(전월 마리수 이월 안 함). 1일섭취량(kg)·단가(price)는 이월 → 급여량·금액은 그 값으로 재계산
-    ["conc","rough"].forEach(s=>{ (M.perFeed[s]||[]).forEach(ft=>{ ft.socCnt=0; if(ft.lines){ Object.keys(ft.lines).forEach(cid=>{ const ln=ft.lines[cid]; if(ln){ ln.cnt=0; ln.cntMan=false; ln.feedMan=false; ln.amtMan=false; } }); } }); });
+    ["conc","rough"].forEach(s=>{ (M.perFeed[s]||[]).forEach(ft=>{ ft.socCnt=0; ft.socDay=0; if(ft.lines){ Object.keys(ft.lines).forEach(cid=>{ const ln=ft.lines[cid]; if(ln){ ln.cnt=0; ln.cntMan=false; ln.fday=0; ln.feedMan=false; ln.amtMan=false; } }); } }); });
   }
   buildFeed(); syncBasisUI(); recalc(); autosave(); toast("전월 사료비 투입내역을 가져왔습니다");
 });
@@ -2154,6 +2284,8 @@ function setSpecies(id){
   if($("herdNote")) $("herdNote").innerHTML = (KIND==="pig")
     ? "※ 여기 <b>초임돈·경산돈</b>은 <b>이 달 분만한</b> 두수입니다(모돈 합계 = 초임돈 + 경산돈). 사료비(구분별 섭취량)의 <b>경산 마리수</b>는 <b>대·소동물 모돈수 − 초임돈</b>으로, <b>초임 마리수</b>는 여기 초임돈 수로 계산됩니다. <b>인공수정료</b>는 ⚙️에서 기본 단가를 바꿀 수 있습니다."
     : "※ <b>초임분만</b>을 입력하면 <b>초임우 편입−</b> / <b>경산우 편입+</b> 칸에 자동으로 채워집니다(직접 수정 가능). 총분만 = 초임분만 + 경산분만.";
+  document.querySelectorAll(".hdU").forEach(x=>{ x.textContent=headU(); });   // [v130] 두/수
+  if($("feedFormula")) $("feedFormula").textContent=(KIND==="broiler")?"(1일섭취량 × 마리수 × 사육일)":"(먹는량 × 마리수 × 월일수)";
   if($("ledgerCodes")) $("ledgerCodes").textContent=`구입부호 ${CFG.spBuy} · 판매부호 ${CFG.spSell}`;
   refreshFarmList(); loadMonth(); updateHeaderInfo();
 }
@@ -2260,14 +2392,14 @@ function __dudangOpenHandoff(){
       "<label style='display:block;font-size:12px;color:#718096;margin:8px 0 2px'>품명(사육구분)</label>"+
       "<select id='_aiCat' style='"+inpCss+"'>"+catOpts+"</select>"+
       "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>"+
-        "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>수량(두)</label><input id='_aiQty' inputmode='decimal' style='"+inpCss+"' value='"+(h.qty!=null?h.qty:"")+"'></div>"+
-        "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>두당 체중(kg)</label><input id='_aiWt' inputmode='decimal' style='"+inpCss+"' value='"+(h.wt!=null?h.wt:"")+"'></div>"+
+        "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>수량("+headU()+")</label><input id='_aiQty' inputmode='decimal' style='"+inpCss+"' value='"+(h.qty!=null?h.qty:"")+"'></div>"+
+        "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>"+headU()+"당 체중(kg)</label><input id='_aiWt' inputmode='decimal' style='"+inpCss+"' value='"+(h.wt!=null?h.wt:"")+"'></div>"+
         "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>축령(개월)</label><input id='_aiAge' inputmode='decimal' style='"+inpCss+"' value='"+(h.age!=null?h.age:"")+"'></div>"+
         "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>일자(일)</label><input id='_aiDate' inputmode='decimal' style='"+inpCss+"' value='"+(h.date!=null?h.date:"")+"'></div>"+
         "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>금액 A(총액 원)</label><input id='_aiA' inputmode='decimal' style='"+inpCss+"' value='"+(h.amountA!=null?h.amountA:"")+"'></div>"+
         "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>"+(side==="sell"?"판매시비용":"구입시비용")+" B(총액 원)</label><input id='_aiB' inputmode='decimal' style='"+inpCss+"' value='"+(h.costB!=null?h.costB:"")+"'></div>"+
       "</div>"+
-      "<div style='font-size:11.5px;color:#a0aec0;margin-top:8px;line-height:1.4'>※ 체중은 <b>두당</b>, 금액은 <b>총액</b> 기준입니다. 값을 확인·수정한 뒤 입력하세요. (계산·요약은 프로그램이 재확인)</div>"+
+      "<div style='font-size:11.5px;color:#a0aec0;margin-top:8px;line-height:1.4'>※ 체중은 <b>"+headU()+"당</b>, 금액은 <b>총액</b> 기준입니다. 값을 확인·수정한 뒤 입력하세요. (계산·요약은 프로그램이 재확인)</div>"+
       "</div>"+
       "<div style='padding:12px 16px;border-top:1px solid #edf2f7;display:flex;gap:8px;justify-content:flex-end'>"+
       "<button id='_aiCancel' style='padding:8px 14px;border:1px solid #cbd5e0;background:#fff;border-radius:8px;font-size:14px;cursor:pointer'>취소</button>"+
@@ -2385,7 +2517,7 @@ function __aiHandoffInv(h){
       "</div>"+
       "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>"+
         "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>증감 종류</label><select id='_aiField' style='"+inpCss+"'>"+fieldOpts+"</select></div>"+
-        "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>두수(마리)</label><input id='_aiQty' inputmode='decimal' style='"+inpCss+"' value='"+defQty+"'></div>"+
+        "<div><label style='display:block;font-size:12px;color:#718096;margin-bottom:2px'>"+(isPoultry()?"수(마리)":"두수(마리)")+"</label><input id='_aiQty' inputmode='decimal' style='"+inpCss+"' value='"+defQty+"'></div>"+
       "</div>"+
       "<div id='_aiCurNote' style='font-size:11.5px;color:#a0aec0;margin-top:8px;line-height:1.4'></div>"+
       "</div>"+
