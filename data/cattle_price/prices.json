@@ -2,8 +2,8 @@
  "_안내": "축산물 산지가격 통합 파일(다봄 실측). 소는 top-level data, 그 외 축종은 species.<축종>.data 에 저장. 단위는 축종마다 다름.",
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
- "latestDate": "2026-12-22",
- "updatedAt": "2026-12-24T01:11:43+09:00",
+ "latestDate": "2026-12-23",
+ "updatedAt": "2026-12-25T01:01:37+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -7728,23 +7728,23 @@
   "2026-12-22": {
    "prices": {
     "largeCow600kg": {
-     "price": null,
+     "price": 7073,
      "previousPrice": 7028
     },
     "femaleCalf4to5": {
-     "price": null,
+     "price": 3810,
      "previousPrice": 3810
     },
     "maleCalf4to5": {
-     "price": null,
+     "price": 4022,
      "previousPrice": 4074
     },
     "femaleCalf6to7": {
-     "price": null,
+     "price": 3460,
      "previousPrice": 3444
     },
     "maleCalf6to7": {
-     "price": null,
+     "price": 4913,
      "previousPrice": 4940
     },
     "hanwooAverage600kg": {
@@ -7762,6 +7762,46 @@
     "beefCattleAverage600kg": {
      "price": 4455,
      "previousPrice": 3765
+    }
+   }
+  },
+  "2026-12-23": {
+   "prices": {
+    "largeCow600kg": {
+     "price": 6998,
+     "previousPrice": 7073
+    },
+    "femaleCalf4to5": {
+     "price": 3810,
+     "previousPrice": 3810
+    },
+    "maleCalf4to5": {
+     "price": 4022,
+     "previousPrice": 4022
+    },
+    "femaleCalf6to7": {
+     "price": 3462,
+     "previousPrice": 3460
+    },
+    "maleCalf6to7": {
+     "price": 4908,
+     "previousPrice": 4913
+    },
+    "hanwooAverage600kg": {
+     "price": 8276,
+     "previousPrice": 8332
+    },
+    "hanwooSteer600kg": {
+     "price": 8828,
+     "previousPrice": 8787
+    },
+    "hanwooBull600kg": {
+     "price": 4203,
+     "previousPrice": 5841
+    },
+    "beefCattleAverage600kg": {
+     "price": 4371,
+     "previousPrice": 4455
     }
    }
   }
@@ -10150,10 +10190,20 @@
        "prevYear": 820
       }
      }
+    },
+    "2026-12-25": {
+     "prices": {
+      "chick": {
+       "price": 420,
+       "previousPrice": 420,
+       "prevMonth": 520,
+       "prevYear": 920
+      }
+     }
     }
    },
-   "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-25",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "acpa_egg": {
    "label": "계란(대한양계협회)",
@@ -146189,7 +146239,7 @@
     }
    },
    "latestDate": "2026-11-30",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "acpa_live": {
    "label": "육계 생계(대한양계협회)",
@@ -185156,7 +185206,405 @@
       }
      }
     },
+    "2026-12-07": {
+     "prices": {
+      "se_l": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "se_m": {
+       "price": 1400,
+       "previousPrice": 1500
+      },
+      "se_s": {
+       "price": 1500,
+       "previousPrice": 1600
+      },
+      "bs_l": {
+       "price": 1350,
+       "previousPrice": 1450
+      },
+      "bs_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "bs_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "dg_l": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "dg_m": {
+       "price": 1400,
+       "previousPrice": 1500
+      },
+      "dg_s": {
+       "price": 1500,
+       "previousPrice": 1600
+      },
+      "gj_l": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "gj_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "gj_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "jj_l": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "jj_m": {
+       "price": 1400,
+       "previousPrice": 1500
+      },
+      "jj_s": {
+       "price": 1500,
+       "previousPrice": 1600
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      }
+     }
+    },
+    "2026-12-08": {
+     "prices": {
+      "se_l": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "se_m": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "se_s": {
+       "price": 1400,
+       "previousPrice": 1500
+      },
+      "bs_l": {
+       "price": 1250,
+       "previousPrice": 1350
+      },
+      "bs_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "bs_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "dg_l": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "dg_m": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "dg_s": {
+       "price": 1400,
+       "previousPrice": 1500
+      },
+      "gj_l": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "gj_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "gj_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "jj_l": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "jj_m": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "jj_s": {
+       "price": 1400,
+       "previousPrice": 1500
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      }
+     }
+    },
+    "2026-12-09": {
+     "prices": {
+      "se_l": {
+       "price": 1100,
+       "previousPrice": 1200
+      },
+      "se_m": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "se_s": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "bs_l": {
+       "price": 1150,
+       "previousPrice": 1250
+      },
+      "bs_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "bs_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "dg_l": {
+       "price": 1100,
+       "previousPrice": 1200
+      },
+      "dg_m": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "dg_s": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "gj_l": {
+       "price": 1100,
+       "previousPrice": 1200
+      },
+      "gj_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "gj_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "jj_l": {
+       "price": 1100,
+       "previousPrice": 1200
+      },
+      "jj_m": {
+       "price": 1200,
+       "previousPrice": 1300
+      },
+      "jj_s": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      }
+     }
+    },
+    "2026-12-10": {
+     "prices": {
+      "se_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "se_m": {
+       "price": 1200,
+       "previousPrice": 1200
+      },
+      "se_s": {
+       "price": 1300,
+       "previousPrice": 1300
+      },
+      "bs_l": {
+       "price": 1150,
+       "previousPrice": 1150
+      },
+      "bs_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "bs_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "dg_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "dg_m": {
+       "price": 1200,
+       "previousPrice": 1200
+      },
+      "dg_s": {
+       "price": 1300,
+       "previousPrice": 1300
+      },
+      "gj_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "gj_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "gj_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "jj_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "jj_m": {
+       "price": 1200,
+       "previousPrice": 1200
+      },
+      "jj_s": {
+       "price": 1300,
+       "previousPrice": 1300
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      }
+     }
+    },
+    "2026-12-11": {
+     "prices": {
+      "se_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "se_m": {
+       "price": 1200,
+       "previousPrice": 1200
+      },
+      "se_s": {
+       "price": 1300,
+       "previousPrice": 1300
+      },
+      "bs_l": {
+       "price": 1150,
+       "previousPrice": 1150
+      },
+      "bs_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "bs_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "dg_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "dg_m": {
+       "price": 1200,
+       "previousPrice": 1200
+      },
+      "dg_s": {
+       "price": 1300,
+       "previousPrice": 1300
+      },
+      "gj_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "gj_m": {
+       "price": null,
+       "previousPrice": null
+      },
+      "gj_s": {
+       "price": null,
+       "previousPrice": null
+      },
+      "jj_l": {
+       "price": 1100,
+       "previousPrice": 1100
+      },
+      "jj_m": {
+       "price": 1200,
+       "previousPrice": 1200
+      },
+      "jj_s": {
+       "price": 1300,
+       "previousPrice": 1300
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      }
+     }
+    },
     "2026-12-23": {
+     "prices": {
+      "se_l": {
+       "price": 1400,
+       "previousPrice": 1100,
+       "prevMonth": 1200,
+       "prevYear": 2300
+      },
+      "se_m": {
+       "price": 1500,
+       "previousPrice": 1200,
+       "prevMonth": 1300,
+       "prevYear": 2400
+      },
+      "se_s": {
+       "price": 1600,
+       "previousPrice": 1300,
+       "prevMonth": 1400,
+       "prevYear": 2500
+      },
+      "bs_l": {
+       "price": null,
+       "previousPrice": 1150
+      },
+      "dg_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "dg_m": {
+       "price": null,
+       "previousPrice": 1200
+      },
+      "dg_s": {
+       "price": null,
+       "previousPrice": 1300
+      },
+      "gj_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "jj_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "jj_m": {
+       "price": null,
+       "previousPrice": 1200
+      },
+      "jj_s": {
+       "price": null,
+       "previousPrice": 1300
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      }
+     }
+    },
+    "2026-12-24": {
      "prices": {
       "se_l": {
        "price": 1400,
@@ -185176,61 +185624,61 @@
        "prevMonth": 1400,
        "prevYear": 2500
       },
-      "bs_l": {
-       "price": null,
-       "previousPrice": 1450
-      },
-      "dg_l": {
-       "price": null,
-       "previousPrice": 1400
-      },
-      "dg_m": {
-       "price": null,
-       "previousPrice": 1500
-      },
-      "dg_s": {
-       "price": null,
-       "previousPrice": 1600
-      },
-      "gj_l": {
-       "price": null,
-       "previousPrice": 1400
-      },
-      "jj_l": {
-       "price": null,
-       "previousPrice": 1400
-      },
-      "jj_m": {
-       "price": null,
-       "previousPrice": 1500
-      },
-      "jj_s": {
-       "price": null,
-       "previousPrice": 1600
-      },
       "cc_l": {
        "price": null,
        "previousPrice": 1400
+      },
+      "bs_l": {
+       "price": null,
+       "previousPrice": 1150
+      },
+      "dg_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "dg_m": {
+       "price": null,
+       "previousPrice": 1200
+      },
+      "dg_s": {
+       "price": null,
+       "previousPrice": 1300
+      },
+      "gj_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "jj_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "jj_m": {
+       "price": null,
+       "previousPrice": 1200
+      },
+      "jj_s": {
+       "price": null,
+       "previousPrice": 1300
       }
      }
     },
-    "2026-12-24": {
+    "2026-12-25": {
      "prices": {
       "se_l": {
-       "price": 1400,
-       "previousPrice": 1300,
+       "price": 1500,
+       "previousPrice": 1400,
        "prevMonth": 1200,
        "prevYear": 2300
       },
       "se_m": {
-       "price": 1500,
-       "previousPrice": 1400,
+       "price": 1600,
+       "previousPrice": 1500,
        "prevMonth": 1300,
        "prevYear": 2400
       },
       "se_s": {
-       "price": 1600,
-       "previousPrice": 1500,
+       "price": 1700,
+       "previousPrice": 1600,
        "prevMonth": 1400,
        "prevYear": 2500
       },
@@ -185240,35 +185688,35 @@
       },
       "bs_l": {
        "price": null,
-       "previousPrice": 1450
+       "previousPrice": 1150
       },
       "dg_l": {
        "price": null,
-       "previousPrice": 1400
+       "previousPrice": 1100
       },
       "dg_m": {
        "price": null,
-       "previousPrice": 1500
+       "previousPrice": 1200
       },
       "dg_s": {
        "price": null,
-       "previousPrice": 1600
+       "previousPrice": 1300
       },
       "gj_l": {
        "price": null,
-       "previousPrice": 1400
+       "previousPrice": 1100
       },
       "jj_l": {
        "price": null,
-       "previousPrice": 1400
+       "previousPrice": 1100
       },
       "jj_m": {
        "price": null,
-       "previousPrice": 1500
+       "previousPrice": 1200
       },
       "jj_s": {
        "price": null,
-       "previousPrice": 1600
+       "previousPrice": 1300
       }
      }
     }
@@ -185324,8 +185772,8 @@
     ]
    ],
    "note": "대한양계협회 기준시세",
-   "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-25",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "chick": {
    "label": "병아리(산란계 초생추)",
@@ -185364,7 +185812,7 @@
     }
    },
    "latestDate": "2026-11",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "chicken": {
    "label": "육계",
@@ -185752,10 +186200,26 @@
        "previousPrice": 5044
       }
      }
+    },
+    "2026-12-24": {
+     "prices": {
+      "origin": {
+       "price": 1300,
+       "previousPrice": 1200
+      },
+      "wholesale": {
+       "price": 3212,
+       "previousPrice": 3176
+      },
+      "retail": {
+       "price": null,
+       "previousPrice": 5046
+      }
+     }
     }
    },
-   "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "egg": {
    "label": "계란(산란계)",
@@ -186143,10 +186607,26 @@
        "previousPrice": 7013
       }
      }
+    },
+    "2026-12-24": {
+     "prices": {
+      "origin": {
+       "price": 4636,
+       "previousPrice": 4653
+      },
+      "wholesale": {
+       "price": 4775,
+       "previousPrice": 4802
+      },
+      "consumer": {
+       "price": null,
+       "previousPrice": 7013
+      }
+     }
     }
    },
-   "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "kpc_chick": {
    "label": "병아리(육계·일별)",
@@ -191023,10 +191503,18 @@
        "previousPrice": 300
       }
      }
+    },
+    "2026-12-24": {
+     "prices": {
+      "chick": {
+       "price": 300,
+       "previousPrice": 300
+      }
+     }
     }
    },
-   "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "kpc_factory": {
    "label": "닭고기 공장도(냉장·벌크)",
@@ -208055,10 +208543,38 @@
        "previousPrice": 2479
       }
      }
+    },
+    "2026-12-24": {
+     "prices": {
+      "h56": {
+       "price": 3600,
+       "previousPrice": 3433
+      },
+      "h78": {
+       "price": 3450,
+       "previousPrice": 3291
+      },
+      "h910": {
+       "price": 3154,
+       "previousPrice": 3000
+      },
+      "h11": {
+       "price": 3032,
+       "previousPrice": 2885
+      },
+      "h12": {
+       "price": 2799,
+       "previousPrice": 2654
+      },
+      "h1316": {
+       "price": 2764,
+       "previousPrice": 2621
+      }
+     }
     }
    },
-   "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "kpc_live": {
    "label": "육계 생계(운반비포함)",
@@ -217807,10 +218323,26 @@
        "previousPrice": 1690
       }
      }
+    },
+    "2026-12-24": {
+     "prices": {
+      "l": {
+       "price": 1690,
+       "previousPrice": 1590
+      },
+      "m": {
+       "price": 1790,
+       "previousPrice": 1690
+      },
+      "s": {
+       "price": 1890,
+       "previousPrice": 1790
+      }
+     }
     }
    },
-   "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "kpc_samgye": {
    "label": "삼계",
@@ -232407,10 +232939,34 @@
        "previousPrice": 2780
       }
      }
+    },
+    "2026-12-24": {
+     "prices": {
+      "h35": {
+       "price": 2380,
+       "previousPrice": 2380
+      },
+      "h40": {
+       "price": 2480,
+       "previousPrice": 2480
+      },
+      "h4555": {
+       "price": 2580,
+       "previousPrice": 2580
+      },
+      "h60": {
+       "price": 2780,
+       "previousPrice": 2780
+      },
+      "h65": {
+       "price": 2880,
+       "previousPrice": 2880
+      }
+     }
     }
    },
-   "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   },
   "pig": {
    "label": "돼지",
@@ -233287,10 +233843,18 @@
        "previousPrice": 5689
       }
      }
+    },
+    "2026-12-23": {
+     "prices": {
+      "avg": {
+       "price": 5580,
+       "previousPrice": 5704
+      }
+     }
     }
    },
-   "latestDate": "2026-12-22",
-   "updatedAt": "2026-12-24T01:11:43+09:00"
+   "latestDate": "2026-12-23",
+   "updatedAt": "2026-12-25T01:01:37+09:00"
   }
  }
 }
