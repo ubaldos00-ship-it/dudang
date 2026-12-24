@@ -3,7 +3,7 @@
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
  "latestDate": "2026-12-23",
- "updatedAt": "2026-12-25T03:10:36+09:00",
+ "updatedAt": "2026-12-25T03:44:10+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -10187,23 +10187,13 @@
        "price": 420,
        "previousPrice": 420,
        "prevMonth": 520,
-       "prevYear": 820
-      }
-     }
-    },
-    "2026-12-25": {
-     "prices": {
-      "chick": {
-       "price": 420,
-       "previousPrice": 420,
-       "prevMonth": 520,
        "prevYear": 920
       }
      }
     }
    },
-   "latestDate": "2026-12-25",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "acpa_egg": {
    "label": "계란(대한양계협회)",
@@ -146239,7 +146229,7 @@
     }
    },
    "latestDate": "2026-11-30",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "acpa_live": {
    "label": "육계 생계(대한양계협회)",
@@ -185607,64 +185597,6 @@
     "2026-12-24": {
      "prices": {
       "se_l": {
-       "price": 1400,
-       "previousPrice": 1400,
-       "prevMonth": 1200,
-       "prevYear": 2300
-      },
-      "se_m": {
-       "price": 1500,
-       "previousPrice": 1500,
-       "prevMonth": 1300,
-       "prevYear": 2400
-      },
-      "se_s": {
-       "price": 1600,
-       "previousPrice": 1600,
-       "prevMonth": 1400,
-       "prevYear": 2500
-      },
-      "cc_l": {
-       "price": null,
-       "previousPrice": 1400
-      },
-      "bs_l": {
-       "price": null,
-       "previousPrice": 1150
-      },
-      "dg_l": {
-       "price": null,
-       "previousPrice": 1100
-      },
-      "dg_m": {
-       "price": null,
-       "previousPrice": 1200
-      },
-      "dg_s": {
-       "price": null,
-       "previousPrice": 1300
-      },
-      "gj_l": {
-       "price": null,
-       "previousPrice": 1100
-      },
-      "jj_l": {
-       "price": null,
-       "previousPrice": 1100
-      },
-      "jj_m": {
-       "price": null,
-       "previousPrice": 1200
-      },
-      "jj_s": {
-       "price": null,
-       "previousPrice": 1300
-      }
-     }
-    },
-    "2026-12-25": {
-     "prices": {
-      "se_l": {
        "price": 1500,
        "previousPrice": 1400,
        "prevMonth": 1200,
@@ -185772,8 +185704,8 @@
     ]
    ],
    "note": "대한양계협회 기준시세",
-   "latestDate": "2026-12-25",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "latestDate": "2026-12-24",
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "chick": {
    "label": "병아리(산란계 초생추)",
@@ -185812,7 +185744,7 @@
     }
    },
    "latestDate": "2026-11",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "chicken": {
    "label": "육계",
@@ -186219,7 +186151,7 @@
     }
    },
    "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "egg": {
    "label": "계란(산란계)",
@@ -186626,7 +186558,7 @@
     }
    },
    "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "kpc_chick": {
    "label": "병아리(육계·일별)",
@@ -191514,7 +191446,7 @@
     }
    },
    "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "kpc_factory": {
    "label": "닭고기 공장도(냉장·벌크)",
@@ -208574,7 +208506,7 @@
     }
    },
    "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "kpc_live": {
    "label": "육계 생계(운반비포함)",
@@ -218342,7 +218274,7 @@
     }
    },
    "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "kpc_samgye": {
    "label": "삼계",
@@ -232966,7 +232898,7 @@
     }
    },
    "latestDate": "2026-12-24",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   },
   "pig": {
    "label": "돼지",
@@ -233854,7 +233786,7 @@
     }
    },
    "latestDate": "2026-12-23",
-   "updatedAt": "2026-12-25T03:10:36+09:00"
+   "updatedAt": "2026-12-25T03:44:10+09:00"
   }
  }
 }
