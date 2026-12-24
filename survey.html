@@ -1,3 +1,4 @@
+<!-- survey.html · 저장: 2026-12-24 14:41 KST · [v132] ② 원장에 '기본값 사용 ON/OFF' 버튼 추가(처음엔 ON, 월별 저장·다음 달 이월). OFF면 기본값은 보관하고 자동생성·행 추가·소이력제 반영에 쓰지 않음 -->
 <!-- survey.html · 저장: 2026-12-24 14:32 KST · [v131] 소 산지가격 자동채움(번식우·비육우·육우): 그 달 안에서 품목별로 값이 있는 마지막 발표일을 사용, 안내문에 실제 기준일 표시 -->
 <!-- survey.html · 저장: 2026-12-24 14:27 KST · [v130] 육계·산란계: (1)전월 월말이 남은 무리의 입추일·월초 자동 이월(12월→1월 포함) (2)② 자동생성을 무리별 입추일 순서로 배열 (3)육계 기본값 설정 추가(처음엔 비어 있음, 비면 조회한 산지가격 사용) (4)육계 사료 '사육일' 칸(급여량=1일섭취량×마리수×사육일) (5)단위 두→수 -->
 <!-- survey.html · 저장: 2026-12-18 03:43 KST · [v123] 손가락 핀치 확대 허용(viewport maximum-scale=5·user-scalable=yes) — 이전 확대잠금 해제. ※iPhone은 글씨 작은 입력칸 포커스 시 자동확대 다시 생길 수 있음(iOS 특성) -->
@@ -242,6 +243,7 @@
       <div class="mst" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">구입 및 편입 ↔ 판매 통합내역 <span class="sub" id="ledgerCodes">구입부호 310 · 판매부호 610</span>
         <button class="btn manage" id="gDefBtn" hidden style="padding:4px 10px;font-size:12px">⚙️ 기본값 설정</button>
         <button class="btn manage" id="pigDefBtn2" hidden style="padding:4px 10px;font-size:12px">⚙️ 기본값 변경</button>
+        <button class="btn" id="defUseBtn" hidden style="padding:4px 10px;font-size:12px"></button>
         <button class="btn manage" id="genLedger" style="padding:4px 10px;font-size:12px">🔄 자동생성</button>
         <button class="btn reset" id="addLedger" style="padding:4px 10px;font-size:12px">＋ 행 추가</button>
         <button class="btn del" id="clearLedger" style="padding:4px 10px;font-size:12px">🧹 초기화</button>
@@ -553,6 +555,7 @@ function codeOptions(r){
   return opts;
 }
 function buildLedger(){
+  syncDefUse();
   const rows=M.ledgerRows||[];
   rows.forEach(r=>{ if(!r.codeSel){ const hb=(+r.bQty>0), hs=(+r.sQty>0); r.codeSel=(hb&&hs)?"both":(hs&&!hb)?"sell":"buy"; } });
   const noBB=!!(CFG.noBuyBack||CFG.hasHerd);   // 구입당시일자·사육일수·일당증체: 비육형(육우·비육우)만 표시, 번식형(번식우·젖소·비육돈) 숨김
@@ -598,7 +601,13 @@ function buildLedger(){
 const PIG_DEF_DEFAULT={ aiFee:9000, weanWt:7, weanAge:28, fatAge:165, fatWt:115, fatAmt:500000, jajogeum:1200, salebi:29850, giltWt:120, giltAge:7, giltAmt:500000, sowAge:6, sowWt:160, sowAmt:496000, boarAge:20, boarWt:250, boarAmt:750000 };
 function pigDefaults(){ const d=Object.assign({},PIG_DEF_DEFAULT); if(M&&M.pigDefaults) Object.keys(M.pigDefaults).forEach(k=>{ if(M.pigDefaults[k]!=null&&M.pigDefaults[k]!=="") d[k]=+M.pigDefaults[k]; }); return d; }
 // 축종별 대·소동물 구입/판매 기본값
+// [v132] 기본값 사용 ON/OFF(월별 저장·다음 달 이월). OFF면 저장된 기본값은 그대로 두고 원장에 넣지 않는다.
+function defOn(){ return !(M&&M.defUse===false); }
+function hasLedgerDef(){ return KIND==="pig"||!!CFG.defGroups; }
+function defOffMsg(){ return defOn()?"":" 지금은 '기본값 사용'이 OFF입니다. ON으로 바꿔야 반영됩니다."; }
+function syncDefUse(){ const b=$("defUseBtn"); if(!b) return; const on=defOn(); b.hidden=!hasLedgerDef(); b.className="btn "+(on?"save":"reset"); b.textContent="기본값 사용 "+(on?"ON":"OFF"); b.setAttribute("aria-pressed",on?"true":"false"); }
 function ledgerDefaultsFor(r){
+  if(!defOn()&&hasLedgerDef()) return {buy:{},sell:{}};   // OFF = 기본값을 모두 비운 것과 같음
   if(KIND==="pig") return pigLedgerDef(r);
   if(CFG.defGroups) return defGroupLedgerDef(r);
   return null;
@@ -735,7 +744,7 @@ function genFlockRows(hasMan,srcOf,out){
       const row=blankLedger(c.id); row._auto=true; row.codeSel="sell"; row.sGubun=gub; row.sQty=q; row.date=last; applyLedgerDefaults(row);
       if(KIND==="broiler"&&t){
         const p2=n=>String(n).padStart(2,"0"); row.buyDate=p2(t.getFullYear()%100)+p2(t.getMonth()+1)+p2(t.getDate());
-        const age=+speciesDefaults()[c.id+"_sell_age"]||0;
+        const age=defOn()?(+speciesDefaults()[c.id+"_sell_age"]||0):0;
         if(age>0){ const sd=new Date(t.getFullYear(),t.getMonth(),t.getDate()+age); if(inMonth(sd)) row.date=sd.getDate(); }
         const dd=ledgerDaysFromDates(row); if(dd!=null){ row.days=dd; if(!age){ row.sAge=dd; row._sAgeAuto=true; } }   // 축령 기본값이 없으면 입추일로 계산
       }
@@ -994,6 +1003,7 @@ function loadMonth(){
   if(!Object.keys(M[DKEY]).length && pk && store[pk] && store[pk][DKEY]){
     M[DKEY]=Object.assign({},store[pk][DKEY]);
   }
+  if(M.defUse==null && pk && store[pk] && store[pk].defUse!=null) M.defUse=store[pk].defUse;   // [v132] 기본값 사용 ON/OFF 이월
   $("days").value=daysIn(year,month);
   if(!M.ledgerRows)M.ledgerRows=[];
   if((M.buyRows||M.sellRows)){ (M.buyRows||[]).forEach(r=>{const x=blankLedger(r.cat);x.date=r.date||'';x.bGubun=r.gubun||'11';x.bQty=r.qty||0;x.bWt=r.wt||0;x.bAge=r.age||0;x.bA=r.A||0;x.bB=r.B||0;M.ledgerRows.push(x);}); (M.sellRows||[]).forEach(r=>{const x=blankLedger(r.cat);x.date=r.date||'';x.sGubun=r.gubun||'11';x.sQty=r.qty||0;x.sWt=r.wt||0;x.sAge=r.age||0;x.sA=r.A||0;x.sB=r.B||0;x.buyDate=r.buyDate||'';x.days=r.days||0;x.gain=r.gain||0;M.ledgerRows.push(x);}); delete M.buyRows; delete M.sellRows; }
@@ -1987,7 +1997,7 @@ const PD_KEYS=["aiFee","weanWt","weanAge","fatAge","fatWt","fatAmt","jajogeum","
 function pdSaleCostSum(){ const s=PV($("pd_jajogeum"))+PV($("pd_salebi")); if($("pd_saleCostSum")) $("pd_saleCostSum").textContent=nf(s); }
 function openPigDefModal(){ const D=pigDefaults(); PD_KEYS.forEach(k=>{ const el=$("pd_"+k); if(el) el.value=D[k]; }); fmtCma($("pigDefModal")); pdSaleCostSum(); if($("pdMsg"))$("pdMsg").textContent=""; $("pigDefModal").hidden=false; }
 function closePigDefModal(){ $("pigDefModal").hidden=true; }
-function applyPigDef(){ if(!M.pigDefaults)M.pigDefaults={}; PD_KEYS.forEach(k=>{ const el=$("pd_"+k); if(el) M.pigDefaults[k]=PV(el); }); autosave(); recalc(); buildLedger(); recalcLedger(); if($("pdMsg")){ $("pdMsg").textContent="저장되었습니다. (이후 새 행·자동생성에 반영, 다음 달로 이월)"; } toast("저장되었습니다"); }
+function applyPigDef(){ if(!M.pigDefaults)M.pigDefaults={}; PD_KEYS.forEach(k=>{ const el=$("pd_"+k); if(el) M.pigDefaults[k]=PV(el); }); autosave(); recalc(); buildLedger(); recalcLedger(); if($("pdMsg")){ $("pdMsg").textContent="저장되었습니다. (이후 새 행·자동생성에 반영, 다음 달로 이월)"+defOffMsg(); } toast("저장되었습니다"); }
 function resetPigDef(){ PD_KEYS.forEach(k=>{ const el=$("pd_"+k); if(el) el.value=PIG_DEF_DEFAULT[k]; }); fmtCma($("pigDefModal")); pdSaleCostSum(); if($("pdMsg"))$("pdMsg").textContent="기본값을 불러왔습니다. ‘적용’을 눌러 저장하세요."; }
 if($("pigDefBtn1")) $("pigDefBtn1").addEventListener("click",openPigDefModal);
 if($("pigDefBtn2")) $("pigDefBtn2").addEventListener("click",openPigDefModal);
@@ -2023,7 +2033,7 @@ function openGDefModal(){
 function closeGDefModal(){ $("gDefModal").hidden=true; }
 function applyGDef(){ const groups=CFG.defGroups||[], DKEY=KIND+"Defaults"; if(!M[DKEY])M[DKEY]={};
   groups.forEach(g=>gdKeys(g).forEach(k=>{ const el=$("gd_"+g.cat+"_"+g.side+"_"+k); if(el) M[DKEY][g.cat+"_"+g.side+"_"+k]=PV(el); }));
-  autosave(); recalc(); buildLedger(); recalcLedger(); if($("gdMsg"))$("gdMsg").textContent="저장되었습니다. (이후 새 행·자동생성에 반영, 다음 달로 이월)"; toast("저장되었습니다");
+  autosave(); recalc(); buildLedger(); recalcLedger(); if($("gdMsg"))$("gdMsg").textContent="저장되었습니다. (이후 새 행·자동생성에 반영, 다음 달로 이월)"+defOffMsg(); toast("저장되었습니다");
 }
 function resetGDef(){ const groups=CFG.defGroups||[], DV=CFG.defValues||{}, hasDV=Object.keys(DV).length>0; groups.forEach(g=>gdKeys(g).forEach(k=>{ const el=$("gd_"+g.cat+"_"+g.side+"_"+k); if(el){ const dv=DV[g.cat+"_"+g.side+"_"+k]; el.value=(dv!=null?dv:""); } })); fmtCma($("gDefModal")); if($("gdMsg"))$("gdMsg").textContent=(hasDV?"기본값으로 되돌렸습니다.":"모두 비웠습니다.")+" ‘적용’을 눌러 저장하세요."; }
 if($("gDefBtn")) $("gDefBtn").addEventListener("click",openGDefModal);
@@ -2032,6 +2042,7 @@ if($("gdApply")) $("gdApply").addEventListener("click",applyGDef);
 if($("gdReset")) $("gdReset").addEventListener("click",resetGDef);
 if($("gDefModal")) $("gDefModal").addEventListener("click",e=>{ if(e.target.id==="gDefModal") closeGDefModal(); });
 if($("pigDefModal")) $("pigDefModal").addEventListener("click",e=>{ if(e.target.id==="pigDefModal") closePigDefModal(); });
+if($("defUseBtn")) $("defUseBtn").addEventListener("click",()=>{ M.defUse=!defOn(); syncDefUse(); autosave(); toast((defOn()?"기본값을 사용합니다.":"기본값을 사용하지 않습니다.")+((M.ledgerRows||[]).length?" 이미 있는 행에 반영하려면 자동생성을 다시 누르세요.":""),3200); });
 $("genLedger").addEventListener("click",()=>{ askGenMode(ph=>{ genLedgerFromInv(ph); applyMarketPrices(); }); });
 $("addLedger").addEventListener("click",()=>{ if(!M.ledgerRows)M.ledgerRows=[]; M.ledgerRows.push(blankLedger()); buildLedger(); recalcLedger(); autosave(); });
 $("clearLedger").addEventListener("click",()=>{ if(!(M.ledgerRows&&M.ledgerRows.length)){ alert("지울 내역이 없습니다."); return; } if(!confirm("③ 대·소동물 구입 및 판매 내역을 모두 지울까요? (되돌릴 수 없습니다)"))return; M.ledgerRows=[]; buildLedger(); recalcLedger(); autosave(); if($("mktNote")){ $("mktNote").hidden=true; $("mktNote").innerHTML=""; } });
@@ -2143,7 +2154,7 @@ $("btnRename").addEventListener("click",()=>{
   toast(`농가명 변경 완료: '${cur}' → '${nn}'`);
   if(conflict) alert(`일부 축종은 '${nn}' 농가가 이미 있어 건너뛰었습니다. 나머지는 변경되었습니다.`);
 });
-$("btnClear").addEventListener("click",()=>{ if(!confirm("이 달 입력을 초기화할까요?"))return; M=mkMonth(); const pk=prevKey(year,month); const store=loadFarm(farm); M._beginAuto={}; if(pk&&store[pk]){CATS.forEach(c=>{M.inv[c.id].begin=endOf(store[pk],c.id);M._beginAuto[c.id]=true;});}else CATS.forEach(c=>M._beginAuto[c.id]=false); buildInv();if(CFG.hasHerd)buildHerd();buildFeed();buildCoef();syncBasisUI();recalc();autosave(); });
+$("btnClear").addEventListener("click",()=>{ if(!confirm("이 달 입력을 초기화할까요?"))return; const du=M.defUse; M=mkMonth(); if(du!=null) M.defUse=du; const pk=prevKey(year,month); const store=loadFarm(farm); M._beginAuto={}; if(pk&&store[pk]){CATS.forEach(c=>{M.inv[c.id].begin=endOf(store[pk],c.id);M._beginAuto[c.id]=true;});}else CATS.forEach(c=>M._beginAuto[c.id]=false); buildInv();if(CFG.hasHerd)buildHerd();buildFeed();buildCoef();syncBasisUI();recalc();autosave(); });
 
 // ===== 저장·공유·백업 =====
 
