@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# update_prices.py · 저장: 2026-12-25 03:07 KST · [v136] 대한양계협회 홈 시세를 실행한 날이 아니라 표에 적힌 날짜(예: 12/24)로 저장
 """
 다봄(ekapepia) 축산물 산지가격 통합 자동수집.
 한 파일 prices.json 에 축종별 섹션을 넣는다. 외부 라이브러리 없이 표준 라이브러리만.
@@ -316,6 +317,23 @@ def _num(s):
     m = re.search(r'[0-9][0-9,]*', s)
     return int(m.group(0).replace(',', '')) if m else None
 
+def acpa_home_date(table):
+    """홈 '금일 육계시세' 표에 적힌 날짜(예: '12/24') → 'YYYY-MM-DD'. 없으면 None.
+    예약 실행이 늦어 자정을 넘기거나 휴일이면 표 날짜와 실행한 날이 다르다. 실행한 날을 쓰면 안 된다."""
+    txt = H.unescape(re.sub(r'<[^>]+>', ' ', table))
+    m = re.search(r'(?<![\d,/.])(\d{1,2})\s*/\s*(\d{1,2})(?![\d,/.])', txt)
+    if not m:
+        return None
+    mo, dy = int(m.group(1)), int(m.group(2))
+    for yr in (KST.year, KST.year - 1):      # 1월 초에 12/31이 보이면 작년으로 본다
+        try:
+            d = datetime(yr, mo, dy, tzinfo=KST.tzinfo)
+        except ValueError:
+            continue
+        if d <= KST:
+            return d.strftime('%Y-%m-%d')
+    return None
+
 def acpa_login():
     """POULTRY_ID/POULTRY_PW 있으면 로그인 opener 반환, 아니면 None. 자격증명은 로그에 안 찍음."""
     mid = os.environ.get('POULTRY_ID'); pw = os.environ.get('POULTRY_PW')
@@ -413,7 +431,6 @@ def acpa_info_chick(op, months):
     return out
 
 def collect_acpa(doc):
-    today = KST.strftime('%Y-%m-%d')
     r = {}
     # --- 육계생계(지역×등급) ---
     sp = _species(doc, "acpa_live", "육계 생계(대한양계협회)", "원/kg", "daily", [],
@@ -441,7 +458,16 @@ def collect_acpa(doc):
             for code, v in codes.items():
                 rec[code] = {"price": v, "previousPrice": None}
             n += 1
-        print('[acpa] member fetched days:', n, '(limit %d)' % limit)
+        print('[acpa] member fetched days:', n, '(limit %d)' % limit, '최신', max(member) if member else '없음')
+        # 회원표가 들어온 기간인데 회원표에 없는 날짜(휴일 등)는 홈 값을 잘못된 날짜로 저장한 것이다. 지운다
+        if member:
+            cd = doc.get('species', {}).get('acpa_chick', {}).get('data', {})
+            for d in [x for x in data if min(member) <= x <= max(member) and x not in member]:
+                if 'prevYear' in data[d].get('prices', {}).get('se_l', {}):      # 홈에서 온 값만
+                    print('[acpa] 회원표에 없는 날짜 삭제:', d)
+                    del data[d]
+                    if 'prevYear' in cd.get(d, {}).get('prices', {}).get('chick', {}):
+                        del cd[d]
         # 월별표(6지역 육계+계란, 충청 포함): 계란 미보유면 2년 백필, 있으면 현재+직전월
         egg_sp = doc.get('species', {}).get('acpa_egg', {})
         has_egg = bool(egg_sp.get('data'))
@@ -458,13 +484,24 @@ def collect_acpa(doc):
             rec = data.setdefault(d, {"prices": {}})["prices"]
             for code, v in codes.items():
                 rec[code] = {"price": v, "previousPrice": None}
-        print('[acpa] month fetched: 육계 %d일 · 계란 %d일 (months %d)' % (len(mlive), len(month_egg), len(months)))
-    # 홈 공개표의 '오늘' 서울값(회원표는 1~2일 지연이라 최신 보정). 전일/전월/전년은 표 값 그대로.
+        print('[acpa] month fetched: 육계 %d일 · 계란 %d일 (months %d)' % (len(mlive), len(month_egg), len(months)),
+              '최신 육계', max(mlive) if mlive else '없음', '· 계란', max(month_egg) if month_egg else '없음')
+    # 홈 공개표의 최신 서울값(회원표는 약 2주 늦게 올라와 최신 보정). 전일/전월/전년은 표 값 그대로.
+    # 날짜는 표에 적힌 날짜를 쓴다. 날짜를 못 읽으면 홈 값을 저장하지 않는다(틀린 날짜로 저장하지 않게).
     home = first_table(acpa_fetch(), "육계시세")
+    today = acpa_home_date(home)
+    print('[acpa] home date:', today or '못 읽음 — 홈 시세 저장 안 함')
+    if today:
+        # 예전에 실행한 날로 잘못 저장한 값 정리: 홈 표보다 뒤 날짜는 있을 수 없다
+        for key in ('acpa_live', 'acpa_chick'):
+            dd = doc.get('species', {}).get(key, {}).get('data', {})
+            for d in [x for x in dd if x > today]:
+                print('[acpa] 잘못된 날짜 삭제:', key, d)
+                del dd[d]
     hrows = {lbl: [em(tds[0]), em(tds[1]), em(tds[2]), em(tds[3])]
              for lbl, tds in data_rows(home) if lbl in ("대", "중", "소") and len(tds) >= 4}
     today_home = {}
-    if any(v[0] is not None for v in hrows.values()):
+    if today and any(v[0] is not None for v in hrows.values()):
         rec = data.setdefault(today, {"prices": {}})["prices"]
         for gc, gn in ACPA_GRADES:
             if hrows.get(gn) and hrows[gn][0] is not None:
@@ -488,7 +525,7 @@ def collect_acpa(doc):
         sp['latestDate'] = sorted(data)[-1]
     r['acpa_live'] = n if op else 0
     # --- 병아리(acpa_chick): 월별표(육용실용계) 과거이력 + 홈표 '오늘' 보정 ---
-    hb = first_table(acpa_fetch(), "육계시세")
+    hb = home
     brows = {lbl: [em(tds[0]), em(tds[1]), em(tds[2]), em(tds[3])]
              for lbl, tds in data_rows(hb) if lbl == "병아리" and len(tds) >= 4}
     spc = _species(doc, "acpa_chick", "병아리(대한양계협회)", "원/수", "daily",
@@ -508,10 +545,10 @@ def collect_acpa(doc):
         hist = acpa_info_chick(op, cmonths)
         for d, v in hist.items():
             cdata.setdefault(d, {"prices": {}})["prices"]["chick"] = {"price": v, "previousPrice": None}
-        print('[acpa] 병아리 이력 fetched:', len(hist), '일 (months %d)' % len(cmonths))
+        print('[acpa] 병아리 이력 fetched:', len(hist), '일 (months %d)' % len(cmonths), '최신', max(hist) if hist else '없음')
     # 홈표 '오늘'(회원표보다 최신). 전일/전월/전년은 홈 값 보존
     chick_today = None
-    if "병아리" in brows:
+    if today and "병아리" in brows and brows["병아리"][0] is not None:
         v = brows["병아리"]
         chick_today = {"price": v[0], "previousPrice": v[1], "prevMonth": v[2], "prevYear": v[3]}
         cdata.setdefault(today, {"prices": {}})["prices"]["chick"] = dict(chick_today)
