@@ -1,3 +1,4 @@
+<!-- survey.html · 저장: 2026-12-26 02:12 KST · [v141] 내보내기·공유 비밀번호를 두 번 입력. 두 칸이 같을 때만 진행 -->
 <!-- survey.html · 저장: 2026-12-25 01:51 KST · [v134] 브라우저 저장 암호화 강화: 기기별 열쇠(IndexedDB, 꺼낼 수 없음)로 AES-256 암호화, 농가명도 암호화. 옛 자료는 확인 후 자동으로 옮김 -->
 <!-- survey.html · 저장: 2026-12-25 01:43 KST · [v133] 내보내기·공유 비밀번호 기본값(2026) 삭제: 8자 이상 직접 입력해야 내보내짐. 가져오기는 예전 파일(2026)도 그대로 열림 -->
 <!-- survey.html · 저장: 2026-12-24 14:41 KST · [v132] ② 원장에 '기본값 사용 ON/OFF' 버튼 추가(처음엔 ON, 월별 저장·다음 달 이월). OFF면 기본값은 보관하고 자동생성·행 추가·소이력제 반영에 쓰지 않음 -->
@@ -360,8 +361,8 @@
     <div class="modal-b">
       <div class="msec">
         <div class="mst">🔐 비밀번호 (내보내기·가져오기 암호화)</div>
-        <div class="pwrow"><input id="mPw" type="text" value="" placeholder="8자 이상 · 글자 포함" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:200px"></div>
-        <div class="sub" style="margin-top:5px"><b>내보내기·공유할 때 꼭 넣어야 합니다.</b> 비밀번호는 저장하지 않습니다. 잊으면 파일을 열 수 없습니다.<br>받는 사람에게는 파일과 <b>따로</b> 알려 주세요. 예전에 내보낸 파일은 그때 쓴 비밀번호로 엽니다(바꾸지 않았다면 2026).</div>
+        <div class="pwrow"><input id="mPw" type="password" value="" placeholder="비밀번호(8자 이상 · 글자 포함)" aria-label="비밀번호" autocomplete="new-password" autocapitalize="off" spellcheck="false" style="width:230px"><input id="mPw2" type="password" value="" placeholder="비밀번호 다시 입력" aria-label="비밀번호 다시 입력" autocomplete="new-password" autocapitalize="off" spellcheck="false" style="width:230px"><label style="display:flex;align-items:center;gap:5px;font-size:13px"><input id="mPwShow" type="checkbox" style="width:auto"> 보기</label></div>
+        <div class="sub" style="margin-top:5px"><b>내보내기·공유할 때는 두 칸에 같은 비밀번호를 넣어야 합니다.</b> 가져올 때는 위 칸만 넣습니다. 비밀번호는 저장하지 않습니다. 잊으면 파일을 열 수 없습니다.<br>받는 사람에게는 파일과 <b>따로</b> 알려 주세요. 예전에 내보낸 파일은 그때 쓴 비밀번호로 엽니다(바꾸지 않았다면 2026).</div>
       </div>
       <div class="msec">
         <div class="mst">📤 내보내기 / 가져오기 / 공유</div>
@@ -2313,8 +2314,11 @@ function renderMList(){
   box.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ $("farm").value=b.dataset.open; closeModal(); loadMonth(); });
   box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ const n=b.dataset.rm; if(!confirm(`'${n}' 농가를 삭제할까요?`))return; try{DSec.removeItem(storeKey(n));}catch(e){} if($("farm").value===n)$("farm").value=""; refreshFarmList(); renderMList(); });
 }
-function openModal(){ $("mPw").value=""; renderMList(); renderExportList(); mMsg(""); $("modal").hidden=false; }
-function closeModal(){ $("mPw").value=""; $("modal").hidden=true; }
+// [v141] 비밀번호 두 칸을 비우고 다시 가린다
+function clearPw(){ $("mPw").value=$("mPw2").value=""; $("mPwShow").checked=false; $("mPw").type=$("mPw2").type="password"; }
+$("mPwShow").addEventListener("change",e=>{ $("mPw").type=$("mPw2").type=e.target.checked?"text":"password"; });
+function openModal(){ clearPw(); renderMList(); renderExportList(); mMsg(""); $("modal").hidden=false; }
+function closeModal(){ clearPw(); $("modal").hidden=true; }
 $("btnManage").addEventListener("click",openModal);
 // ===== 농가 메모(월별 저장·전월 열람) =====
 function renderMemoList(f){
@@ -2400,7 +2404,8 @@ function triggerDownload(name, text){
 }
 // [v133] 내보내기 비밀번호 검사: 기본값 없음. 문제가 있으면 안내문, 없으면 ""
 function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<8) return "비밀번호는 8자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
-function needPw(){ const pw=$("mPw").value.trim(), bad=pwProblem(pw); if(bad){ mMsg(bad,false); $("mPw").focus(); return ""; } return pw; }
+function needPw(){ const pw=$("mPw").value.trim(), bad=pwProblem(pw); if(bad){ mMsg(bad,false); $("mPw").focus(); return ""; }
+  const p2=$("mPw2").value.trim(); if(p2!==pw){ mMsg(p2?"두 비밀번호가 다릅니다. 다시 입력하세요.":"비밀번호를 한 번 더 입력하세요.",false); $("mPw2").value=""; $("mPw2").focus(); return ""; } return pw; }
 async function mExport(){ const pw=needPw(); if(!pw) return; const sel=[...document.querySelectorAll(".xchk:checked")].map(c=>({k:c.dataset.k,f:c.dataset.f})); if(!sel.length){ mMsg("내보낼 농가를 선택하세요.",false); return; } const kinds={}; sel.forEach(({k,f})=>{ if(!kinds[k])kinds[k]={}; kinds[k][f]=loadKindFarm(k,f); }); try{ const pkg=await encPack({app:"dudang",ver:2,kinds,exportedAt:new Date().toISOString()},pw); triggerDownload(`두당_축비조사표_${new Date().toISOString().slice(0,10)}.dudang.json`, JSON.stringify(pkg)); mMsg(`${sel.length}개 농가를 내보냈습니다(암호화). 다운로드 폴더를 확인하세요.`); }catch(e){ mMsg("내보내기 실패: "+e,false); } }
 let pendingImport=null;
 async function mImportFile(file){ let pw=$("mPw").value.trim(); if(!pw){ pw=(prompt("이 파일의 비밀번호를 입력하세요.\n(예전 파일에서 비밀번호를 바꾸지 않았다면 2026입니다)")||"").trim(); if(!pw){ mMsg("비밀번호를 넣지 않아 가져오기를 취소했습니다.",false); return; } } try{ const pkg=JSON.parse(await file.text()); const payload=await decPack(pkg,pw); pendingImport=normalizeImport(payload); if(!pendingImport.length){ mMsg("가져올 농가가 없습니다.",false); $("mImportBox").hidden=true; return; } $("mImportList").innerHTML=pendingImport.map((it,i)=>`<label class='mrow' style='cursor:pointer'><input type='checkbox' class='impchk' value='${i}' checked style='width:auto'> <span class='nm'>${kindLabel(it.k)} · ${it.farm}</span><span class='mo'>${Object.keys(it.data||{}).length}개월</span></label>`).join(""); $("mImportBox").hidden=false; mMsg(`${pendingImport.length}개 농가 확인 — 선택 후 '가져오기 실행'을 누르세요.`); }catch(e){ mMsg("가져오기 실패 — 비밀번호/파일을 확인하세요.",false); $("mImportBox").hidden=true; pendingImport=null; } }

@@ -1,3 +1,4 @@
+<!-- chukbi.html · 저장: 2026-12-26 02:12 KST · [v141] 생산비 분석 백업 비밀번호를 두 번 입력. 두 칸이 같을 때만 백업(사용자가 정함, 저장하지 않음) -->
 <!-- chukbi.html · 저장: 2026-12-25 01:51 KST · [v134] 저장된 조사자료 암호화: 기기별 열쇠로 AES-256 암호화. 옛 자료는 확인 후 자동으로 옮김 -->
 <!-- chukbi.html · 저장: 2026-12-25 01:43 KST · [v133] 백업(JSON)을 비밀번호로 암호화(AES-256, 8자 이상 직접 입력). 복원은 예전 암호 없는 백업도 열림. CSV 전 개인정보 경고 -->
 <!-- dudang_web_v2.html · 저장: 2026-08-20 03:03 KST -->
@@ -643,11 +644,35 @@ async function bkEncrypt(obj,pw){ const salt=crypto.getRandomValues(new Uint8Arr
   const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await bkKey(pw,salt,iter),new TextEncoder().encode(JSON.stringify(obj)));
   return {app:"dudang-chukbi",enc:true,v:1,iter,salt:bkB64(salt),iv:bkB64(iv),data:bkB64(new Uint8Array(ct))}; }
 async function bkDecrypt(p,pw){ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:bkU8(p.iv)},await bkKey(pw,bkU8(p.salt),+p.iter||210000),bkU8(p.data)); return JSON.parse(new TextDecoder().decode(pt)); }
+// [v141] 새 비밀번호를 두 번 받는다. 두 칸이 같고 규칙에 맞으면 비밀번호, 취소하면 null
+function askNewPw(note){ return new Promise(res=>{
+  const inp="display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:9px 10px;border:1px solid #cbd5e0;border-radius:8px;font-size:16px", btn="padding:10px 18px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;";
+  const m=document.createElement("div"); m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","백업 비밀번호 정하기");
+  m.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;padding:16px";
+  m.innerHTML=`<form autocomplete="off" style="background:#fff;color:#1a202c;border-radius:14px;padding:18px;width:100%;max-width:400px;box-sizing:border-box;font-size:14px">
+    <div style="font-size:17px;font-weight:800;margin-bottom:6px">백업 비밀번호 정하기</div>
+    <div data-n style="font-size:13px;color:#4a5568;margin-bottom:12px;line-height:1.5"></div>
+    <label>비밀번호<input data-a type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" style="${inp}"></label>
+    <label>비밀번호 다시 입력<input data-b type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" style="${inp}"></label>
+    <label style="display:flex;align-items:center;gap:8px"><input data-s type="checkbox" style="width:auto;height:auto;margin:0"> 비밀번호 보기</label>
+    <div data-e role="alert" style="min-height:20px;margin:8px 0;font-size:13px;color:#b42318"></div>
+    <button type="submit" style="${btn}border:0;background:#2b6cb0;color:#fff">백업</button>
+    <button type="button" data-c style="${btn}border:1px solid #cbd5e0;background:#fff;color:#1a202c;margin-left:6px">취소</button></form>`;
+  const q=x=>m.querySelector("[data-"+x+"]"), a=q("a"), b=q("b"), er=q("e");
+  q("n").textContent=(note?note+" ":"")+"8자 이상, 글자를 섞어 정하세요. 비밀번호는 저장하지 않습니다. 잊으면 백업 파일을 열 수 없습니다.";
+  const close=v=>{ a.value=b.value=""; m.remove(); res(v); };
+  q("s").onchange=e=>{ a.type=b.type=e.target.checked?"text":"password"; };
+  q("c").onclick=()=>close(null); m.onkeydown=e=>{ if(e.key==="Escape") close(null); };
+  m.firstElementChild.onsubmit=e=>{ e.preventDefault(); const p=a.value.trim(), bad=pwProblem(p);
+    if(bad){ er.textContent=bad; a.focus(); return; }
+    if(!b.value.trim()){ er.textContent="비밀번호를 한 번 더 입력하세요."; b.focus(); return; }
+    if(p!==b.value.trim()){ er.textContent="두 비밀번호가 다릅니다. 다시 입력하세요."; b.value=""; b.focus(); return; }
+    close(p); };
+  document.body.appendChild(m); a.focus(); }); }
 document.getElementById("exportBtn").onclick=async()=>{
   if(!RECORDS.length){ alert("백업할 자료가 없습니다."); return; }
   if(!(window.crypto&&crypto.subtle)){ alert("이 브라우저는 암호화를 지원하지 않아 백업하지 않았습니다. 최신 Chrome·Edge에서 하세요."); return; }
-  let pw="", msg="";
-  for(;;){ pw=prompt((msg?"⚠️ "+msg+"\n\n":"")+"백업 비밀번호를 입력하세요(8자 이상, 글자 포함).\n비밀번호는 저장하지 않습니다. 잊으면 파일을 복구할 수 없습니다."); if(pw==null) return; pw=pw.trim(); msg=pwProblem(pw); if(!msg) break; }
+  const pw=await askNewPw(); if(pw==null) return;
   try{ const blob=new Blob([JSON.stringify(await bkEncrypt(RECORDS,pw))],{type:"application/json"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="dudang_암호백업_"+Date.now()+".json"; a.click();
   }catch(e){ alert("백업 실패: "+(e&&e.message||e)+"\n암호 없는 파일은 만들지 않습니다."); } };
