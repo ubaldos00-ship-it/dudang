@@ -1,3 +1,4 @@
+<!-- cattle_price.html · 저장: 2026-12-26 01:43 KST · [v139] 돼지 생체 1㎏ 환산가격 추가(도체 탕박 가격 × 지육율 76.7%). 카드·가격 추이·산정 기준에 표시 -->
 <!-- cattle_price.html · 소 산지가격 조회 · 참고자료(강제수정 기준 아님) · 데이터: 두당→AWS Lambda→표준JSON. API 미설정 시 '연동 준비 중' 표시(임의값 미표시) · v71(2026-10-05 07:12 KST): 농가수취가격 카드에 1kg당 단가 표기(≈천원가×1000÷600 원/kg, 생체중×단가=판매금액 산정용), 가축시장 탭은 미표기 · v75(2026-10-06 06:28 KST): 농가수취가격 카드 아래에 '📊 1kg당 단가' 요약 블록 추가(한우평균·거세우·비거세우·육우평균 4종을 한 번에, 생체중×단가=판매금액 산정용, renderKgSummary). 조사표 가격조회 팝업용 embed 모드(?embed=1→html.embed, 헤더 숨김) 추가 · v80(2026-10-23 04:42 KST): data/cattle_price/prices.json 소 산지가격을 다봄(ekapepia 생산자가격 producer.do) 실발표가로 2026-10-05~10-21 추가(44→56일), latestDate 2026-10-21. 0(거래없음)은 null. 10-09(한글날)·주말 제외. 코드 변경 없음(데이터만). · v81(2026-12-23 18:21 KST): 축종 통합 조회 — 소 외 돼지·계란·육계·병아리 추가. 상단 축종 선택바(🐄소·🐖돼지·🥚계란·🍗육계·🐤병아리), prices.json 에 species.<축종> 섹션(소는 top-level data 그대로 유지·호환). 축종별 단위(소 천원/마리·돼지·육계 원/kg·계란 원/30개·병아리 원/수)·항목·추이 자동. 병아리는 월별(날짜선택 숨김). URL ?sp=pig 등으로 초기 축종 지정. 데이터 출처=다봄(producer.do·distrPrice.do·egg/chick.do). · v82(2026-12-23 KST): 한국육계협회(chicken.or.kr) 별도 섹션 추가 — 🐔육계생계(대/중/소 원/kg)·🐣병아리(육계·일별 원/수)·🏭닭고기공장도(냉장벌크 호별 원/kg)·🍲삼계(호별 원/수). ekapepia 섹션은 그대로 유지(추이 비교용). kpc_* 키, 2년치 백필(sdate/edate 월별). · v83(2026-12-23 20:05 KST): 대한양계협회(poultry.or.kr) 별도 섹션 추가 — 🐔육계생계(양계협회 대/중/소 원/kg)·🐣병아리(양계협회 원/수). 홈 '금일 육계시세' 공개표(acpa_*). 카드에 전일/전월/전년 표기(양계협회는 표값 그대로, 그 외 일별은 이력서 계산). 중량기준·게재시간(당일 오후 1시) 안내. 과거 일별 이력은 회원 조회 전용이라 백필 불가(앞으로 일별 누적). | v84(2026-12-23 21:15 KST): 대한양계협회 전국화 — 육계생계 지역×등급 코드(se/bs/dg/gj/jj × 대/중/소), 데이터 있는 지역만 카드 자동표시(서울·대구·전주=대중소, 부산·광주=대만). 전국 수집은 수집기(update_prices.py)가 회원 로그인(GitHub Secret POULTRY_ID/PW)으로 daily_price_info_table.php 수집, 첫 로그인시 2년 백필. 로그인 없으면 서울만. 병아리는 홈 공개표. 조회화면 로직 무변경(섹션 items를 수집기가 정함). | v85(2026-12-23 21:47 KST): 대한양계협회 전국 지역확장 — 육계생계에 충청 추가(6지역 서울/충청/부산/대구/광주/전주), 계란(양계협회) 신규 섹션 acpa_egg(6지역×왕/특/대/중/소란, 원/10개). 지역 선택 드롭다운(REGION_SPECIES=acpa_live·acpa_egg, 코드접두 se/cc/bs/dg/gj/jj로 카드·추이 필터). 출처 월별표 month_price_info_table.php(계란+육계 일별, 로그인). | v86(2026-12-23 21:51 KST): 가격 산정 기준·자료 출처 축종별 동적화 — '가격 산정 기준 보기'를 축종별 내용(SPECIES_BASIS)으로, 기준 없는 축종은 숨김. 자료 출처(SOURCE_INFO)도 축종그룹별(소=다봄+농협, 돼지·계란·육계·병아리=다봄, acpa_*=대한양계협회 poultry.or.kr, kpc_*=한국육계협회 chicken.or.kr)로 링크·단위 전환. updateMeta()를 render()에서 호출. | v87(2026-12-23 KST): 병아리(양계협회) 수정 2건 — ①과거 일별 이력 백필(월별표 price_info_table '육용실용계', 2023-12~현재 약 295일)로 날짜조정·가격추이 작동(기존 '오늘 1건'만 → 전체 이력). update_prices.py에 acpa_info_chick() 추가(회원 로그인 시 자동 누적). ②날짜 선택기(datePick)를 '자료 있는 날'로 스냅 — 없는 날 고르면 가장 가까운 수록일로 이동(전체 축종 공통, onchange에서 secDates 기준). -->
 <!doctype html>
 <html lang="ko">
@@ -231,6 +232,7 @@ const ACPA_REGIONS=[["se","서울"],["cc","충청"],["bs","부산"],["dg","대�
 let curRegion="se";
 // 축종별 보조 안내(중량기준·게재시간). grade=중량기준, post=게재시각.
 const SPECIES_EXTRA={
+  pig:{post:"생체 가격 = 도체(탕박) 가격 × 지육율 76.7% · 생체중에는 생체 가격을 곱합니다."},
   kpc_live:{post:"당일 오후 1시경 조사(한국육계협회)"},
   kpc_chick:{post:"당일 오후 1시경 조사(한국육계협회)"},
   kpc_factory:{post:"당일 오후 1시경 조사(한국육계협회)"},
@@ -241,6 +243,11 @@ const SPECIES_EXTRA={
 };
 // 축종별 가격 산정 기준(없으면 '가격 산정 기준 보기' 숨김)
 const SPECIES_BASIS={
+  pig:`<ul>
+      <li><b>도체 1㎏ (탕박)</b>: 다봄 농가수취 평균. 도축한 뒤의 무게(지육) 1㎏ 가격</li>
+      <li><b>생체 1㎏ (환산)</b>: 도체 가격 × <b>지육율 76.7%</b>. 살아 있는 돼지 1㎏ 가격으로 두당이 계산한 값</li>
+      <li>지육율 76.7%는 다봄이 농가수취가격 환산에 적용하는 탕박 기준</li>
+    </ul>`,
   cow:`<ul>
       <li><b>가축시장가격</b>: 농협중앙회 조사자료(살아 있는 소의 시장 거래가격)</li>
       <li><b>농가수취가격</b>: 전국 경락가격에 <b>생체중과 지육률</b>을 적용한 환산가격</li>
@@ -336,8 +343,16 @@ async function fetchPrices(dateStr){
 let _store=null;
 async function loadStore(){
   if(_store) return _store;
-  try{ const r=await fetch(LOCAL_DATA_BASE+"prices.json",{cache:"no-store"}); if(!r.ok) return null; _store=await r.json(); return _store; }
+  try{ const r=await fetch(LOCAL_DATA_BASE+"prices.json",{cache:"no-store"}); if(!r.ok) return null; _store=await r.json(); addPigLive(_store); return _store; }
   catch(e){ if(!navigator.onLine) throw {offline:true}; return null; }
+}
+// [v139] 다봄의 돼지 농가수취 평균은 도체(탕박) 1㎏ 가격이다. 다봄의 적용 지육율을 곱해 생체 1㎏ 가격을 만든다(파일에는 저장하지 않음)
+const PIG_YIELD=0.767;
+function addPigLive(st){
+  const p=st&&st.species&&st.species.pig; if(!p||!p.data) return;
+  const f=v=>v==null?null:Math.round(v*PIG_YIELD);
+  Object.values(p.data).forEach(d=>{ const a=d&&d.prices&&d.prices.avg; if(a) d.prices.live={price:f(a.price),previousPrice:f(a.previousPrice)}; });
+  p.items=[["live","생체 1㎏ (환산)"],["avg","도체 1㎏ (탕박)"]];
 }
 /* 활성 축종의 날짜 자료 조회 */
 async function fetchLocal(dateStr){
