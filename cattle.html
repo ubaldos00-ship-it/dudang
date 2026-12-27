@@ -1,3 +1,4 @@
+<!-- cattle.html · 저장: 2026-12-28 03:55 KST · [v143] 새로 만드는 파일의 비밀번호를 9자 이상으로 통일(텐아르·어디고와 같음). 예전 8자 파일은 그대로 열림 -->
 <!-- cattle.html · 저장: 2026-12-26 02:01 KST · [v140] 백업 비밀번호를 두 번 입력. 두 칸이 같을 때만 백업(사용자가 정함, 저장하지 않음) -->
 <!-- cattle.html · 저장: 2026-12-25 01:51 KST · [v134] 저장 목록·경영자명 암호화: 기기별 열쇠로 AES-256 암호화(식별번호는 해시로 저장). 옛 자료는 확인 후 자동으로 옮김 -->
 <!-- cattle.html · 저장: 2026-12-25 01:50 KST · [v133] 백업 비밀번호 기본값(2026)·비밀번호 저장 삭제(8자 이상 직접 입력), 암호화가 안 되면 백업 중단(암호 없는 백업 금지), Excel·인쇄 전 개인정보 경고 -->
@@ -266,7 +267,7 @@
 <div id="pwModal" class="modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
   <form id="pwForm" class="modal-box" style="max-width:400px" autocomplete="off">
     <h3 id="pwTitle">백업 비밀번호 정하기</h3>
-    <div class="hint">8자 이상, 글자를 섞어 정하세요. 비밀번호는 저장하지 않습니다. 잊으면 백업 파일을 복구할 수 없습니다.</div>
+    <div class="hint">9자 이상, 글자를 섞어 정하세요. 비밀번호는 저장하지 않습니다. 잊으면 백업 파일을 복구할 수 없습니다.</div>
     <label for="pw1" style="display:block;margin-top:12px;font-size:13px;color:var(--head)">비밀번호</label>
     <input id="pw1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" style="width:100%">
     <label for="pw2" style="display:block;margin-top:10px;font-size:13px;color:var(--head)">비밀번호 다시 입력</label>
@@ -866,7 +867,7 @@ async function decryptObj(pkg,pw){ const key=await deriveKey(pw,ub64(pkg.salt));
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(pkg.iv)},key,ub64(pkg.data)); return JSON.parse(new TextDecoder().decode(pt)); }
 
 // [v133] 내보내기 비밀번호 검사: 기본값 없음. 문제가 있으면 안내문, 없으면 ""
-function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<8) return "비밀번호는 8자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
+function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<9) return "비밀번호는 9자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
 // [v133] 암호화되지 않는 파일(Excel·CSV·인쇄)을 만들기 전에 확인
 function plainWarn(kind,what){ return confirm("⚠️ "+kind+"에는 암호가 걸리지 않습니다.\n\n"+what+"이(가) 그대로 들어 있습니다. 파일을 받은 사람은 누구나 볼 수 있습니다.\n업무에 필요한 사람에게만 보내세요.\n\n계속할까요?"); }
 // [v140] 백업 비밀번호를 두 번 받는다. 두 칸이 같고 규칙에 맞으면 비밀번호, 취소하면 null

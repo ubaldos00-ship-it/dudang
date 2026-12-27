@@ -1,3 +1,4 @@
+<!-- backup.html · 저장: 2026-12-28 03:55 KST · [v143] 새로 만드는 파일의 비밀번호를 9자 이상으로 통일(텐아르·어디고와 같음). 예전 8자 파일은 그대로 열림 -->
 <!-- backup.html · 저장: 2026-12-28 03:49 KST · [v142] 전체 백업·복원 새 화면. 자료 선택, 파일 크기 미리 표시, 비밀번호 두 번, 백업 기록 -->
 <!doctype html>
 <html lang="ko">
@@ -51,7 +52,7 @@
     <div id="items"><div class="sub">저장된 자료를 읽는 중입니다.</div></div>
     <div class="total"><span>백업 파일 크기</span><b id="total">-</b></div>
     <form id="bkForm" autocomplete="off">
-      <label class="f">비밀번호<input id="p1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="8자 이상, 글자 포함"></label>
+      <label class="f">비밀번호<input id="p1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="9자 이상, 글자 포함"></label>
       <label class="f">비밀번호 다시 입력<input id="p2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
       <label class="ck"><input id="pShow" type="checkbox"> 비밀번호 보기</label>
       <button class="btn p" id="btnBackup" type="submit" disabled>암호화해서 백업</button>
@@ -241,7 +242,7 @@ function ago(t){ const a=new Date(t), b=new Date(), n=Math.round((new Date(b.get
 function say(id,t,ok){ const m=$(id); m.textContent=t||""; m.className="msg"+(t?(ok?" good":" bad"):""); }
 
 /* ---- 암호 (다른 화면과 같은 방식) ---- */
-function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<8) return "비밀번호는 8자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
+function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<9) return "비밀번호는 9자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
 function bkB64(u8){ let s=""; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
 function bkU8(s){ return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
 async function bkKey(pw,salt,iter){ const base=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);

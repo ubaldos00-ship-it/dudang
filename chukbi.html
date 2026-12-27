@@ -1,3 +1,4 @@
+<!-- chukbi.html · 저장: 2026-12-28 03:55 KST · [v143] 새로 만드는 파일의 비밀번호를 9자 이상으로 통일(텐아르·어디고와 같음). 예전 8자 파일은 그대로 열림 -->
 <!-- chukbi.html · 저장: 2026-12-26 02:12 KST · [v141] 생산비 분석 백업 비밀번호를 두 번 입력. 두 칸이 같을 때만 백업(사용자가 정함, 저장하지 않음) -->
 <!-- chukbi.html · 저장: 2026-12-25 01:51 KST · [v134] 저장된 조사자료 암호화: 기기별 열쇠로 AES-256 암호화. 옛 자료는 확인 후 자동으로 옮김 -->
 <!-- chukbi.html · 저장: 2026-12-25 01:43 KST · [v133] 백업(JSON)을 비밀번호로 암호화(AES-256, 8자 이상 직접 입력). 복원은 예전 암호 없는 백업도 열림. CSV 전 개인정보 경고 -->
@@ -632,7 +633,7 @@ document.getElementById("fileInput").onchange=async e=>{
 };
 document.getElementById("clearBtn").onclick=async()=>{ if(!confirm("모든 자료를 삭제할까요?"))return; await clearRecords(); RECORDS=[]; buildFarms(); renderStatus(); document.getElementById("importLog").textContent="전체 삭제됨."; };
 // [v133] 내보내기 비밀번호 검사: 기본값 없음. 문제가 있으면 안내문, 없으면 ""
-function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<8) return "비밀번호는 8자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
+function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<9) return "비밀번호는 9자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
 // [v133] 암호화되지 않는 파일(Excel·CSV·인쇄)을 만들기 전에 확인
 function plainWarn(kind,what){ return confirm("⚠️ "+kind+"에는 암호가 걸리지 않습니다.\n\n"+what+"이(가) 그대로 들어 있습니다. 파일을 받은 사람은 누구나 볼 수 있습니다.\n업무에 필요한 사람에게만 보내세요.\n\n계속할까요?"); }
 // [v133] 백업 암호화: PBKDF2-SHA256 210,000회 + AES-256-GCM. 비밀번호는 저장하지 않는다
@@ -659,7 +660,7 @@ function askNewPw(note){ return new Promise(res=>{
     <button type="submit" style="${btn}border:0;background:#2b6cb0;color:#fff">백업</button>
     <button type="button" data-c style="${btn}border:1px solid #cbd5e0;background:#fff;color:#1a202c;margin-left:6px">취소</button></form>`;
   const q=x=>m.querySelector("[data-"+x+"]"), a=q("a"), b=q("b"), er=q("e");
-  q("n").textContent=(note?note+" ":"")+"8자 이상, 글자를 섞어 정하세요. 비밀번호는 저장하지 않습니다. 잊으면 백업 파일을 열 수 없습니다.";
+  q("n").textContent=(note?note+" ":"")+"9자 이상, 글자를 섞어 정하세요. 비밀번호는 저장하지 않습니다. 잊으면 백업 파일을 열 수 없습니다.";
   const close=v=>{ a.value=b.value=""; m.remove(); res(v); };
   q("s").onchange=e=>{ a.type=b.type=e.target.checked?"text":"password"; };
   q("c").onclick=()=>close(null); m.onkeydown=e=>{ if(e.key==="Escape") close(null); };

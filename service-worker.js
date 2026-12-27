@@ -1,8 +1,8 @@
-/* 두당 Service Worker · 저장: 2026-12-28 03:49 KST · [v142] 캐시 버전 올림, backup.html 추가
+/* 두당 Service Worker · 저장: 2026-12-28 03:55 KST · [v143] 캐시 버전 올림(비밀번호 9자 이상 통일)
    오프라인: 축종/용어/도우미/생산비 등 정적 콘텐츠 캐시.
    외부 API(카카오·람다·gtag)는 개입하지 않음 → 온라인에서만 동작(질병/소이력).
    콘텐츠 갱신 시 CACHE 버전을 올리세요. */
-const CACHE = 'dudang-v142-2026.1228';
+const CACHE = 'dudang-v143-2026.1228';
 const SHELL = [
   './', 'index.html', 'species.html', 'terms.html', 'helper.html', 'field.html', 'chukbi.html', 'chukbi_stats.html',
   'cattle.html', 'cattle_all.html', 'cattle_price.html', 'insemination.html', 'disease.html', 'livestock.html', 'survey.html', 'gachuk.html', 'backup.html', 'survey_breeding.html', 'survey_beef.html', 'chatbot.html', 'members.html', 'manifest.json',
