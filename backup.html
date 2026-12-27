@@ -1,0 +1,385 @@
+<!-- backup.html · 저장: 2026-12-28 03:49 KST · [v142] 전체 백업·복원 새 화면. 자료 선택, 파일 크기 미리 표시, 비밀번호 두 번, 백업 기록 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="두당">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a365d">
+<title>전체 백업·복원 · 두당 頭當</title>
+<style>
+  :root{--navy:#1a365d;--navy2:#2b4a74;--line:#d9e1ec;--muted:#5a6a80;--warn:#b45309;--ok:#2f855a;--err:#b42318;}
+  *{box-sizing:border-box;} [hidden]{display:none!important;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1c2b3a;background:#f4f6f9;font-size:15px;line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px;position:sticky;top:0;z-index:30;}
+  .hrow{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;}
+  header a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;} header .back{font-size:20px;} header .home{margin-left:auto;font-size:14px;}
+  header h1{font-size:19px;margin:0;font-weight:800;}
+  main{max-width:760px;margin:0 auto;padding:14px 16px 60px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;}
+  h2{font-size:17px;margin:0 0 10px;color:var(--navy);}
+  .last{font-size:16px;font-weight:800;} .sub{font-size:13.5px;color:var(--muted);}
+  .it{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line);cursor:pointer;} .it:first-child{border-top:0;}
+  .it input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--navy);} .it .b{flex:1;min-width:0;} .it .n{font-weight:700;} .it .z{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;}
+  .it.off{color:#8794a6;cursor:default;}
+  .total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#eef3fb;border-radius:10px;padding:12px 14px;margin:10px 0 14px;} .total b{font-size:21px;color:var(--navy);font-variant-numeric:tabular-nums;}
+  label.f{display:block;font-size:14px;font-weight:700;margin-bottom:10px;}
+  .f input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #cbd5e0;border-radius:9px;font-size:16px;background:#fff;color:inherit;}
+  .ck{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px;} .ck input{width:18px;height:18px;margin:0;}
+  .btn{display:block;width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e0;background:#fff;color:var(--navy);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;} .btn.p{background:var(--navy);border-color:var(--navy);color:#fff;} .btn:disabled{opacity:.45;cursor:default;}
+  .btn.s{display:inline-block;width:auto;padding:7px 12px;font-size:13px;}
+  .msg{min-height:22px;margin-top:10px;font-size:14px;font-weight:600;} .msg.bad{color:var(--err);} .msg.good{color:var(--ok);}
+  .log{padding:10px 0;border-top:1px solid var(--line);} .log:first-child{border-top:0;} .log .t{display:flex;justify-content:space-between;gap:10px;font-weight:700;}
+  .note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:11px 13px;font-size:14px;margin-bottom:14px;}
+  .mode{display:flex;gap:9px;align-items:flex-start;padding:7px 0;} .mode input{width:20px;height:20px;margin:2px 0 0;flex:none;}
+  input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #7fb0ea;outline-offset:2px;}
+</style>
+</head>
+<body>
+<header><div class="hrow"><a class="back" href="index.html" aria-label="두당홈으로">←</a><h1>전체 백업·복원</h1><a class="home" href="index.html">🏠 두당홈</a></div></header>
+<main>
+  <div class="note" id="lockNote" hidden></div>
+  <section class="card" aria-live="polite"><div class="last" id="lastLine">백업 기록을 읽는 중입니다.</div><div class="sub" id="lastSub"></div></section>
+
+  <section class="card">
+    <h2>백업할 자료 고르기</h2>
+    <div id="items"><div class="sub">저장된 자료를 읽는 중입니다.</div></div>
+    <div class="total"><span>백업 파일 크기</span><b id="total">-</b></div>
+    <form id="bkForm" autocomplete="off">
+      <label class="f">비밀번호<input id="p1" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="8자 이상, 글자 포함"></label>
+      <label class="f">비밀번호 다시 입력<input id="p2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
+      <label class="ck"><input id="pShow" type="checkbox"> 비밀번호 보기</label>
+      <button class="btn p" id="btnBackup" type="submit" disabled>암호화해서 백업</button>
+    </form>
+    <div class="msg" id="bkMsg" role="alert"></div>
+    <div class="sub">비밀번호는 저장하지 않습니다. 잊으면 백업 파일을 열 수 없습니다. AI 대화와 최근 조회 목록은 백업하지 않습니다.</div>
+  </section>
+
+  <section class="card">
+    <h2>백업 파일로 복원하기</h2>
+    <button class="btn" id="btnPick" type="button">백업 파일 고르기</button><input id="file" type="file" accept=".json,application/json" hidden>
+    <form id="rsPw" hidden autocomplete="off" style="margin-top:14px"><label class="f">백업할 때 정한 비밀번호<input id="rp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn p" type="submit" id="btnOpen">파일 열기</button></form>
+    <div id="rsBox" hidden style="margin-top:14px">
+      <div class="sub" id="rsInfo"></div><div id="rsItems"></div>
+      <div id="rsModes" style="margin:8px 0"><div style="font-weight:700">지금 자료와 다른 것</div>
+        <label class="mode"><input type="radio" name="md" value="keep" checked><span>지금 자료를 그대로 둡니다. 새 자료만 추가합니다.</span></label>
+        <label class="mode"><input type="radio" name="md" value="over"><span>백업 파일의 값으로 바꿉니다. 지금 값은 없어집니다.</span></label></div>
+      <button class="btn p" id="btnRestore" type="button">복원하기</button>
+    </div>
+    <div class="msg" id="rsMsg" role="alert"></div>
+    <div class="sub">백업에 없는 자료는 지우지 않습니다. 복원하기 전에 열려 있는 다른 두당 화면을 닫으세요. 화면별로 만든 백업 파일은 그 화면에서 엽니다.</div>
+  </section>
+
+  <section class="card"><h2>백업 기록</h2><div id="logs"></div><div class="sub" style="margin-top:8px">이 화면에서 만든 백업만 최근 30건까지 이 브라우저에 남습니다. 농가 이름은 남기지 않습니다.</div></section>
+</main>
+<script>
+/* ===== 두당 보안 저장소 DSec v1 (모든 페이지에 같은 코드) =====
+   - 자료: localStorage에 AES-256-GCM으로 암호화해 둔다. 이름(농가명 포함)도 암호화 자료 안에 넣고, 저장 이름은 해시만 쓴다.
+   - 열쇠: IndexedDB '__dudang_keyvault'에 '꺼낼 수 없는' CryptoKey로 둔다. 기기·브라우저마다 다르다. 코드·백업 파일에는 없다.
+   - 옛 방식(ENC1·평문) 자료는 새로 저장하고 다시 열어 같은지 확인한 뒤에만 지운다.
+   - 열쇠 저장을 못 하는 브라우저는 옛 방식(ENC1)을 그대로 쓴다(자료 손실 없음). */
+(function(){
+  "use strict";
+  if(window.DSec) return;
+  var P="dudang_x2_", CK="dudang!cache$2026#key", LS=null;
+  try{ LS=window.localStorage; }catch(e){}
+  var key=null, mac=null, scopes={}, cache=new Map(), phys=new Map(), stamp=new Map(), seen=new Map(), dirty=new Set(), ver=new Map(), pendOf=new Map(), locked=new Set(), keepOld=new Set();   // keepOld: 옛 방식 자료가 아직 남아 있는 이름
+  var running=null, scanning=Promise.resolve(), leaving=false, warned=false, resolveReady, ready=new Promise(function(r){ resolveReady=r; }), started=false;
+
+  function scopeOf(k){ k=String(k);
+    if(/^dudang_(breeding|beeffat|beef|dairy|pig|layer|broiler)_/.test(k)) return "sv";
+    if(/^dudang_gachuk_(?!autocoef_)/.test(k)) return "gc";
+    if(k==="dudangAI_sessions") return "ai";
+    if(k==="dudang_insem_recent_v1") return "rc";
+    if(k==="cattle_mgrs") return "ct";
+    if(k==="dudang_chukbi_recs"||k==="dudang_chukbi_set") return "cb";
+    if(k==="dudang_trace_req"||k==="dudang_trace_res"||k==="dudang_ai_handoff") return "tx";
+    return ""; }
+  function lsGet(k){ try{ return LS?LS.getItem(k):null; }catch(e){ return null; } }
+  function lsDel(k){ try{ LS.removeItem(k); }catch(e){} }
+  function lsKeys(){ var a=[]; try{ for(var i=0;i<LS.length;i++){ var k=LS.key(i); if(k!=null) a.push(k); } }catch(e){} return a; }
+  // 옛 방식(ENC1): 옮기기·비상 저장에만 쓴다
+  function xor(s){ var o=""; for(var i=0;i<s.length;i++) o+=String.fromCharCode(s.charCodeAt(i)^CK.charCodeAt(i%CK.length)); return o; }
+  function enc1(s){ return "ENC1:"+btoa(unescape(encodeURIComponent(xor(s)))); }
+  function dec1(s){ if(typeof s!=="string"||s.slice(0,5)!=="ENC1:") return s; return xor(decodeURIComponent(escape(atob(s.slice(5))))); }
+  function b64(u){ var s=""; for(var i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); }
+  function u8(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  var te=new TextEncoder(), td=new TextDecoder();
+
+  /* ---- 열쇠 ---- */
+  function idb(fn){ return new Promise(function(res,rej){ var q; try{ q=indexedDB.open("__dudang_keyvault",1); }catch(e){ return rej(e); }
+    var tm=setTimeout(function(){ rej(new Error("keyvault timeout")); },8000);
+    q.onupgradeneeded=function(){ q.result.createObjectStore("keys"); };
+    q.onerror=function(){ clearTimeout(tm); rej(q.error); };
+    q.onsuccess=function(){ clearTimeout(tm); var db=q.result, out; try{ var t=db.transaction("keys",fn.rw?"readwrite":"readonly"); fn(t.objectStore("keys"),function(v){ out=v; });
+      t.oncomplete=function(){ db.close(); res(out); }; t.onerror=t.onabort=function(){ db.close(); rej(t.error||new Error("keyvault abort")); }; }catch(e){ db.close(); rej(e); } }; }); }
+  function readKeys(){ return idb(function(st,out){ var q=st.get("v1"); q.onsuccess=function(){ out(q.result||null); }; }); }
+  function okKeys(k){ return !!(k&&k.a&&k.m&&k.a.type==="secret"&&k.m.type==="secret"&&!k.a.extractable&&!k.m.extractable); }
+  async function openVault(){
+    if(!LS||!window.indexedDB||!window.crypto||!crypto.subtle) throw new Error("unsupported");
+    var k=await readKeys();
+    if(!k){
+      var na=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+      var nm=await crypto.subtle.generateKey({name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+      var put=function(st){ var q=st.get("v1"); q.onsuccess=function(){ if(!q.result) st.put({a:na,m:nm},"v1"); }; }; put.rw=true;   // 다른 탭이 먼저 만들었으면 그 열쇠를 쓴다
+      await idb(put); k=await readKeys();
+    }
+    if(!okKeys(k)) throw new Error("bad key");
+    // 자가 검증: 저장소에서 다시 읽은 열쇠로 암호화·복호화가 되는지 확인
+    var iv=crypto.getRandomValues(new Uint8Array(12)), ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k.a,te.encode("두당")), k2=await readKeys();
+    if(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k2.a,ct))!=="두당") throw new Error("self test");
+    key=k2.a; mac=k2.m; }
+  async function macHex(s){ var h=new Uint8Array(await crypto.subtle.sign("HMAC",mac,te.encode(s))), o=""; for(var i=0;i<16;i++) o+=("0"+h[i].toString(16)).slice(-2); return o; }
+  async function sealStr(s,name){ var iv=crypto.getRandomValues(new Uint8Array(12)), ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv,additionalData:te.encode(name)},key,te.encode(s))), u=new Uint8Array(12+ct.length); u.set(iv); u.set(ct,12); return "X2:"+b64(u); }
+  async function openStr(raw,name){ if(String(raw).slice(0,3)!=="X2:") throw new Error("format"); var u=u8(raw.slice(3)); return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12),additionalData:te.encode(name)},key,u.subarray(12))); }
+
+  /* ---- 쓰기 ---- */
+  function bump(k){ ver.set(k,(ver.get(k)||0)+1); }
+  function writePend(k){ var n=pendOf.get(k)||(P+"pend_"+Math.random().toString(36).slice(2,12)); try{ LS.setItem(n,enc1(JSON.stringify({k:k,v:cache.get(k),t:Date.now()}))); pendOf.set(k,n); }catch(e){} }
+  function dropPend(k){ var n=pendOf.get(k); if(n){ lsDel(n); pendOf.delete(k); } }
+  async function persist(k){
+    for(;;){ var g=ver.get(k), v=cache.get(k); if(v===undefined){ dirty.delete(k); dropPend(k); return null; }
+      var n=phys.get(k)||(P+scopeOf(k)+"_"+await macHex(k)), t=Date.now(), raw=await sealStr(JSON.stringify([k,v,t]),n);
+      if(ver.get(k)!==g) continue;
+      LS.setItem(n,raw); seen.set(n,raw); phys.set(k,n); stamp.set(k,t); dirty.delete(k); dropPend(k);
+      if(keepOld.has(k)){ try{ var chk=JSON.parse(await openStr(lsGet(n),n)); if(chk[0]===k&&chk[2]===t){ lsDel(k); keepOld.delete(k); } }catch(e){} }   // 새 저장이 확인되면 남아 있던 옛 자료를 지운다
+      return n; } }
+  function pump(){ if(running) return running;
+    running=(async function(){ while(dirty.size){ var k=dirty.values().next().value; try{ await persist(k); }
+      catch(e){ dirty.delete(k); var v=cache.get(k); if(v!==undefined){ try{ LS.setItem(k,enc1(v)); keepOld.add(k); dropPend(k); }catch(_){ failed(); } } } } })().finally(function(){ running=null; if(dirty.size) pump(); });
+    return running; }
+  function failed(){ if(warned) return; warned=true; bar("⚠️ 저장 공간이 부족해 저장하지 못했습니다. 백업한 뒤 안 쓰는 농가를 지우세요."); }
+
+  /* ---- 읽기·옮기기 ---- */
+  async function scan(){
+    var names=lsKeys(), present={}, pend=[], i, n;
+    if(!key){ names.forEach(function(x){ var s=x.indexOf(P)===0?x.slice(P.length).split("_")[0]:""; if(s&&s!=="pend"&&scopes[s]) locked.add(x); }); }
+    for(i=0;i<names.length;i++){ n=names[i]; if(n.indexOf(P)!==0) continue;
+      var s=n.slice(P.length).split("_")[0]; if(s==="pend"){ pend.push(n); continue; } if(!scopes[s]||!key) continue;
+      present[n]=1; var raw=lsGet(n); if(raw==null||seen.get(n)===raw) continue;
+      var a; try{ a=JSON.parse(await openStr(raw,n)); }catch(e){ if(lsGet(n)===raw) locked.add(n); continue; }
+      if(lsGet(n)!==raw||dirty.has(a[0])) continue;
+      locked.delete(n); seen.set(n,raw); phys.set(a[0],n); cache.set(a[0],a[1]); stamp.set(a[0],a[2]||0); }
+    if(key) Array.from(phys.entries()).forEach(function(e){ if(!dirty.has(e[0])&&lsGet(e[1])==null){ cache.delete(e[0]); phys.delete(e[0]); seen.delete(e[1]); stamp.delete(e[0]); } });   // 다른 탭에서 지운 자료
+    // 비상 저장분(창을 닫는 순간 아직 암호화가 안 끝난 자료)
+    for(i=0;i<pend.length;i++){ var pr=lsGet(pend[i]), p; if(pr==null) continue; try{ p=JSON.parse(dec1(pr)); }catch(e){ continue; }
+      if(!p||!scopes[scopeOf(p.k)]||typeof p.v!=="string"||pendOf.get(p.k)===pend[i]) continue;
+      if(!key){ if(lsGet(p.k)==null){ try{ LS.setItem(p.k,enc1(p.v)); lsDel(pend[i]); }catch(e){} } continue; }
+      if(p.t>=(stamp.get(p.k)||0)&&!dirty.has(p.k)){ cache.set(p.k,p.v); bump(p.k); if(!(await verified(p.k,p.v))) continue; }
+      lsDel(pend[i]); }
+    // 옛 방식 자료 옮기기
+    if(key) for(i=0;i<names.length;i++){ n=names[i]; var sc=n.indexOf(P)===0?"":scopeOf(n); if(!sc||!scopes[sc]) continue;
+      var lr=lsGet(n), v; if(lr==null) continue; try{ v=dec1(lr); if(typeof v!=="string") continue; JSON.parse(v); }catch(e){ continue; }   // 읽을 수 없는 자료는 건드리지 않는다
+      if(cache.has(n)&&cache.get(n)!==v&&sc!=="tx") v=merge(cache.get(n),v);   // 둘 다 있으면 합친다. 같은 달·같은 항목은 옛 방식 쪽(나중에 쓴 것)을 쓴다
+      cache.set(n,v); bump(n);
+      if(await verified(n,v)){ if(lsGet(n)===lr) lsDel(n); } else keepOld.add(n); } }
+  function merge(a,b){ try{ var x=JSON.parse(a), y=JSON.parse(b);
+      if(Array.isArray(x)&&Array.isArray(y)){ var idOf=function(e){ return e&&typeof e==="object"?(e.farm_no!==undefined?[e.farm_no,e.survey_year,e.survey_month,e.sheet_type].join("|"):(e.id!==undefined?"id:"+e.id:JSON.stringify(e))):"v:"+e; }, has={};
+        y.forEach(function(e){ has[idOf(e)]=1; }); return JSON.stringify(y.concat(x.filter(function(e){ return !has[idOf(e)]; }))); }
+      if(x&&y&&typeof x==="object"&&typeof y==="object"&&!Array.isArray(x)&&!Array.isArray(y)) return JSON.stringify(Object.assign({},x,y)); }catch(e){} return b; }
+  async function verified(k,v){ try{ var n=await persist(k); if(!n) return false; var a=JSON.parse(await openStr(lsGet(n),n)); return a[0]===k&&(a[1]===v||a[1]===cache.get(k)); }catch(e){ return false; } }
+  function refresh(){ scanning=scanning.then(scan,scan).catch(function(){}); return scanning; }
+
+  /* ---- 안내줄 ---- */
+  function bar(msg){ function go(){ var d=document.createElement("div"); d.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:2147483000;background:#742a2a;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start";
+      var t=document.createElement("div"); t.style.flex="1"; t.textContent=msg; var b=document.createElement("button"); b.type="button"; b.textContent="닫기"; b.style.cssText="background:#fff;color:#742a2a;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer"; b.onclick=function(){ d.remove(); }; d.appendChild(t); d.appendChild(b); document.body.appendChild(d); }
+    if(document.body) go(); else document.addEventListener("DOMContentLoaded",go); }
+  function lockedNotice(n){ if(!n) return; bar(key?("⚠️ 이 브라우저에서 열 수 없는 자료가 "+n+"건 있습니다. 열쇠가 지워졌거나 바뀐 경우입니다. 백업 파일이 있으면 가져오기로 복구하세요."):("⚠️ 보안 저장소를 열지 못해 저장된 자료 "+n+"건을 보여 주지 못합니다. 자료는 지워지지 않았습니다. 새로고침하거나 브라우저를 다시 여세요.")); }
+
+  /* ---- 공개 함수(localStorage와 같은 모양) ---- */
+  function managed(k){ var s=scopeOf(k); return !!(s&&scopes[s]); }
+  function keys(){ if(key) return Array.from(cache.keys()); return lsKeys().filter(function(k){ return k.indexOf(P)!==0&&managed(k); }); }
+  var D={
+    ready:ready, get on(){ return !!key; }, get lockedCount(){ return locked.size; },
+    init:function(list){ (list||[]).forEach(function(s){ scopes[s]=1; }); if(started) return refresh(); started=true;
+      openVault().catch(function(e){ key=null; mac=null; try{ console.warn("DSec: 옛 방식 저장을 씁니다 -",e&&e.message); }catch(_){} }).then(refresh).then(function(){
+        var c=0; locked.forEach(function(n){ if(/^dudang_x2_(sv|gc|ai|ct)_/.test(n)) c++; }); lockedNotice(c); resolveReady(); }); return ready; },
+    getItem:function(k){ if(!managed(k)){ var r0=lsGet(k); if(r0!=null&&scopeOf(k)){ try{ return dec1(r0); }catch(e){ return null; } } return r0; } if(key) return cache.has(k)?cache.get(k):null; var r=lsGet(k); if(r==null) return null; try{ return dec1(r); }catch(e){ return null; } },
+    setItem:function(k,v){ v=String(v); if(!managed(k)){ LS.setItem(k,v); return; } if(!key){ try{ LS.setItem(k,enc1(v)); }catch(e){ failed(); } return; }
+      if(cache.get(k)===v&&!dirty.has(k)&&phys.has(k)) return; cache.set(k,v); bump(k); dirty.add(k); if(leaving) writePend(k); pump(); },
+    removeItem:function(k){ if(!managed(k)){ lsDel(k); return; } lsDel(k); if(!key) return; cache.delete(k); bump(k); dirty.delete(k); dropPend(k); var n=phys.get(k); if(n){ lsDel(n); seen.delete(n); phys.delete(k); stamp.delete(k); } },
+    get length(){ return keys().length; }, key:function(i){ var a=keys(); return i<a.length?a[i]:null; }, keys:keys,
+    flush:async function(){ while(dirty.size||running) await pump(); }, refresh:refresh, notice:lockedNotice,
+    // IndexedDB 행 암호화용
+    mac:macHex,
+    seal:async function(o){ var iv=crypto.getRandomValues(new Uint8Array(12)); return {iv:iv,ct:await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,te.encode(JSON.stringify(o)))}; },
+    open:async function(x){ return JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.iv},key,x.ct))); }
+  };
+  window.DSec=D;
+  function emergency(){ if(key) dirty.forEach(writePend); }
+  window.addEventListener("pagehide",function(){ leaving=true; emergency(); });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") emergency(); });
+  window.addEventListener("pageshow",function(e){ leaving=false; if(e.persisted&&started) refresh(); });
+  window.addEventListener("storage",function(e){ if(started&&e.key&&(e.key.indexOf(P)===0||managed(e.key))) refresh(); });
+})();
+</script>
+<script>
+"use strict";
+/* ===== 전체 백업·복원 [v142] =====
+   - 네 화면의 자료를 읽어 파일 1개로 만든다. 브라우저 안에서만 처리한다. 밖으로 보내지 않는다.
+   - 파일: PBKDF2-SHA256 210,000회 + AES-256-GCM. 비밀번호는 저장하지 않는다. 암호 없는 파일은 만들지 않는다.
+   - 저장 이름과 DB 구조는 survey·gachuk·chukbi·cattle 화면과 같아야 한다. */
+const $=id=>document.getElementById(id), APP="dudang-all", LOG_KEY="dudang_backup_log";
+const PARTS=[["sv","축비 조사표"],["gc","가축동향조사표"],["cb","생산비 분석"],["ct","소 이력"]], NAME=Object.fromEntries(PARTS);
+const RE={sv:/^dudang_(breeding|beeffat|beef|dairy|pig|layer|broiler)_([\s\S]+)$/, gc:/^dudang_gachuk_(pig|chicken|duck)_([\s\S]+)$/};
+const SETS=["coeffs","basis","rules"];
+// 화면마다 하나씩 있는 설정값: 가축동향 돼지 자동계산 계수, 소 이력 지육률
+const NUM=/^[\d.]{1,12}$/, ONE={gc:{key:"dudang_gachuk_autocoef_pig",nm:"자동계산 계수",get:r=>{ let o={}; try{ o=JSON.parse(r); }catch(e){} return okCoef(o); },put:JSON.stringify}, ct:{key:"cattle_rate",nm:"지육률 설정",get:r=>NUM.test(r)?String(r):null,put:String}};
+function okCoef(o){ const c={}; if(o&&typeof o==="object") ["turn","lit","dd"].forEach(k=>{ if(NUM.test(o[k])) c[k]=String(o[k]); }); return Object.keys(c).length?c:null; }
+const readOne=p=>{ const r=DSec.getItem(ONE[p].key); return r==null?null:ONE[p].get(r); };
+const te=new TextEncoder(), isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x), z2=n=>String(n).padStart(2,"0");
+const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+const okKey=k=>/^[\w-]{1,30}$/.test(k)&&k!=="__proto__"&&k!=="constructor"&&k!=="prototype";
+const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
+const fmtTime=t=>{ const d=new Date(t); return `${d.getFullYear()}-${z2(d.getMonth()+1)}-${z2(d.getDate())} ${z2(d.getHours())}:${z2(d.getMinutes())}`; };
+function ago(t){ const a=new Date(t), b=new Date(), n=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5); return n<=0?"오늘":n===1?"어제":n+"일 전"; }
+function say(id,t,ok){ const m=$(id); m.textContent=t||""; m.className="msg"+(t?(ok?" good":" bad"):""); }
+
+/* ---- 암호 (다른 화면과 같은 방식) ---- */
+function pwProblem(pw){ pw=String(pw||"").trim(); if(!pw) return "비밀번호를 넣어야 내보낼 수 있습니다."; if(pw.length<8) return "비밀번호는 8자 이상이어야 합니다."; if(/^\d+$/.test(pw)) return "숫자만으로는 쉽게 풀립니다. 글자를 섞어 주세요."; if(/^(.)\1+$/.test(pw)) return "같은 글자만 반복하면 쉽게 풀립니다."; return ""; }
+function bkB64(u8){ let s=""; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
+function bkU8(s){ return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
+async function bkKey(pw,salt,iter){ const base=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]); }
+async function bkEncrypt(txt,pw){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), iter=210000;
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await bkKey(pw,salt,iter),te.encode(txt));
+  return JSON.stringify({app:APP,enc:true,v:1,iter,salt:bkB64(salt),iv:bkB64(iv),data:bkB64(new Uint8Array(ct))}); }
+async function bkDecrypt(p,pw){ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:bkU8(p.iv)},await bkKey(pw,bkU8(p.salt),+p.iter||210000),bkU8(p.data)); return JSON.parse(new TextDecoder().decode(pt)); }
+// 암호화한 파일의 크기를 미리 계산한다. 내용이 같으면 실제 파일 크기와 같다
+const HEAD=JSON.stringify({app:APP,enc:true,v:1,iter:210000,salt:"x".repeat(24),iv:"x".repeat(16),data:""}).length;
+const encSize=n=>HEAD+4*Math.ceil((n+16)/3);
+
+/* ---- IndexedDB (생산비 분석 "dudang", 소 이력 "cattleDB") ---- */
+const req=q=>new Promise((res,rej)=>{ q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); });
+const done=t=>new Promise((res,rej)=>{ t.oncomplete=()=>res(); t.onerror=t.onabort=()=>rej(t.error||new Error("저장 실패")); });
+function openIdb(name,up){ return new Promise((res,rej)=>{ const q=indexedDB.open(name,1), tm=setTimeout(()=>rej(new Error("시간 초과")),8000);
+  q.onupgradeneeded=()=>up(q.result); q.onsuccess=()=>{ clearTimeout(tm); res(q.result); }; q.onerror=q.onblocked=()=>{ clearTimeout(tm); rej(q.error||new Error("열기 실패")); }; }); }
+const openCb=()=>openIdb("dudang",db=>{ if(!db.objectStoreNames.contains("records")) db.createObjectStore("records",{keyPath:"id",autoIncrement:true}).createIndex("period",["farm_no","survey_year","survey_month","sheet_type"]); if(!db.objectStoreNames.contains("settings")) db.createObjectStore("settings",{keyPath:"key"}); });
+const openCt=()=>openIdb("cattleDB",db=>{ if(!db.objectStoreNames.contains("records")) db.createObjectStore("records",{keyPath:"traceNo"}); });
+async function using(open,fn){ const db=await open(); try{ return await fn(db); }finally{ db.close(); } }
+async function readRows(db,keepId){ const out=[]; let locked=0; for(const row of await req(db.transaction("records").objectStore("records").getAll())){
+    try{ if(row._x&&!DSec.on) throw 0; const r=row._x?await DSec.open(row._x):Object.assign({},row); if(keepId) r.id=row.id; out.push(r); }catch(e){ locked++; } } return {out,locked}; }
+const cbKey=r=>[r.farm_no,r.survey_year,r.survey_month,r.sheet_type].join("|");
+const xid=async k=>"x2:"+await DSec.mac("cattle:"+k);
+
+/* ---- 읽기 ---- */
+function readStores(p){ const out=[]; for(const k of DSec.keys()){ const m=RE[p].exec(k); if(!m) continue; let s; try{ s=JSON.parse(DSec.getItem(k)); }catch(e){ continue; } if(isObj(s)&&Object.keys(s).length) out.push({sp:m[1],farm:m[2],store:s}); } return out; }
+function mgrs(){ try{ const a=JSON.parse(DSec.getItem("cattle_mgrs")||"[]"); return Array.isArray(a)?a.filter(x=>typeof x==="string"):[]; }catch(e){ return []; } }
+async function readAll(){ const r={sv:{farms:readStores("sv")},gc:{farms:readStores("gc"),one:readOne("gc")},locked:0,fail:[]};
+  try{ await using(openCb,async db=>{ const a=await readRows(db); a.out.forEach(x=>delete x.id); const set={}; for(const k of SETS){ const v=await req(db.transaction("settings").objectStore("settings").get(k)); if(v&&v.value!=null) set[k]=v.value; } r.cb={records:a.out,settings:set}; r.locked+=a.locked; }); }catch(e){ r.fail.push("cb"); }
+  try{ await using(openCt,async db=>{ const a=await readRows(db); r.ct={records:a.out,mgrs:mgrs(),one:readOne("ct")}; r.locked+=a.locked; }); }catch(e){ r.fail.push("ct"); }
+  r.locked+=DSec.lockedCount; return r; }
+const span=l=>l.reduce((n,f)=>n+Object.keys(f.store).length,0);
+function count(p,d){ if(!d) return {n:0,txt:""};
+  if(p==="sv") return {n:d.farms.length,txt:`농가 ${d.farms.length}곳 · ${span(d.farms)}개월`};
+  if(p==="gc") return {n:d.farms.length+(d.one?1:0),txt:`농가 ${d.farms.length}곳 · ${span(d.farms)}개 연도`+(d.one?" · "+ONE.gc.nm:"")};
+  if(p==="cb"){ const s=Object.keys(d.settings).length; return {n:d.records.length+s,txt:`농가 ${new Set(d.records.map(r=>r.farm_no).filter(x=>x)).size}곳 · ${d.records.length}행`+(s?` · 설정 ${s}개`:"")}; }
+  return {n:d.records.length+d.mgrs.length+(d.one?1:0),txt:`소 ${d.records.length}두`+(d.mgrs.length?` · 경영자 ${d.mgrs.length}명`:"")+(d.one?" · "+ONE.ct.nm:"")}; }
+
+/* ---- 백업 화면 ---- */
+let CUR=null, SIZE={}, loading=null, busy=false; const off=new Set();
+const picked=()=>PARTS.map(p=>p[0]).filter(p=>CUR&&count(p,CUR[p]).n&&!off.has(p));
+const pack=(d,ps,at)=>JSON.stringify({app:APP,v:1,at,parts:Object.fromEntries(ps.map(p=>[p,d[p]]))});
+const AT0=new Date(0).toISOString();
+function rawSize(ps){ return te.encode(JSON.stringify({app:APP,v:1,at:AT0,parts:{}})).length+ps.reduce((n,p)=>n+SIZE[p]+p.length+3,0)+Math.max(0,ps.length-1); }
+function load(){ if(loading) return loading; loading=(async()=>{ await DSec.refresh(); const r=await readAll(); PARTS.forEach(([p])=>{ SIZE[p]=r[p]?te.encode(JSON.stringify(r[p])).length:0; }); CUR=r; drawItems(); })().finally(()=>{ loading=null; }); return loading; }
+const reload=()=>load().catch(e=>say("bkMsg","자료를 읽지 못했습니다: "+(e&&e.message||e)));
+function drawItems(){ const box=$("items"); box.textContent=""; const last=readLog().last;
+  PARTS.forEach(([p,nm])=>{ const c=count(p,CUR[p]), bad=CUR.fail.includes(p), l=el("label","it"+(c.n?"":" off")), i=el("input"); i.type="checkbox"; i.disabled=!c.n; i.checked=!!c.n&&!off.has(p); i.dataset.p=p; i.onchange=()=>{ i.checked?off.delete(p):off.add(p); drawTotal(); };
+    const b=el("div","b"); b.append(el("div","n",nm),el("div","sub",bad?"이 브라우저에서 읽지 못했습니다":c.n?c.txt:"저장된 자료가 없습니다")); if(c.n) b.append(el("div","sub",last[p]?`마지막 백업 ${fmtTime(last[p])} (${ago(last[p])})`:"백업한 적이 없습니다"));
+    l.append(i,b,el("span","z",c.n?fmtSize(4*Math.ceil(SIZE[p]/3)):"")); box.append(l); });
+  const n=$("lockNote"); n.hidden=!CUR.locked; n.textContent=CUR.locked?`이 브라우저에서 열 수 없는 자료가 ${CUR.locked}건 있습니다. 이 자료는 백업에 들어가지 않습니다.`:"";
+  drawTotal(); }
+function drawTotal(){ const ps=picked(); $("total").textContent=ps.length?fmtSize(encSize(rawSize(ps))):"-"; $("btnBackup").disabled=!ps.length||busy; }
+$("pShow").onchange=e=>{ $("p1").type=$("p2").type=e.target.checked?"text":"password"; };
+$("bkForm").onsubmit=async e=>{ e.preventDefault(); if(busy) return; say("bkMsg","");
+  if(!(window.crypto&&crypto.subtle)){ say("bkMsg","이 브라우저는 암호화를 지원하지 않아 백업하지 않았습니다. 최신 Chrome·Edge·Safari에서 하세요."); return; }
+  const pw=$("p1").value.trim(), bad=pwProblem(pw); if(bad){ say("bkMsg",bad); $("p1").focus(); return; }
+  if(!$("p2").value.trim()){ say("bkMsg","비밀번호를 한 번 더 입력하세요."); $("p2").focus(); return; }
+  if($("p2").value.trim()!==pw){ say("bkMsg","두 비밀번호가 다릅니다. 다시 입력하세요."); $("p2").value=""; $("p2").focus(); return; }
+  busy=true; $("btnBackup").disabled=true;
+  try{ await load(); const ps=picked(); if(!ps.length) throw new Error("백업할 자료가 없습니다");
+    const now=new Date(), txt=await bkEncrypt(pack(CUR,ps,now.toISOString()),pw), blob=new Blob([txt],{type:"application/json"});
+    const name=`두당_전체백업_${now.getFullYear()}${z2(now.getMonth()+1)}${z2(now.getDate())}_${z2(now.getHours())}${z2(now.getMinutes())}${z2(now.getSeconds())}.json`;
+    const a=el("a"), u=URL.createObjectURL(blob); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),10000);
+    addLog({t:+now,name,size:blob.size,parts:Object.fromEntries(ps.map(p=>[p,count(p,CUR[p]).txt]))});
+    $("p1").value=$("p2").value=""; $("pShow").checked=false; $("p1").type=$("p2").type="password";
+    say("bkMsg",`백업 파일을 만들었습니다(${fmtSize(blob.size)}). 다운로드 폴더에서 파일을 확인하세요.`,true);
+  }catch(err){ say("bkMsg","백업하지 못했습니다: "+(err&&err.message||err)+". 암호 없는 파일은 만들지 않습니다."); }
+  busy=false; drawItems(); };
+
+/* ---- 백업 기록 (이름·비밀번호는 남기지 않는다) ---- */
+function readLog(){ try{ const o=JSON.parse(localStorage.getItem(LOG_KEY)||"{}"); return {list:(Array.isArray(o.list)?o.list:[]).filter(x=>isObj(x)&&+x.t>0&&isObj(x.parts)),last:isObj(o.last)?o.last:{}}; }catch(e){ return {list:[],last:{}}; } }
+function addLog(x){ const o=readLog(); o.list.unshift(x); o.list=o.list.slice(0,30); Object.keys(x.parts).forEach(p=>{ o.last[p]=x.t; }); try{ localStorage.setItem(LOG_KEY,JSON.stringify(o)); }catch(e){} drawLog(); }
+function drawLog(){ const o=readLog(), b=$("logs"), f=o.list[0]; b.textContent="";
+  $("lastLine").textContent=f?`마지막 백업: ${fmtTime(f.t)} (${ago(f.t)})`:"아직 전체 백업을 하지 않았습니다"; $("lastSub").textContent=f?Object.keys(f.parts).map(p=>NAME[p]||p).join(", ")+" · "+fmtSize(+f.size||0):"자료를 고르고 비밀번호를 두 번 적으면 파일 1개로 저장합니다.";
+  if(!o.list.length){ b.append(el("div","sub","기록이 없습니다.")); return; }
+  o.list.forEach(x=>{ const d=el("div","log"), t=el("div","t"); t.append(el("span","",`${fmtTime(x.t)} (${ago(x.t)})`),el("span","",fmtSize(+x.size||0))); d.append(t); Object.keys(x.parts).forEach(p=>d.append(el("div","sub",`${NAME[p]||p}: ${x.parts[p]}`))); b.append(d); }); }
+
+/* ---- 복원 ---- */
+let FILE=null, PLAN=null;
+function sig(v){ if(Array.isArray(v)) return "["+v.map(sig).join()+"]"; if(isObj(v)) return "{"+Object.keys(v).filter(k=>v[k]!=null&&v[k]!=="").sort().map(k=>JSON.stringify(k)+":"+sig(v[k])).join()+"}"; return JSON.stringify(v==null||v===""?null:v); }
+function cbGroups(rows){ const g=new Map(); rows.forEach(r=>{ const k=cbKey(r); if(!g.has(k)) g.set(k,[]); g.get(k).push(r); }); return g; }
+const gSig=a=>a.map(sig).sort().join("\n"), ctSig=r=>sig(Object.assign({},r,{savedAt:null}));
+// 파일 내용을 검사해 쓸 수 있는 것만 남긴다. bad는 건너뛴 수
+function clean(d){ if(!isObj(d)||d.app!==APP||!isObj(d.parts)) return null; const o={bad:0,at:d.at}, P=d.parts;
+  for(const p of ["sv","gc"]) if(isObj(P[p])&&Array.isArray(P[p].farms)) o[p]=P[p].farms.filter(f=>{ const ok=isObj(f)&&typeof f.farm==="string"&&f.farm.trim()&&!/[<>]/.test(f.farm)&&isObj(f.store)&&RE[p].test((p==="sv"?"dudang_":"dudang_gachuk_")+f.sp+"_"+f.farm); if(!ok) o.bad++; return ok; }).map(f=>{ const s={}; Object.keys(f.store).forEach(k=>{ if(okKey(k)&&isObj(f.store[k])) s[k]=f.store[k]; else o.bad++; }); return {sp:f.sp,farm:f.farm,store:s}; });
+  if(isObj(P.cb)&&Array.isArray(P.cb.records)){ o.cb={records:P.cb.records.filter(r=>{ const ok=isObj(r)&&typeof r.sheet_type==="string"&&isObj(r.payload); if(!ok) o.bad++; return ok; }).map(r=>{ const c=Object.assign({},r); delete c.id; delete c._x; return c; }),settings:{}}; if(isObj(P.cb.settings)) SETS.forEach(k=>{ const v=P.cb.settings[k]; if(k==="basis"?typeof v==="string":isObj(v)) o.cb.settings[k]=v; }); }
+  if(isObj(P.ct)&&Array.isArray(P.ct.records)) o.ct={records:P.ct.records.filter(r=>{ const ok=isObj(r)&&typeof r.traceNo==="string"&&r.traceNo&&!r._x; if(!ok) o.bad++; return ok; }),mgrs:(Array.isArray(P.ct.mgrs)?P.ct.mgrs:[]).filter(x=>typeof x==="string"&&x.trim())};
+  if(o.gc) o.gc.one=okCoef(P.gc.one); if(o.ct) o.ct.one=P.ct.one!=null?ONE.ct.get(P.ct.one):null;
+  return o; }
+// 지금 자료와 견줘 새 것(add)·다른 것(diff)·같은 것(same)으로 나눈다
+function plan(b,now){ const o={};
+  for(const p of ["sv","gc"]) if(b[p]){ const cur=new Map(now[p].farms.map(f=>[f.sp+"|"+f.farm,f.store])), r=o[p]={add:[],diff:[],same:0}; b[p].forEach(f=>{ const s=cur.get(f.sp+"|"+f.farm)||{}; Object.keys(f.store).forEach(k=>{ const x={f,k}; if(s[k]===undefined) r.add.push(x); else if(sig(s[k])===sig(f.store[k])) r.same++; else r.diff.push(x); }); }); }
+  if(b.cb&&now.cb){ const cur=cbGroups(now.cb.records), r=o.cb={add:[],diff:[],same:0}; cbGroups(b.cb.records).forEach((rows,k)=>{ const c=cur.get(k); if(!c) r.add.push({rows}); else if(gSig(c)===gSig(rows)) r.same++; else r.diff.push({rows}); });
+    Object.keys(b.cb.settings).forEach(k=>{ const v=b.cb.settings[k], c=now.cb.settings[k]; if(c==null) r.add.push({set:k,v}); else if(sig(c)===sig(v)) r.same++; else r.diff.push({set:k,v}); }); }
+  if(b.ct&&now.ct){ const cur=new Map(now.ct.records.map(r=>[r.traceNo,r])), r=o.ct={add:[],diff:[],same:0,mgrs:b.ct.mgrs.filter(m=>!now.ct.mgrs.includes(m))}; b.ct.records.forEach(x=>{ const c=cur.get(x.traceNo); if(!c) r.add.push(x); else if(ctSig(c)===ctSig(x)) r.same++; else r.diff.push(x); }); }
+  for(const p of ["gc","ct"]) if(o[p]&&b[p].one!=null){ const c=now[p].one; o[p].one={v:b[p].one,st:c==null?"add":sig(c)===sig(b[p].one)?"same":"diff"}; }
+  return o; }
+const UNIT={sv:"개월",gc:"개 연도",cb:"건",ct:"두"};
+$("btnPick").onclick=()=>$("file").click();
+$("file").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; $("rsBox").hidden=$("rsPw").hidden=true; PLAN=FILE=null; say("rsMsg",""); let p=null; try{ p=JSON.parse(await f.text()); }catch(err){} e.target.value="";
+  if(!isObj(p)||p.app!==APP||p.enc!==true){ const w=isObj(p)&&{"dudang":"축비 조사표","dudang-gachuk":"가축동향조사표","dudang-chukbi":"생산비 분석","소이력관리":"소 이력"}[p.app]; say("rsMsg",w?`${w} 화면에서 만든 백업 파일입니다. ${w} 화면에서 여세요.`:"두당 전체 백업 파일이 아닙니다. 지금 자료는 그대로입니다."); return; }
+  FILE=p; $("rsPw").hidden=false; $("rp").value=""; $("rp").focus(); };
+$("rsPw").onsubmit=async e=>{ e.preventDefault(); if(!FILE||busy) return; busy=true; say("rsMsg",""); $("btnOpen").disabled=true;
+  try{ let d; try{ d=await bkDecrypt(FILE,$("rp").value.trim()); }catch(err){ say("rsMsg","비밀번호가 틀렸거나 파일이 손상되었습니다. 지금 자료는 그대로입니다."); return; }
+    const b=clean(d); if(!b){ say("rsMsg","두당 전체 백업 파일이 아닙니다. 지금 자료는 그대로입니다."); return; }
+    await load(); PLAN=plan(b,CUR); $("rp").value=""; $("rsPw").hidden=true; drawPlan(b);
+  }catch(err){ say("rsMsg","파일을 열지 못했습니다: "+(err&&err.message||err)); }
+  finally{ busy=false; $("btnOpen").disabled=false; drawTotal(); } };
+function drawPlan(b){ const box=$("rsItems"), at=Date.parse(b.at); box.textContent=""; let any=0, diff=0;
+  $("rsInfo").textContent=(at?`${fmtTime(at)}에 만든 백업입니다.`:"")+(b.bad?` 읽을 수 없는 자료 ${b.bad}건은 건너뜁니다.`:"");
+  PARTS.forEach(([p,nm])=>{ const r=PLAN[p]; if(!r){ if(b[p]) box.append(el("div","sub",nm+": 이 브라우저에서 저장소를 열지 못해 복원할 수 없습니다.")); return; } const one=r.one?r.one.st:"", n=r.add.length+r.diff.length+(r.mgrs?r.mgrs.length:0)+(one==="add"||one==="diff"?1:0), l=el("label","it"+(n?"":" off")), i=el("input"); any+=n; diff+=r.diff.length+(one==="diff"?1:0); i.type="checkbox"; i.disabled=!n; i.checked=!!n; i.dataset.r=p;
+    const t=el("div","b"); t.append(el("div","n",nm),el("div","sub",`새 자료 ${r.add.length}${UNIT[p]} · 다름 ${r.diff.length}${UNIT[p]} · 같음 ${r.same}${UNIT[p]}`+(r.mgrs&&r.mgrs.length?` · 새 경영자 ${r.mgrs.length}명`:"")+(one?` · ${ONE[p].nm} ${{add:"새로 추가",diff:"다름",same:"같음"}[one]}`:""))); l.append(i,t); box.append(l); });
+  $("rsModes").hidden=!diff; document.querySelector('input[name=md][value=keep]').checked=true; $("btnRestore").disabled=!any; $("rsBox").hidden=false; if(!any) say("rsMsg","복원할 것이 없습니다. 백업과 지금 자료가 같습니다.",true); }
+// 저장 공간이 모자라면 시작하지 않는다(일부만 복원되는 것을 막는다)
+function hasRoom(need){ if(need<=0) return true; const k="dudang_space_test"; try{ localStorage.setItem(k,"x".repeat(Math.ceil(need*1.4)+2000)); return true; }catch(e){ return false; }finally{ try{ localStorage.removeItem(k); }catch(e){} } }
+$("btnRestore").onclick=async()=>{ if(!PLAN||busy) return; const ps=[...document.querySelectorAll("[data-r]")].filter(i=>i.checked).map(i=>i.dataset.r), over=document.querySelector("input[name=md]:checked").value==="over"; if(!ps.length){ say("rsMsg","복원할 자료를 고르세요."); return; }
+  const work={}, ones=[]; let nAdd=0, nDiff=0; ps.forEach(p=>{ const r=PLAN[p], st=r.one&&r.one.st; if(st==="add"){ ones.push(p); nAdd++; } if(st==="diff"&&over){ ones.push(p); nDiff++; } work[p]=over?r.add.concat(r.diff):r.add; nAdd+=r.add.length; if(over) nDiff+=r.diff.length; }); const nm=ps.includes("ct")?PLAN.ct.mgrs.length:0;
+  if(!nAdd&&!nDiff&&!nm){ say("rsMsg","새로 추가할 자료가 없습니다. 다른 자료를 바꾸려면 위에서 '백업 파일의 값으로 바꿉니다'를 고르세요."); return; }
+  if(nDiff&&!confirm(`지금 자료 ${nDiff}건을 백업 파일의 값으로 바꿉니다. 지금 값은 되돌릴 수 없습니다.\n\n계속할까요?`)) return;
+  busy=true; $("btnRestore").disabled=true; say("rsMsg",""); const ok=[];
+  try{ const stores=new Map(); let need=0;
+    for(const p of ["sv","gc"]) (work[p]||[]).forEach(({f,k})=>{ const key=(p==="sv"?"dudang_":"dudang_gachuk_")+f.sp+"_"+f.farm; if(!stores.has(key)){ let s={}; try{ s=JSON.parse(DSec.getItem(key)||"{}"); }catch(e){} stores.set(key,isObj(s)?s:{}); need+=300; } stores.get(key)[k]=f.store[k]; need+=te.encode(JSON.stringify(f.store[k])).length; });
+    if(!hasRoom(need)) throw new Error("브라우저 저장 공간이 모자랍니다. 아무것도 바꾸지 않았습니다");
+    stores.forEach((s,k)=>DSec.setItem(k,JSON.stringify(s))); await DSec.flush(); ["sv","gc"].forEach(p=>{ if(work[p]) ok.push(NAME[p]); });
+    if(work.cb){ await using(openCb,async db=>{ const recs=work.cb.filter(x=>x.rows), keys=new Set(recs.map(x=>cbKey(x.rows[0]))), del=(await readRows(db,true)).out.filter(r=>keys.has(cbKey(r))).map(r=>r.id), rows=[]; for(const x of recs) for(const r of x.rows) rows.push(DSec.on?{_x:await DSec.seal(r)}:r);
+        const t=db.transaction(["records","settings"],"readwrite"), s=t.objectStore("records"), st=t.objectStore("settings"); del.forEach(id=>s.delete(id)); rows.forEach(r=>s.add(r)); work.cb.filter(x=>x.set).forEach(x=>st.put({key:x.set,value:x.v})); await done(t); }); ok.push(NAME.cb); }
+    if(work.ct){ await using(openCt,async db=>{ const rows=[]; for(const r of work.ct) rows.push(DSec.on?[{traceNo:await xid(r.traceNo),_x:await DSec.seal(r)},r.traceNo]:[r,null]); const t=db.transaction("records","readwrite"), s=t.objectStore("records"); rows.forEach(([r,old])=>{ s.put(r); if(old) s.delete(old); }); await done(t); });
+      if(nm){ DSec.setItem("cattle_mgrs",JSON.stringify(mgrs().concat(PLAN.ct.mgrs))); await DSec.flush(); } ok.push(NAME.ct); }
+    ones.forEach(p=>DSec.setItem(ONE[p].key,ONE[p].put(PLAN[p].one.v)));
+    PLAN=FILE=null; $("rsBox").hidden=true; say("rsMsg",`복원했습니다. 새 자료 ${nAdd}건을 추가하고 ${nDiff}건을 바꿨습니다.`+(nm?` 경영자 ${nm}명을 추가했습니다.`:""),true);
+  }catch(err){ say("rsMsg","복원하지 못했습니다: "+(err&&err.message||err)+"."+(ok.length?" 먼저 끝난 자료: "+ok.join(", ")+".":"")); }
+  busy=false; $("btnRestore").disabled=false; await reload(); };
+
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&CUR&&!busy) reload(); });
+window.addEventListener("pageshow",e=>{ if(e.persisted){ drawLog(); if(!busy) reload(); } });
+drawLog(); DSec.init(["sv","gc","cb","ct"]).then(reload);
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
-/* 두당 Service Worker · 저장: 2026-12-26 02:12 KST · [v141] 캐시 버전 올림(조사표 비밀번호 두 번 입력)
+/* 두당 Service Worker · 저장: 2026-12-28 03:49 KST · [v142] 캐시 버전 올림, backup.html 추가
    오프라인: 축종/용어/도우미/생산비 등 정적 콘텐츠 캐시.
    외부 API(카카오·람다·gtag)는 개입하지 않음 → 온라인에서만 동작(질병/소이력).
    콘텐츠 갱신 시 CACHE 버전을 올리세요. */
-const CACHE = 'dudang-v141-2026.1226';
+const CACHE = 'dudang-v142-2026.1228';
 const SHELL = [
   './', 'index.html', 'species.html', 'terms.html', 'helper.html', 'field.html', 'chukbi.html', 'chukbi_stats.html',
-  'cattle.html', 'cattle_all.html', 'cattle_price.html', 'insemination.html', 'disease.html', 'livestock.html', 'survey.html', 'gachuk.html', 'survey_breeding.html', 'survey_beef.html', 'chatbot.html', 'members.html', 'manifest.json',
+  'cattle.html', 'cattle_all.html', 'cattle_price.html', 'insemination.html', 'disease.html', 'livestock.html', 'survey.html', 'gachuk.html', 'backup.html', 'survey_breeding.html', 'survey_beef.html', 'chatbot.html', 'members.html', 'manifest.json',
   'js/hanwooApi.js', 'js/chatbot.js', 'js/chatbot.js?v=134', 'js/ai_widget.js', 'css/chatbot.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'data/terms.json', 'data/helper.json', 'data/codes.json', 'data/item_codes.json', 'data/info_sites.json', 'data/survey_schema.json', 'data/cattle_price/prices.json',
