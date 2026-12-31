@@ -2,8 +2,8 @@
  "_안내": "축산물 산지가격 통합 파일(다봄 실측). 소는 top-level data, 그 외 축종은 species.<축종>.data 에 저장. 단위는 축종마다 다름.",
  "unit": "천원/마리",
  "source": "축산물품질평가원 축산유통정보 다봄·농협중앙회",
- "latestDate": "2026-12-29",
- "updatedAt": "2026-12-31T01:44:08+09:00",
+ "latestDate": "2026-12-30",
+ "updatedAt": "2027-01-01T01:55:33+09:00",
  "data": {
   "2024-11-04": {
    "prices": {
@@ -8004,6 +8004,46 @@
      "previousPrice": 3956
     }
    }
+  },
+  "2026-12-30": {
+   "prices": {
+    "largeCow600kg": {
+     "price": null,
+     "previousPrice": 6954
+    },
+    "femaleCalf4to5": {
+     "price": null,
+     "previousPrice": 3810
+    },
+    "maleCalf4to5": {
+     "price": null,
+     "previousPrice": 3965
+    },
+    "femaleCalf6to7": {
+     "price": null,
+     "previousPrice": 3440
+    },
+    "maleCalf6to7": {
+     "price": null,
+     "previousPrice": 4836
+    },
+    "hanwooAverage600kg": {
+     "price": 8474,
+     "previousPrice": 8336
+    },
+    "hanwooSteer600kg": {
+     "price": 8961,
+     "previousPrice": 8837
+    },
+    "hanwooBull600kg": {
+     "price": 5688,
+     "previousPrice": 7198
+    },
+    "beefCattleAverage600kg": {
+     "price": 4278,
+     "previousPrice": 4391
+    }
+   }
   }
  },
  "species": {
@@ -10420,10 +10460,20 @@
        "prevYear": 920
       }
      }
+    },
+    "2026-12-31": {
+     "prices": {
+      "chick": {
+       "price": 420,
+       "previousPrice": 420,
+       "prevMonth": 520,
+       "prevYear": 920
+      }
+     }
     }
    },
-   "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "latestDate": "2026-12-31",
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "acpa_egg": {
    "label": "계란(대한양계협회)",
@@ -146459,7 +146509,7 @@
     }
    },
    "latestDate": "2026-11-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "acpa_live": {
    "label": "육계 생계(대한양계협회)",
@@ -186055,6 +186105,64 @@
        "previousPrice": 1300
       }
      }
+    },
+    "2026-12-31": {
+     "prices": {
+      "se_l": {
+       "price": 1400,
+       "previousPrice": 1400,
+       "prevMonth": 1400,
+       "prevYear": 2300
+      },
+      "se_m": {
+       "price": 1500,
+       "previousPrice": 1500,
+       "prevMonth": 1500,
+       "prevYear": 2400
+      },
+      "se_s": {
+       "price": 1600,
+       "previousPrice": 1600,
+       "prevMonth": 1600,
+       "prevYear": 2500
+      },
+      "cc_l": {
+       "price": null,
+       "previousPrice": 1400
+      },
+      "bs_l": {
+       "price": null,
+       "previousPrice": 1150
+      },
+      "dg_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "dg_m": {
+       "price": null,
+       "previousPrice": 1200
+      },
+      "dg_s": {
+       "price": null,
+       "previousPrice": 1300
+      },
+      "gj_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "jj_l": {
+       "price": null,
+       "previousPrice": 1100
+      },
+      "jj_m": {
+       "price": null,
+       "previousPrice": 1200
+      },
+      "jj_s": {
+       "price": null,
+       "previousPrice": 1300
+      }
+     }
     }
    },
    "items": [
@@ -186108,8 +186216,8 @@
     ]
    ],
    "note": "대한양계협회 기준시세",
-   "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "latestDate": "2026-12-31",
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "chick": {
    "label": "병아리(산란계 초생추)",
@@ -186148,7 +186256,7 @@
     }
    },
    "latestDate": "2026-11",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "chicken": {
    "label": "육계",
@@ -186600,10 +186708,26 @@
        "previousPrice": 4968
       }
      }
+    },
+    "2026-12-31": {
+     "prices": {
+      "origin": {
+       "price": 1300,
+       "previousPrice": 1400
+      },
+      "wholesale": {
+       "price": 3322,
+       "previousPrice": 3408
+      },
+      "retail": {
+       "price": 6195,
+       "previousPrice": 4960
+      }
+     }
     }
    },
-   "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "latestDate": "2026-12-31",
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "egg": {
    "label": "계란(산란계)",
@@ -187055,10 +187179,26 @@
        "previousPrice": 7127
       }
      }
+    },
+    "2026-12-31": {
+     "prices": {
+      "origin": {
+       "price": 4576,
+       "previousPrice": 4517
+      },
+      "wholesale": {
+       "price": 4819,
+       "previousPrice": 4946
+      },
+      "consumer": {
+       "price": 7282,
+       "previousPrice": 7064
+      }
+     }
     }
    },
-   "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "latestDate": "2026-12-31",
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "kpc_chick": {
    "label": "병아리(육계·일별)",
@@ -191978,7 +192118,7 @@
     }
    },
    "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "kpc_factory": {
    "label": "닭고기 공장도(냉장·벌크)",
@@ -209150,7 +209290,7 @@
     }
    },
    "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "kpc_live": {
    "label": "육계 생계(운반비포함)",
@@ -218982,7 +219122,7 @@
     }
    },
    "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "kpc_samgye": {
    "label": "삼계",
@@ -233702,7 +233842,7 @@
     }
    },
    "latestDate": "2026-12-30",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   },
   "pig": {
    "label": "돼지",
@@ -234619,10 +234759,18 @@
        "previousPrice": 5640
       }
      }
+    },
+    "2026-12-30": {
+     "prices": {
+      "avg": {
+       "price": 5547,
+       "previousPrice": 5587
+      }
+     }
     }
    },
-   "latestDate": "2026-12-29",
-   "updatedAt": "2026-12-31T01:44:08+09:00"
+   "latestDate": "2026-12-30",
+   "updatedAt": "2027-01-01T01:55:33+09:00"
   }
  }
 }
